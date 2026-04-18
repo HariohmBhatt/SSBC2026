@@ -1,0 +1,6 @@
+sample_id,dataset,domain,official_split,public_split,group_id,image_path,mask_path,image_width,image_height,mask_width,mask_height,mask_mode,file_name,stem,is_public,is_private_candidate
+SBVPI:Training:27L_l_1,SBVPI,real,Training,public_val,27L,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Images/27L_l_1.png,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Masks/27L_l_1.png,400,300,400,300,L,27L_l_1.png,27L_l_1,1,0
+SBVPI:Training:27L_l_2,SBVPI,real,Training,public_val,27L,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Images/27L_l_2.png,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Masks/27L_l_2.png,400,300,400,300,L,27L_l_2.png,27L_l_2,1,0
+SBVPI:Training:27L_l_3,SBVPI,real,Training,public_val,27L,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Images/27L_l_3.png,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Masks/27L_l_3.png,400,300,400,300,L,27L_l_3.png,27L_l_3,1,0
+SBVPI:Training:27L_l_4,SBVPI,real,Training,public_val,27L,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Images/27L_l_4.png,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Masks/27L_l_4.png,400,300,400,300,L,27L_l_4.png,27L_l_4,1,0
+SBVPI:Training:27L_l_5,SBVPI,real,Training,public_val,27L,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Images/27L_l_5.png,DATASETS/SBVPI-sclera/SBVPI_Sclera/Training/Masks/27L_l_5.png,400,300,400,300,L,27L_l_5.png,27L_l_5,1,0

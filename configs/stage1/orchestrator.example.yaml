@@ -1,0 +1,62 @@
+workspace_root: ../..
+artifacts_root: artifacts/orchestrator
+
+public_train_manifest: manifests/stage1/public_train.csv
+public_val_manifest: manifests/stage1/public_val.csv
+
+private_eval:
+  predictor_path: ../ssbc2026_private_eval/predict.py
+  manifest_path: ../ssbc2026_private_eval/manifests/stage1_hidden_eval.csv
+  command_template: >-
+    python "{predictor_path}"
+    --predictions-dir "{run_dir}/test_predictions"
+    --output-dir "{eval_output_dir}"
+    --fixed-threshold 0.5
+    --workers 8
+
+training:
+  command_template: >-
+    python train.py
+    --train-manifest "{public_train_manifest}"
+    --val-manifest "{public_val_manifest}"
+    --run-dir "{run_dir}"
+    --model-family "{model_family}"
+    --train-data-recipe "{train_data_recipe}"
+    --loss-name "{loss_name}"
+    --lora-rank {lora_rank}
+    --learning-rate {learning_rate}
+    --batch-size {batch_size}
+    --epochs {epochs}
+    --hidden-test-images-dir "../ssbc2026_private_eval/test_images"
+    --prediction-output-dir "{run_dir}/test_predictions"
+
+search_space:
+  model_family:
+    - sam_adapter
+    - clipseg_adapter
+    - grounded_sam
+  train_data_recipe:
+    - synthetic_only
+    - mixed_balanced
+    - mixed_real_heavy
+  loss_name:
+    - bce_dice
+    - focal_dice
+  lora_rank:
+    - 4
+    - 8
+    - 16
+  learning_rate:
+    - 0.0001
+    - 0.0003
+    - 0.001
+  batch_size:
+    - 4
+    - 8
+  epochs:
+    - 8
+    - 12
+    - 20
+  threshold_strategy:
+    - fixed_0p50
+    - tuned_public_val

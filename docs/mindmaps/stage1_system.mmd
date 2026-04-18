@@ -1,0 +1,183 @@
+mindmap
+  root((SSBC 2026 Stage 1 System))
+    Competition Scope
+      Track 1 only
+      2-class sclera masks only
+      No Track 2 mixing
+      No SIP by default
+      Goal
+        FM or VLM centric segmentation pipeline
+        Honest hidden evaluation
+        Repeatable experiment loop
+    Repository Zone
+      Entrypoints
+        prepare_stage1.py
+          Scans DATASETS
+          Builds public manifests
+        orchestrate.py
+          Renders planning prompt
+          Plans runs
+          Emits train and eval commands
+        predict.py
+          Local inference and scoring
+          Development time reports
+      Core Python Package
+        src/stage1_lab/data.py
+          Dataset discovery
+          Split generation
+          Catalog writing
+        src/stage1_lab/orchestration.py
+          Search space
+          Run planning
+          Prompt rendering
+          Leaderboard updates
+        src/stage1_lab/evaluation.py
+          Local backends
+          PNG export
+          CSV and JSON reports
+        src/stage1_lab/example_backend.py
+          Backend contract example
+      Generated Artifacts
+        manifests/stage1
+          catalog.csv
+          catalog_summary.json
+          public_train.csv
+          public_val.csv
+        prompts/generated
+          stage1_research_prompt.md
+        artifacts/orchestrator
+          plans
+          runs
+          leaderboard.jsonl
+        outputs
+          local evaluator outputs
+    Data Management
+      Input datasets
+        SBVPI-sclera
+        Synthetic_Sclera
+      Ignored by default
+        SBVPI_SIP
+        Synthetic_SIP
+      Public split policy
+        Training folders become public train and public val
+        Validation folders remain hidden candidates
+        SBVPI grouped by subject-eye identifier
+      Portability
+        Relative paths normalized with POSIX style in manifests
+        Repo can move across machines
+    Hidden Evaluation Zone
+      External folder
+        ../ssbc2026_private_eval
+      Hidden assets
+        test_images
+          Renamed to test_000001 and onward
+        test_masks
+          Exact GT masks with same hidden names
+        manifests/stage1_hidden_eval.csv
+          Maps hidden names to source metadata
+      Sealed evaluator
+        predict.py
+          Flat prediction folder input
+          Stem matching across image extensions
+          Multi-process scoring
+          Missing duplicate unexpected file reporting
+          Detailed per-image metrics
+    Prediction Contract
+      Hidden input names
+        test_000001.png
+        test_000002.png
+        test_001208.png
+      Allowed prediction formats
+        png
+        jpg or jpeg
+        bmp
+        tif or tiff
+        webp
+      Trainer responsibility
+        Read hidden test images
+        Write one prediction per hidden stem
+        Keep output flat under test_predictions
+    Metrics and Reports
+      Binary metrics
+        Precision
+        Recall
+        Specificity
+        NPV
+        FPR and FNR
+        Accuracy
+        Balanced accuracy
+        F1 and Dice
+        IoU
+        MCC
+        Cohen kappa
+      Probabilistic metrics
+        Best threshold search
+        AP
+        ROC-AUC
+        PR-AUC
+        Brier
+        MAE
+        Log loss
+        ECE
+        FG BG gap
+      Geometry diagnostics
+        Positive area ratio
+        Bounding boxes
+        Bbox IoU
+        Centroids
+        Centroid distance
+      File diagnostics
+        Extension
+        Mode
+        File size
+        MD5 hash
+        Resize flag
+    Orchestration Loop
+      Input state
+        Search space from YAML
+        Public manifests
+        Previous leaderboard rows
+      Planner output
+        Exploit run
+        Adjacent exploration run
+        Branch-new run
+      Training command
+        Reads public train and public val manifests
+        Writes run artifacts
+        Writes hidden predictions to test_predictions
+      Eval command
+        Calls external sealed evaluator
+        Writes private_eval reports
+      Review cycle
+        Compare public val and hidden results
+        Decide next experiment
+    Software Engineering Concerns
+      Reproducibility
+        Deterministic split seed
+        Config driven commands
+        Manifest based data access
+      Isolation
+        Hidden masks outside repo
+        Agent should not access test masks
+      Portability
+        Works on local machine
+        Works on Colab
+        Works on hosted GPU boxes
+      Scalability
+        Multi-core evaluator
+        Structured artifacts per run
+      Debuggability
+        Smoke manifests
+        Dry-run orchestration
+        Per-image CSVs
+        Summary JSONs
+    Mermaid Documentation
+      Local setup
+        package.json
+        npm install
+      Source
+        docs/mindmaps/stage1_system.mmd
+      Rendered output
+        docs/mindmaps/stage1_system.svg
+      Command
+        npm run mindmap:render

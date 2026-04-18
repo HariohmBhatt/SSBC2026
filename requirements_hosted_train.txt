@@ -1,0 +1,6 @@
+numpy>=1.24
+Pillow>=10.0
+
+# Install torch separately for your CUDA or CPU environment.
+# Example:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121

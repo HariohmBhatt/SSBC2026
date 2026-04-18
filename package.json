@@ -1,0 +1,12 @@
+{
+  "name": "ssbc2026-stage1-docs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local Mermaid tooling for SSBC 2026 Stage 1 docs",
+  "scripts": {
+    "mindmap:render": "mmdc -i docs/mindmaps/stage1_system.mmd -o docs/mindmaps/stage1_system.svg -c docs/mindmaps/mermaid-config.json"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.2"
+  }
+}

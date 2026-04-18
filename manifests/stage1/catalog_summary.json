@@ -1,0 +1,19 @@
+{
+  "datasets": {
+    "SBVPI": {
+      "Training": 1632,
+      "Validation": 208,
+      "private_candidate": 208,
+      "public_train": 1469,
+      "public_val": 163
+    },
+    "Synthetic": {
+      "Training": 10000,
+      "Validation": 1000,
+      "private_candidate": 1000,
+      "public_train": 9000,
+      "public_val": 1000
+    }
+  },
+  "total_records": 12840
+}
