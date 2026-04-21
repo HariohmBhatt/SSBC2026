@@ -1,0 +1,410 @@
+\documentclass[9pt,a4paper,twocolumn,twoside]{rho-class/rho}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\doctype{Technical Report}
+\title{SSBC 2026 Track 1 Report: ConvNeXt--FPN, SAM2/Hiera-B+, and Three-Run Comparison Evidence}
+
+% [PLACEHOLDER: Replace with final author list and ordering.]
+\author[{{\textasteriskcentered}},a,1]{TBD Author}
+
+% [PLACEHOLDER: Replace with final affiliation metadata.]
+\affil[a]{TBD Affiliation}
+
+\dates{Received: 19 April 2026. Accepted: [PLACEHOLDER: Acceptance date].}
+
+\corres{\textsuperscript{\textasteriskcentered}Corresponding author: \href{mailto:placeholder@example.com}{placeholder@example.com} (TBD Author).}
+
+\docinfo{Compiled with pdf\LaTeX{}. This report merges the local Track 1 baseline report with transferred three-run comparison assets.}
+
+\journalname{SSBC 2026}
+\journal{Sclera Segmentation Benchmark Challenge, Track 1, 2026}
+\theday{\today}
+\vol{1}
+\no{1}
+
+\begin{abstract}
+SSBC 2026 Track 1 requires a sclera segmentation system whose core is a foundation model or vision-language model and whose output masks are produced at the official submission resolution of 400\,$\times$\,300 pixels in PNG format. This report consolidates the local artifact-backed evidence for three related comparisons in a single rho-class document. First, it summarizes the earlier transition from a ConvNeXt--FPN baseline to a LoRA-adapted SAM2/Hiera-B+ pipeline trained with the same two-stage curriculum of SynCROI pretraining followed by MASD and SBVPI fine-tuning. Second, it integrates a transferred three-run comparison that tests an FGO-SAM2 variant against the earlier SAM2 baselines. The merged evidence supports a restrained conclusion. The SAM2/Hiera-B+ baseline remains the stronger foundation-model-centered operating point relative to the earlier ConvNeXt system. However, the newer FGO-SAM2 run does not provide a consistent further gain: in phase 1 it underperforms the earlier SAM2 baseline markedly, and in phase 2 it reaches only near-parity overall, with a slight SBVPI improvement, a slight MASD regression, heterogeneous hard-case behavior, and one unresolved catastrophic failure on \texttt{SBVPI\_000396\_81}. The report therefore treats the FGO variant as exploratory rather than as a replacement for the baseline submission recipe.
+\end{abstract}
+
+\keywords{SSBC 2026, Track 1, sclera segmentation, foundation models, SAM2, Hiera, LoRA, run comparison}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{firststyle}
+
+\section{Introduction}
+
+\rhostart{S}SBC 2026 Track 1 is a constrained sclera segmentation task in which a valid competitive system must keep a foundation model or a vision-language model at the core of the method rather than use it only as a superficial add-on. That requirement changes the engineering objective. The goal is not only to maximize segmentation quality, but to do so with a pipeline whose representational center is demonstrably foundation-model-based and whose predictions remain compatible with the challenge output format.
+
+This merged report is grounded only in the local repository state and transferred assets. It combines two evidence blocks that had previously been separated. The first is the existing artifact-backed comparison between an earlier ConvNeXt-Base + FPN + edge-head pipeline and a later LoRA-adapted SAM2/Hiera-B+ pipeline trained under the same two-stage schedule. The second is a later three-run comparison, stored under \inlinecode{report/figures/run\_compare/}, that evaluates an FGO-SAM2 variant against the earlier SAM2 baselines.
+
+The resulting interpretation is more nuanced than the earlier single-comparison report. The LoRA-adapted SAM2/Hiera-B+ baseline remains the strongest foundation-model-centered candidate supported by the local evidence. However, the transferred FGO comparison does not justify a simple monotonic-improvement narrative. Phase 1 degrades sharply relative to the earlier SAM2 baseline, phase 2 is close to parity overall rather than clearly superior, and hard-case behavior remains mixed.
+
+\section{Related Work}
+
+The previous pipeline is built around ConvNeXt-Base, a modernized convolutional backbone that has remained a strong encoder for dense prediction tasks \cite{liu2022convnext}. Its decoder follows the feature pyramid design pattern of top-down multi-scale fusion \cite{lin2017fpn}, augmented here with a dedicated edge head to sharpen mask boundaries.
+
+The later baseline moves to a foundation-style visual backbone. In the available code, the requested \inlinecode{sam2\_hiera\_b\_plus} alias is resolved to a Hiera-B+ model through \inlinecode{timm}, giving a pretrained hierarchical representation that better matches the Track 1 requirement that a foundation model be structurally central to the method \cite{ravi2024sam2,ryali2023hiera}. Adaptation is performed with LoRA, which freezes most backbone weights and trains only low-rank updates injected into attention projections \cite{hu2021lora}. This is especially attractive when domain-specific data are limited, because it preserves pretrained structure while reducing optimization cost.
+
+The transferred three-run assets introduce an additional FGO-SAM2 variant. After archiving the remote training scripts locally, the implementation can now be described more concretely: FGO-SAM2 keeps a SAM-compatible Hiera encoder at the core, adds a Florence-2 grounding branch, injects prompt-conditioned decoder features, and finishes with a boundary refinement head. This gives the method a richer semantic conditioning path than the pure SAM2 baseline, but it also increases implementation complexity and runtime cost.
+
+\section{Methodology}
+
+\subsection{Track 1 setup and design implications}
+
+Track 1 couples three practical constraints. First, the method must use a foundation model or VLM as a core component. Second, the final output masks used for inference, prediction, and result submission must be 400\,$\times$\,300 pixels (width $\times$ height) in PNG format, as required by SSBC 2026; binary masks are strictly black-and-white with white denoting sclera, while probabilistic masks are grayscale. Third, the solution must remain domain-aware because the data span synthetic and real domains with dataset-specific appearance differences. These constraints make a two-stage curriculum natural: broad representation alignment during synthetic pretraining, followed by targeted real-domain specialization.
+
+The available artifacts define the same data schedule for the ConvNeXt baseline and the SAM2/Hiera-B+ baseline. Phase 1 uses SynCROI for training and validation, with real held-out shadow validation on MASD and SBVPI as the selector. Phase 2 trains on real MASD and SBVPI, validates on held-out real splits, and tests on MASD, SBVPI, and SynCROI. The later FGO-SAM2 comparison reuses these phase definitions at run-summary level.
+
+\subsection{Datasets and split protocol}
+
+The experiments use three named datasets: SynCROI as the synthetic source domain, and MASD and SBVPI as the real-domain datasets. The split logic is phase-dependent rather than globally fixed across all runs. In phase 1, synthetic data provide the optimization signal and the real data provide only a selector split. In phase 2, the real datasets become the optimization target. This distinction matters because some curves in the report describe synthetic validation behavior, some describe held-out real selector behavior, and some describe final test behavior after real-data fine-tuning.
+
+For the ConvNeXt and SAM2 baselines, the saved run configurations define the following protocol. Phase 1 trains on 7{,}700 SynCROI images, validates on 1{,}650 SynCROI images, and selects checkpoints using a held-out real shadow split of 676 images composed of 397 MASD and 279 SBVPI samples. Phase 2 trains on 3{,}090 real images composed of 1{,}807 MASD and 1{,}283 SBVPI samples, validates on 676 held-out real images with the same 397/279 MASD/SBVPI split, and evaluates on a mixed 2{,}319-image final test set with 391 MASD, 278 SBVPI, and 1{,}650 SynCROI images. The transferred FGO-SAM2 runs keep the same phase-1 split and the same real-data phase-2 train/validation splits, but the final phase-2 test is real-only: 669 images made up of 391 MASD and 278 SBVPI. That difference is the reason why the three-approach phase-2 plots mark the FGO all-test and SynCROI entries as unavailable.
+
+\begin{table}[H]
+    \caption{Exact dataset splits used by the reported runs}
+    \label{tab:dataset-splits}
+    \small
+    \begin{tabularx}{\columnwidth}{@{}
+        >{\raggedright\arraybackslash}p{0.17\columnwidth}
+        >{\raggedright\arraybackslash}p{0.23\columnwidth}
+        >{\raggedright\arraybackslash}X
+    @{}}
+    \toprule
+    \textbf{Phase} & \textbf{Split} & \textbf{Composition} \\
+    \midrule
+    Phase 1 (all methods) & Train & SynCROI train: 7{,}700 synthetic images \\
+    Phase 1 (all methods) & Validation & SynCROI val: 1{,}650 synthetic images \\
+    Phase 1 (all methods) & Selector test & Real held-out shadow split: 676 images = 397 MASD + 279 SBVPI \\
+    Phase 2 (all methods) & Train & Real train: 3{,}090 images = 1{,}807 MASD + 1{,}283 SBVPI \\
+    Phase 2 (all methods) & Validation & Real val: 676 images = 397 MASD + 279 SBVPI \\
+    Phase 2 (ConvNeXt, SAM2) & Final test & Mixed final test: 2{,}319 images = 391 MASD + 278 SBVPI + 1{,}650 SynCROI \\
+    Phase 2 (FGO-SAM2) & Final test & Real-only final test: 669 images = 391 MASD + 278 SBVPI \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{The phase-2 final-test difference is intentional in the saved artifacts and must be respected when comparing FGO-SAM2 against the earlier ConvNeXt and SAM2 runs. Direct comparison is clean on real-only metrics, but mixed all-test and SynCROI phase-2 comparisons are unavailable for FGO-SAM2.}
+\end{table}
+
+\subsection{Previous approach: ConvNeXt-Base + FPN + edge supervision}
+
+The previous system uses a ConvNeXt-Base encoder, a custom FPN decoder, and an auxiliary edge head. Its loss combines binary cross-entropy, Dice loss, and an additional edge term. The model is trained in two stages: synthetic pretraining on SynCROI, then fine-tuning on MASD and SBVPI.
+
+\begin{equation}\label{eq:loss}
+\mathcal{L}=\lambda_{\mathrm{bce}}\,\mathcal{L}_{\mathrm{BCE}}+\lambda_{\mathrm{dice}}\,\mathcal{L}_{\mathrm{Dice}}+\lambda_{\mathrm{edge}}\,\mathcal{L}_{\mathrm{edge}}.
+\end{equation}
+
+In the artifact-backed implementation family, the edge loss is used to stabilize boundary quality, which is important for sclera masks because most errors occur near eyelids, specular highlights, and thin border regions. A compact design sketch of the earlier architecture is shown in \coderef{lst:prev-sketch}.
+
+\begin{code}
+\begin{lstlisting}[language=Python]
+# Design sketch from run metadata, not verbatim source.
+features = ConvNeXtBase(image)
+pyramid = FPN(features)
+seg_logits = SegHead(pyramid)
+edge_logits = EdgeHead(pyramid)
+
+loss = BCE(seg_logits, mask)
+loss += Dice(seg_logits, mask)
+loss += 0.35 * EdgeLoss(edge_logits, boundary(mask))
+\end{lstlisting}
+\caption{Previous approach schematic derived from the documented pipeline: ConvNeXt-Base encoder, custom FPN decoder, and auxiliary edge supervision.}
+\label{lst:prev-sketch}
+\end{code}
+
+\subsection{SAM2/Hiera-B+ baseline with LoRA adaptation}
+
+The later baseline keeps the two-stage curriculum but changes the encoder strategy completely. The model is instantiated with a foundation-style Hiera-B+ backbone, then adapted through LoRA rather than full dense fine-tuning. According to the saved summaries, the resulting model has 77.93M total parameters, 8.97M trainable parameters, and 48 injected LoRA modules in both training phases.
+
+Two implementation details are central. First, the hosted backbone is 224-native, so the 400\,$\times$\,300 input is resized to 224\,$\times$\,224 before the backbone and then decoded back to the official competition resolution. Second, LoRA is injected into attention projection layers, making the backbone foundation-centered while still trainable on the competition domain.
+
+\begin{code}
+\begin{lstlisting}[language=Python]
+resolved_name = resolve_hiera_model_name(model_name)
+self.input_hw = (224, 224)
+self.backbone = timm.create_model(
+    model_name=resolved_name,
+    pretrained=pretrained,
+    features_only=True,
+    out_indices=(0, 1, 2, 3),
+)
+self.lora_modules = inject_lora_adapters(
+    self.backbone, rank=lora_rank,
+    alpha=lora_alpha, dropout=lora_dropout,
+)
+
+if x.shape[-2:] != self.backbone.input_hw:
+    x = F.interpolate(x, size=self.backbone.input_hw,
+                      mode="bilinear", align_corners=False)
+return self.decoder(self.backbone(x), out_hw=(300, 400))
+\end{lstlisting}
+\caption{Condensed verbatim snippet from the training script showing Hiera backbone creation, LoRA injection, and resize-to-backbone then decode-back-to-competition-resolution logic.}
+\label{lst:current-code}
+\end{code}
+
+\subsection{Three implementation families}
+
+The three methods differ in where they place representational capacity and how they adapt it to sclera segmentation. The ConvNeXt system is the most direct dense-prediction design: a pretrained convolutional encoder is fully exposed to the task, an FPN decoder aggregates multiscale features, and an auxiliary edge head sharpens boundaries. This design is easy to optimize at the official 400\,$\times$\,300 resolution and remains competitive on some real subsets, but it is only weakly aligned with the Track 1 requirement that a foundation model or VLM be structurally central.
+
+The SAM2/Hiera-B+ baseline shifts the representational center to a foundation-style hierarchical visual encoder. In code, the requested SAM2 alias resolves to a 224-native Hiera backbone, and LoRA is injected into attention projections across the backbone blocks. The decoder is still task-specific, but the backbone adaptation is parameter-efficient and preserves the pretrained structure. This is the cleanest foundation-model-centered implementation in the current project and it produced the strongest balanced results across real and synthetic evaluation.
+
+FGO-SAM2 is the most ambitious implementation family. It keeps the SAM-compatible Hiera backbone, but it augments the segmentation path with a Florence-2 grounding branch, prompt-conditioning layers, a larger outer canvas, and a dedicated boundary refinement head. In other words, the model no longer relies only on foundation segmentation priors; it also injects a semantic grounding pathway before decoding. This added structure makes the model more expressive, but it also introduces more moving parts, more preprocessing stages, and heavier training dynamics. The phase-1 results suggest that the added complexity was not yet controlled well enough to outperform the simpler SAM2 baseline reliably.
+
+\begin{table*}[t]
+    \caption{Architecture and implementation differences across the three Track 1 methods}
+    \label{tab:arch-compare}
+    \small
+    \begin{tabularx}{\textwidth}{@{}
+        >{\raggedright\arraybackslash}p{0.16\textwidth}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+    @{}}
+    \toprule
+    \textbf{Aspect} & \textbf{ConvNeXt--FPN} & \textbf{SAM2/Hiera-B+ baseline} & \textbf{FGO-SAM2} \\
+    \midrule
+    Core encoder & ConvNeXt-Base \cite{liu2022convnext} & Hiera-B+ resolved through the SAM2 alias path \cite{ravi2024sam2,ryali2023hiera} & Hiera backbone plus Florence-2 grounding branch \\
+    Foundation/VLM role & Pretrained convolutional backbone only & Foundation backbone is the representational core & Foundation segmentation backbone plus explicit VLM grounding \\
+    Adaptation strategy & Full encoder-decoder training & LoRA on attention projections, decoder fully trainable & LoRA on Hiera attention, frozen Florence branch, trainable prompt/decoder/refiner \\
+    Decoder family & Custom FPN decoder & Foundation FPN decoder with residual refinement and context gate & Grounded FPN decoder with prompt conditioner \\
+    Auxiliary supervision & Edge head & Edge head & Boundary refinement head plus edge-style supervision \\
+    Image path & Native 400\,$\times$\,300 throughout & 400\,$\times$\,300 input resized to 224\,$\times$\,224 backbone path & 400\,$\times$\,300 input padded to 672\,$\times$\,448 canvas, Florence at 384\,$\times$\,384, Hiera at 224\,$\times$\,224 \\
+    Output size & 400\,$\times$\,300 & 400\,$\times$\,300 & 400\,$\times$\,300 \\
+    Recorded trainable params & Not exposed in saved summaries & 8.97M / 77.93M & 7.55M / 308.02M \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{All three columns are backed by archived local trainer files and saved run summaries. The FGO-SAM2 description is based on the transferred remote trainer that was copied into the local workspace before final editing.}
+\end{table*}
+
+\subsection{Implementation details and recorded hyperparameters}
+
+To make the report reproducible rather than only narrative, the three trainer implementations were archived locally before final editing. The archived files are \inlinecode{workspace/analysis/trainers/convnext\_baseline\_train.py}, \inlinecode{workspace/analysis/trainers/sam2\_baseline\_train.py}, and \inlinecode{workspace/analysis/trainers/fgo\_sam2\_train.py}. The saved run configuration files were then used to separate code defaults from the settings actually used in the reported runs. Two practical details are especially important for interpreting the results.
+
+First, all three pipelines produce competition-format 400\,$\times$\,300 masks, but they do not process the image in the same way internally. ConvNeXt remains fully native at 400\,$\times$\,300. Both SAM2-derived methods run a 224-native Hiera backbone, so they rely on an internal resize before decoding back to competition resolution. FGO-SAM2 adds an additional 672\,$\times$\,448 canvas and a 384\,$\times$\,384 Florence input path on top of that. Second, the reported optimization settings differ materially. The ConvNeXt baseline was trained at batch size 8, the SAM2 baseline at batch size 4, and the final FGO-SAM2 A100 runs at batch size 16 with accumulation disabled. Those differences matter for both runtime and stability and are therefore part of the method, not just deployment trivia.
+
+\begin{table}[H]
+    \caption{Recorded run-time hyperparameters and I/O settings for the three methods}
+    \label{tab:impl-hparams}
+    \small
+    \begin{tabularx}{\columnwidth}{@{}
+        >{\raggedright\arraybackslash}p{0.24\columnwidth}
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+    @{}}
+    \toprule
+    \textbf{Setting} & \textbf{ConvNeXt} & \textbf{SAM2} & \textbf{FGO-SAM2} \\
+    \midrule
+    Processed input & 400\,$\times$\,300 & 400\,$\times$\,300 & 400\,$\times$\,300 padded to 672\,$\times$\,448 \\
+    Backbone input & 400\,$\times$\,300 & 224\,$\times$\,224 & Hiera 224\,$\times$\,224; Florence 384\,$\times$\,384 \\
+    Output mask & 400\,$\times$\,300 & 400\,$\times$\,300 & 400\,$\times$\,300 \\
+    Phase-1 batch / accum. & 8 / 1 & 4 / 1 & 16 / 1 \\
+    Phase-2 batch / accum. & 8 / 1 & 4 / 1 & 16 / 1 \\
+    Phase-1 epochs & 20 & 20 & 20 \\
+    Phase-2 epochs & 25 & 20 & 20 \\
+    Peak LR & 2e-4 & 2e-4 & 1.5e-4 decoder, 9e-5 LoRA, 5e-6 Florence \\
+    Weight decay & 1e-4 & 1e-4 & 1e-2 \\
+    Threshold search & 0.30 to 0.70 (17 steps) & 0.30 to 0.70 (17 steps) & 0.30 to 0.70 (17 steps) \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{The values in this table come directly from the saved run configuration files for the three reported methods. They reflect the actual reported runs rather than only the generic trainer defaults.}
+\end{table}
+
+The Python listing below is the compact implementation record used to derive the tables above. It is deliberately kept as a human-readable structured dictionary so that the PDF contains the exact method summary used for the final write-up rather than a prose-only restatement.
+
+\begin{code}
+\lstinputlisting[language=Python,basicstyle=\ttfamily\scriptsize,breaklines=true]{implementation_details.py}
+\caption{Structured implementation record for the three methods, derived from the archived trainers and the saved run configs.}
+\label{lst:impl-spec}
+\end{code}
+
+\section{Experiments}
+
+Both fully specified pipelines follow the same two-stage schedule and are therefore directly comparable. Phase 1 trains on 7{,}700 SynCROI samples and validates on 1{,}650 SynCROI samples, while selecting checkpoints using a real shadow validation set of 676 images split across 397 MASD and 279 SBVPI examples. Phase 2 trains on 3{,}090 real images, validates on 676 real images, and evaluates on a 2{,}319-image final test composed of 391 MASD, 278 SBVPI, and 1{,}650 SynCROI examples.
+
+The main metrics reported in the artifacts are binary F1 and IoU, together with per-dataset and per-domain breakdowns. Because phase 1 uses a real shadow selector and phase 2 uses real validation, selector F1 is useful but should not be confused with final generalization. For Track 1, the most important signals are therefore real overall F1, real overall IoU, per-dataset behavior on MASD and SBVPI, and the degree to which synthetic robustness is retained after real fine-tuning.
+
+The transferred three-run comparison adds one more evidence source: \inlinecode{report/figures/run\_compare/run\_compare\_summary.json} and four generated figures under \inlinecode{report/figures/run\_compare/}. Those assets compare three principal runs---SAM2 phase 1 baseline, FGO-SAM2 phase 1, and FGO-SAM2 phase 2---while also using the SAM2 phase 2 baseline as supporting context for the final phase-2 comparison. No remote logs or undocumented reruns were used.
+
+\tabref{tab:performance-summary} collects the principal baseline comparison results that motivated the transition away from the earlier ConvNeXt system.
+
+\begin{table}[H]
+    \caption{Headline ConvNeXt-versus-SAM2 baseline comparison from the available summaries}
+    \label{tab:performance-summary}
+    \small
+    \begin{tabularx}{\columnwidth}{@{}
+        >{\raggedright\arraybackslash}X
+        >{\centering\arraybackslash}p{0.14\columnwidth}
+        >{\centering\arraybackslash}p{0.14\columnwidth}
+        >{\raggedright\arraybackslash}p{0.15\columnwidth}
+    @{}}
+    \toprule
+    \textbf{Metric} & \textbf{Prev. P1} & \textbf{SAM2 P1} & \textbf{Winner} \\
+    \midrule
+    Best selector F1 & 0.8481 & \textbf{0.8556} & SAM2 \\
+    Real overall F1 & 0.8591 & \textbf{0.8602} & SAM2 \\
+    MASD F1 & 0.8475 & \textbf{0.8499} & SAM2 \\
+    SBVPI F1 & \textbf{0.8757} & 0.8748 & Previous \\
+    Avg. epoch sec & 337.8 & \textbf{306.7} & SAM2 \\
+    \midrule
+    \textbf{Metric} & \textbf{Prev. P2} & \textbf{SAM2 P2} & \textbf{Winner} \\
+    \midrule
+    Best selector F1 & \textbf{0.9677} & 0.9652 & Previous \\
+    Real overall F1 & 0.9358 & \textbf{0.9607} & SAM2 \\
+    Real overall IoU & 0.8833 & \textbf{0.9266} & SAM2 \\
+    MASD F1 & \textbf{0.9699} & 0.9678 & Previous \\
+    SBVPI F1 & \textbf{0.9543} & 0.9507 & Previous \\
+    SynCROI F1 & 0.7840 & \textbf{0.8219} & SAM2 \\
+    Avg. epoch sec & 209.1 & \textbf{199.7} & SAM2 \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{Note: P1 denotes synthetic pretraining with real shadow selection; P2 denotes real-data fine-tuning and final test evaluation.}
+\end{table}
+
+\figref{fig:phase1-curves} and \figref{fig:phase1-threshold} now show the same project-style phase-1 diagnostics across all three approaches, while \figref{fig:run-compare-overview} summarizes the corresponding metric-level comparison.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/three_approach/01_phase1_learning_curves.png}
+    \caption{Phase-1 learning curves for all three approaches: the earlier ConvNeXt pipeline, the SAM2/Hiera-B+ baseline, and FGO-SAM2. The same project-style learning dashboard now makes the phase-1 outcome explicit: SAM2 improves on ConvNeXt, while FGO-SAM2 underperforms both on the real-shadow selector split.}
+    \label{fig:phase1-curves}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/three_approach/02_phase1_threshold_runtime.png}
+    \caption{Phase-1 threshold and runtime comparison for all three approaches. FGO-SAM2 uses a much lower selected threshold and a substantially longer epoch time than the earlier ConvNeXt and SAM2 baselines, reflecting its heavier training path without a corresponding selector gain.}
+    \label{fig:phase1-threshold}
+\end{figure}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.48\textwidth]{figures/three_approach/03_phase1_real_heldout_bars.png}\hfill
+    \includegraphics[width=0.48\textwidth]{figures/three_approach/04_dataset_level_stage_comparison.png}
+    \caption{Three-approach metric overview using the same plotting style as the original project analysis. Left: held-out real phase-1 bars across ConvNeXt, SAM2, and FGO-SAM2. Right: dataset-level stage comparison across all phase-1 and phase-2 runs. Together these figures show that FGO-SAM2 is not a monotonic extension of the earlier SAM2 gains.}
+    \label{fig:run-compare-overview}
+\end{figure*}
+
+\section{Results}
+
+\subsection{ConvNeXt to SAM2/Hiera-B+ baseline transition}
+
+The earlier artifact-backed comparison still supports the same baseline transition. Relative to the previous phase-2 ConvNeXt run, the SAM2 phase-2 baseline improves real overall macro F1 from 0.9358 to 0.9607 and real overall IoU from 0.8833 to 0.9266. SynCROI macro F1 also rises from 0.7840 to 0.8219, indicating that the LoRA-adapted foundation backbone gives up less synthetic-domain competence after real-data fine-tuning.
+
+This comes with a real but limited cost. The previous ConvNeXt system remains slightly better on the two real datasets individually: MASD F1 is 0.9699 versus 0.9678 and SBVPI F1 is 0.9543 versus 0.9507. It also keeps a marginal selector advantage, 0.9677 versus 0.9652. These margins are small compared with the gains in aggregate real-domain F1, IoU, and synthetic retention. Within the scope of the baseline comparison alone, the SAM2/Hiera-B+ pipeline remains the better balanced Track 1 operating point.
+
+\tabref{tab:domain-results} makes this specialization-versus-generalization trade-off explicit.
+
+\begin{table}[H]
+    \caption{Phase-2 final test breakdown for the earlier ConvNeXt pipeline and the SAM2 baseline}
+    \label{tab:domain-results}
+    \begin{tabularx}{\columnwidth}{@{}
+        >{\raggedright\arraybackslash}p{0.30\columnwidth}
+        >{\centering\arraybackslash}p{0.14\columnwidth}
+        >{\centering\arraybackslash}p{0.14\columnwidth}
+        >{\raggedright\arraybackslash}X
+    @{}}
+    \toprule
+    \textbf{Set} & \textbf{Prev. F1} & \textbf{SAM2 F1} & \textbf{Interpretation} \\
+    \midrule
+    Real overall & 0.9358 & \textbf{0.9607} & SAM2 is clearly stronger overall \\
+    Real overall IoU & 0.8833 & \textbf{0.9266} & SAM2 improves mask overlap materially \\
+    MASD & \textbf{0.9699} & 0.9678 & Previous keeps a narrow lead \\
+    SBVPI & \textbf{0.9543} & 0.9507 & Previous keeps a narrow lead \\
+    SynCROI & 0.7840 & \textbf{0.8219} & SAM2 preserves synthetic robustness better \\
+    Avg. epoch sec & 209.1 & \textbf{199.7} & SAM2 remains faster \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{Note: The SAM2 baseline improves real overall F1 by +0.0249 and SynCROI F1 by +0.0379, while the previous model stays ahead on MASD and SBVPI by small margins.}
+\end{table}
+
+\figref{fig:phase2-curves} supports this interpretation visually across the three approaches.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/three_approach/05_phase2_learning_curves.png}
+    \caption{Phase-2 learning curves during real-domain fine-tuning for ConvNeXt, SAM2, and FGO-SAM2. The three-approach view shows that FGO-SAM2 stays close to the strong baseline region in phase 2, but does not separate clearly enough from SAM2 to support a robust overall-improvement claim.}
+    \label{fig:phase2-curves}
+\end{figure}
+
+\subsection{Transferred FGO-SAM2 comparison: phase 1 underperforms, phase 2 is near parity}
+
+The transferred three-run comparison materially changes how the later run family should be described. The main phase-1 conclusion is unfavorable for FGO-SAM2. On the shared real-shadow selector split, the earlier SAM2 phase-1 baseline reaches best selector F1 of 0.8556 and real macro F1 of 0.8602, while FGO-SAM2 phase 1 reaches 0.7304 and 0.7431, respectively. The shared hard-sample mean and median deltas are both negative at $-0.1018$ and $-0.1135$, so the drop is not explained by a few isolated outliers.
+
+The phase-2 picture is much closer to parity overall. The earlier SAM2 phase-2 baseline achieves real macro F1 of 0.9607, compared with 0.9596 for FGO-SAM2 phase 2. The shared real-sample mean and median deltas are both approximately $-0.001$, which is too small to support a credible overall-improvement claim. At dataset level, however, the behavior is not neutral: MASD regresses slightly from 0.9678 to 0.9656, while SBVPI improves slightly from 0.9507 to 0.9512. The final comparison is therefore best described as near parity with a redistribution of errors rather than as a clean win.
+
+\begin{table}[H]
+    \caption{Transferred SAM2-baseline-versus-FGO comparison numbers from \texttt{run\_compare\_summary.json}}
+    \label{tab:fgo-summary}
+    \small
+    \begin{tabularx}{\columnwidth}{@{}
+        >{\raggedright\arraybackslash}X
+        >{\centering\arraybackslash}p{0.16\columnwidth}
+        >{\centering\arraybackslash}p{0.16\columnwidth}
+    @{}}
+    \toprule
+    \textbf{Setting} & \textbf{SAM2} & \textbf{FGO} \\
+    \midrule
+    Phase 1 best selector F1 & \textbf{0.8556} & 0.7304 \\
+    Phase 1 real macro F1 & \textbf{0.8602} & 0.7431 \\
+    Phase 2 real macro F1 & \textbf{0.9607} & 0.9596 \\
+    Phase 2 MASD F1 & \textbf{0.9678} & 0.9656 \\
+    Phase 2 SBVPI F1 & 0.9507 & \textbf{0.9512} \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{Note: The phase-2 SAM2 baseline is included here as supporting context for the final-real comparison. The aggregate phase-2 gap is approximately 0.0011 F1 in favor of the baseline.}
+\end{table}
+
+\figref{fig:run-case-comparison} shows why the macro average is not the whole story. Hard-case behavior is heterogeneous in both phases. In phase 1, some difficult cases improve under FGO-SAM2, such as \inlinecode{MASD\_000237\_87} from 0.4064 to 0.6758 and \inlinecode{MASD\_000008\_66} from 0.8494 to 0.9204, while others regress, including \inlinecode{MASD\_000001\_77} from 0.8375 to 0.6728. In phase 2, \inlinecode{MASD\_000145\_71} improves substantially from 0.7912 to 0.9140, whereas \inlinecode{MASD\_000264\_91} regresses from 0.9217 to 0.8678. The persistent failure \inlinecode{SBVPI\_000396\_81} remains effectively unresolved for both methods, with near-zero F1 in either case.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.48\textwidth]{figures/run_compare/03_phase1_hard_case_comparison.png}\hfill
+    \includegraphics[width=0.48\textwidth]{figures/run_compare/04_phase2_hard_case_comparison.png}
+    \caption{Qualitative hard-example comparisons from the transferred local artifacts. Left: phase-1 hard cases between the earlier SAM2 baseline and FGO-SAM2. Right: phase-2 hard cases, again using the SAM2 baseline as reference. The examples show heterogeneous behavior: some clear FGO wins, some regressions, and one persistent catastrophic failure on \texttt{SBVPI\_000396\_81}.}
+    \label{fig:run-case-comparison}
+\end{figure*}
+
+\figref{fig:phase2-final} is now the direct three-approach final-test comparison. It remains useful for the earlier ConvNeXt-to-SAM2 baseline transition, but it should also be read as evidence that the FGO variant reaches only near-parity on the real-only final split.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/three_approach/06_phase2_final_test_comparison.png}
+    \caption{Full-width final phase-2 comparison for ConvNeXt, SAM2, and FGO-SAM2. FGO-SAM2 is evaluated only on the real final split, so the mixed all-test and SynCROI slots are marked as unavailable. The real-overall bars confirm near parity between SAM2 and FGO-SAM2, with a slight SBVPI gain and a slight MASD regression for FGO-SAM2.}
+    \label{fig:phase2-final}
+\end{figure*}
+
+\figref{fig:pipeline-progression} condenses the same evidence into a stage-by-stage view, which is useful for seeing how each approach moves from phase 1 to phase 2.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/three_approach/07_pipeline_progression.png}
+    \caption{Pipeline progression across phase 1 and phase 2 for ConvNeXt, SAM2, and FGO-SAM2. This graph highlights the main interaction between stages: SAM2 improves strongly from phase 1 to phase 2 and remains the most balanced baseline, while FGO-SAM2 recovers in phase 2 after a weak phase 1 but still does not establish a decisive overall lead.}
+    \label{fig:pipeline-progression}
+\end{figure}
+
+\figref{fig:summary-heatmap} now provides the compact three-approach overview in the same summary-heatmap format used elsewhere in the project.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/three_approach/08_summary_heatmap.png}
+    \caption{Summary heatmap across phases, datasets, selector quality, and runtime for all three approaches. The dominant pattern is still redistribution rather than uniform dominance: SAM2 remains the strongest balanced baseline, ConvNeXt retains some localized strengths, and FGO-SAM2 mixes selective gains with clear regressions and missing synthetic phase-2 coverage.}
+    \label{fig:summary-heatmap}
+\end{figure}
+
+\section{Conclusion}
+
+This merged report compared three layers of local SSBC 2026 Track 1 evidence under a common two-stage training curriculum. The earlier system used a ConvNeXt-Base encoder with an FPN decoder and auxiliary edge supervision. The later baseline replaced that encoder with a SAM2/Hiera-B+ foundation backbone and adapted it with LoRA while preserving the same pretraining--fine-tuning structure. A further transferred comparison then tested an FGO-SAM2 variant against the earlier SAM2 baselines.
+
+The combined evidence supports four restrained conclusions. First, the SAM2/Hiera-B+ baseline remains a stronger foundation-model-centered operating point than the earlier ConvNeXt pipeline because it improves real overall F1, real overall IoU, runtime, and synthetic retention, even though ConvNeXt keeps small MASD and SBVPI advantages. Second, the FGO-SAM2 phase-1 run underperforms the earlier SAM2 phase-1 baseline clearly enough that it should not be presented as a phase-1 improvement. Third, the phase-2 FGO comparison is near parity overall rather than a clear gain: SBVPI improves slightly, MASD regresses slightly, and the macro gap remains about 0.0011 F1. Fourth, hard-case behavior is heterogeneous, and \inlinecode{SBVPI\_000396\_81} remains an unresolved failure case.
+
+Within the currently available local evidence, the defensible submission narrative is therefore conservative. A LoRA-adapted SAM2/Hiera-B+ baseline is supported as the main Track 1 recipe, whereas the current FGO variant should be described as exploratory and selectively beneficial on some hard examples rather than as a dependable across-the-board upgrade. Future work should focus on reducing heterogeneous hard-case failures without sacrificing the cross-domain balance already achieved by the baseline.
+
+\printbibliography
+
+% [PLACEHOLDER: Replace author names, affiliation, and corresponding-email metadata before submission.]
+% [PLACEHOLDER: Replace acceptance date metadata if a camera-ready version is needed.]
+
+\end{document}

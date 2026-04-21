@@ -1,0 +1,275 @@
+{
+  "phase_name": "phase2_finetune",
+  "phase_kind": "finetuning",
+  "dataset_root": "/home/workspace/ssbc2026_track1_sam2/dataset_70_15_15",
+  "train_manifest": "/home/workspace/ssbc2026_track1_sam2/hosted_training_handoff/manifests/phase2_finetune_train_real.csv",
+  "val_manifest": "/home/workspace/ssbc2026_track1_sam2/hosted_training_handoff/manifests/phase2_finetune_val_real.csv",
+  "test_manifest": "/home/workspace/ssbc2026_track1_sam2/hosted_training_handoff/manifests/final_test_real.csv",
+  "output_dir": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune",
+  "device": "cuda",
+  "model_name": "sam2_hiera_b_plus",
+  "resolved_model_name": "hiera_base_plus_224",
+  "image_width": 400,
+  "image_height": 300,
+  "best_epoch": 0,
+  "best_selector_metric": 0.965199187784695,
+  "best_threshold": 0.5249999761581421,
+  "selector_name": "val",
+  "train_samples": 3090,
+  "val_samples": 676,
+  "test_samples": 669,
+  "train_dataset_counts": {
+    "MASD": 1807,
+    "SBVPI": 1283
+  },
+  "val_dataset_counts": {
+    "MASD": 397,
+    "SBVPI": 279
+  },
+  "test_dataset_counts": {
+    "MASD": 391,
+    "SBVPI": 278
+  },
+  "total_parameters": 77926722,
+  "trainable_parameters": 8970338,
+  "lora_module_count": 48,
+  "artifacts": {
+    "config_json": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/config.json",
+    "history_csv": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/history.csv",
+    "history_json": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/history.json",
+    "train_log": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/train.log",
+    "best_checkpoint": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/best.pt",
+    "last_checkpoint": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/last.pt",
+    "summary_json": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/summary.json",
+    "test_metrics_json": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/test_metrics.json",
+    "test_per_image_csv": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/test_per_image_metrics.csv"
+  },
+  "final_val_metrics": {
+    "loss": 0.1559592433406051,
+    "binary_f1": 0.9651994553883705,
+    "f1": 0.9651994553883705,
+    "iou": 0.9327396090138529,
+    "precision": 0.9651329682490187,
+    "recall": 0.9652659516888343,
+    "prob_f1": 0.9629008193640056,
+    "probabilistic_f1": 0.9629008193640056,
+    "prob_iou": 0.9284558674258289,
+    "probabilistic_iou": 0.9284558674258289,
+    "auc": 0.9951654751459795
+  },
+  "final_val_per_dataset": {
+    "MASD": {
+      "loss": 0.14223917973431893,
+      "binary_f1": 0.9719652327847216,
+      "f1": 0.9719652327847216,
+      "iou": 0.9454594959055389,
+      "precision": 0.9702043199670661,
+      "recall": 0.9737325493094605,
+      "prob_f1": 0.9702199117402502,
+      "probabilistic_f1": 0.9702199117402502,
+      "prob_iou": 0.9421622371625499,
+      "probabilistic_iou": 0.9421622371625499,
+      "auc": 0.9965473143331235
+    },
+    "SBVPI": {
+      "loss": 0.17548205786281162,
+      "binary_f1": 0.9533747093230232,
+      "f1": 0.9533747093230232,
+      "iou": 0.9109035657894075,
+      "precision": 0.9562269673058623,
+      "recall": 0.9505394163111504,
+      "prob_f1": 0.9501143645197557,
+      "probabilistic_f1": 0.9501143645197557,
+      "prob_iou": 0.9049693913424771,
+      "probabilistic_iou": 0.9049693913424771,
+      "auc": 0.9927286519359518
+    }
+  },
+  "final_val_per_domain": {
+    "real": {
+      "loss": 0.1559592433406051,
+      "binary_f1": 0.9651994553883705,
+      "f1": 0.9651994553883705,
+      "iou": 0.9327396090138529,
+      "precision": 0.9651329682490187,
+      "recall": 0.9652659516888343,
+      "prob_f1": 0.9629008284081313,
+      "probabilistic_f1": 0.9629008284081313,
+      "prob_iou": 0.9284558842431185,
+      "probabilistic_iou": 0.9284558842431185,
+      "auc": 0.9951654751459795
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.5249999761581421,
+    "micro": {
+      "loss": 0.14634069989704052,
+      "binary_f1": 0.9666831257219884,
+      "f1": 0.9666831257219884,
+      "iou": 0.9355147000743813,
+      "precision": 0.9678861294699732,
+      "recall": 0.9654831087333624,
+      "prob_f1": 0.9642423263811754,
+      "probabilistic_f1": 0.9642423263811754,
+      "prob_iou": 0.9309535916950733,
+      "probabilistic_iou": 0.9309535916950733,
+      "auc": 0.9959990354073853
+    },
+    "micro_per_dataset": {
+      "MASD": {
+        "loss": 0.1333510532708424,
+        "binary_f1": 0.9729738510367137,
+        "f1": 0.9729738510367137,
+        "iou": 0.9473700859699327,
+        "precision": 0.9748729541942366,
+        "recall": 0.9710821325965926,
+        "prob_f1": 0.9712439187771648,
+        "probabilistic_f1": 0.9712439187771648,
+        "prob_iou": 0.9440954338006882,
+        "probabilistic_iou": 0.9440954338006882,
+        "auc": 0.9965231288674359
+      },
+      "SBVPI": {
+        "loss": 0.16461031079935512,
+        "binary_f1": 0.9563854035580917,
+        "f1": 0.9563854035580917,
+        "iou": 0.9164162774445608,
+        "precision": 0.956470182579673,
+        "recall": 0.9563006395643707,
+        "prob_f1": 0.9527856258060671,
+        "probabilistic_f1": 0.9527856258060671,
+        "prob_iou": 0.9098286361275935,
+        "probabilistic_iou": 0.9098286361275935,
+        "auc": 0.9950896106719148
+      }
+    },
+    "micro_per_domain": {
+      "real": {
+        "loss": 0.14634069989704052,
+        "binary_f1": 0.9666831257219884,
+        "f1": 0.9666831257219884,
+        "iou": 0.9355147000743813,
+        "precision": 0.9678861294699732,
+        "recall": 0.9654831087333624,
+        "prob_f1": 0.9642423427560713,
+        "probabilistic_f1": 0.9642423427560713,
+        "prob_iou": 0.9309536222226433,
+        "probabilistic_iou": 0.9309536222226433,
+        "auc": 0.9959990354073853
+      }
+    },
+    "macro_all": {
+      "count": 669,
+      "binary_f1": 0.9607165726833081,
+      "f1": 0.9607165726833081,
+      "iou": 0.926567893486551,
+      "precision": 0.9628328660784276,
+      "recall": 0.9611829889597486,
+      "prob_f1": 0.9581762355762048,
+      "probabilistic_f1": 0.9581762355762048,
+      "prob_iou": 0.9218927635837622,
+      "probabilistic_iou": 0.9218927635837622,
+      "auc": 0.9944595923136699
+    },
+    "macro_by_dataset": {
+      "MASD": {
+        "count": 391,
+        "binary_f1": 0.9678488725010186,
+        "f1": 0.9678488725010186,
+        "iou": 0.9383073677006107,
+        "precision": 0.9692485629563449,
+        "recall": 0.967197631024121,
+        "prob_f1": 0.9661733485006738,
+        "probabilistic_f1": 0.9661733485006738,
+        "prob_iou": 0.9351532617196537,
+        "probabilistic_iou": 0.9351532617196537,
+        "auc": 0.994883400700427
+      },
+      "SBVPI": {
+        "count": 278,
+        "binary_f1": 0.9506851725799812,
+        "f1": 0.9506851725799812,
+        "iou": 0.9100566186027479,
+        "precision": 0.953809349965961,
+        "recall": 0.9527235463440312,
+        "prob_f1": 0.9469284976140924,
+        "probabilistic_f1": 0.9469284976140924,
+        "prob_iou": 0.9032422068530657,
+        "probabilistic_iou": 0.9032422068530657,
+        "auc": 0.9938613645908465
+      }
+    },
+    "macro_by_domain": {
+      "real": {
+        "count": 669,
+        "binary_f1": 0.9607165726833081,
+        "f1": 0.9607165726833081,
+        "iou": 0.926567893486551,
+        "precision": 0.9628328660784276,
+        "recall": 0.9611829889597486,
+        "prob_f1": 0.9581762355762048,
+        "probabilistic_f1": 0.9581762355762048,
+        "prob_iou": 0.9218927635837622,
+        "probabilistic_iou": 0.9218927635837622,
+        "auc": 0.9944595923136699
+      }
+    },
+    "macro_real": {
+      "count": 669,
+      "binary_f1": 0.9607165726833081,
+      "f1": 0.9607165726833081,
+      "iou": 0.926567893486551,
+      "precision": 0.9628328660784276,
+      "recall": 0.9611829889597486,
+      "prob_f1": 0.9581762355762048,
+      "probabilistic_f1": 0.9581762355762048,
+      "prob_iou": 0.9218927635837622,
+      "probabilistic_iou": 0.9218927635837622,
+      "auc": 0.9944595923136699
+    },
+    "macro_synthetic": {
+      "count": 0,
+      "binary_f1": null,
+      "f1": null,
+      "iou": null,
+      "precision": null,
+      "recall": null,
+      "prob_f1": null,
+      "probabilistic_f1": null,
+      "prob_iou": null,
+      "probabilistic_iou": null,
+      "auc": null
+    },
+    "macro_MASD": {
+      "count": 391,
+      "binary_f1": 0.9678488725010186,
+      "f1": 0.9678488725010186,
+      "iou": 0.9383073677006107,
+      "precision": 0.9692485629563449,
+      "recall": 0.967197631024121,
+      "prob_f1": 0.9661733485006738,
+      "probabilistic_f1": 0.9661733485006738,
+      "prob_iou": 0.9351532617196537,
+      "probabilistic_iou": 0.9351532617196537,
+      "auc": 0.994883400700427
+    },
+    "macro_SBVPI": {
+      "count": 278,
+      "binary_f1": 0.9506851725799812,
+      "f1": 0.9506851725799812,
+      "iou": 0.9100566186027479,
+      "precision": 0.953809349965961,
+      "recall": 0.9527235463440312,
+      "prob_f1": 0.9469284976140924,
+      "probabilistic_f1": 0.9469284976140924,
+      "prob_iou": 0.9032422068530657,
+      "probabilistic_iou": 0.9032422068530657,
+      "auc": 0.9938613645908465
+    },
+    "artifacts": {
+      "per_image_csv": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/test_per_image_metrics.csv",
+      "probability_masks_dir": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/test_predictions/probabilities",
+      "binary_masks_dir": "/home/workspace/ssbc2026_track1_sam2/runs/phase2_finetune/test_predictions/binary"
+    }
+  }
+}

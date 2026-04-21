@@ -1,0 +1,54 @@
+{
+  "phase1": {
+    "sam2_best_selector_f1": 0.8555987505037382,
+    "fgo_best_selector_f1": 0.7304364759936087,
+    "sam2_real_macro_f1": 0.8601884381137603,
+    "fgo_real_macro_f1": 0.7430984211576044,
+    "shared_hard_mean_delta_f1": -0.10178134290568669,
+    "shared_hard_median_delta_f1": -0.11345436181636082,
+    "selected_samples": {
+      "MASD_000237_87": {
+        "sam2_f1": 0.40643712597064485,
+        "fgo_f1": 0.6758058541401238
+      },
+      "MASD_000008_66": {
+        "sam2_f1": 0.8494458557871236,
+        "fgo_f1": 0.9203529842983915
+      },
+      "MASD_000001_77": {
+        "sam2_f1": 0.837464860731059,
+        "fgo_f1": 0.672813523105979
+      }
+    }
+  },
+  "phase2": {
+    "sam2_real_macro_f1": 0.9607165726833081,
+    "fgo_real_macro_f1": 0.9596055270213826,
+    "sam2_MASD_f1": 0.9678488725010186,
+    "fgo_MASD_f1": 0.9655691862107763,
+    "sam2_SBVPI_f1": 0.9506851725799812,
+    "fgo_SBVPI_f1": 0.9512177905355808,
+    "shared_real_mean_delta_f1": -0.001111045661925279,
+    "shared_real_median_delta_f1": -0.0010233655299406452,
+    "selected_samples": {
+      "MASD_000145_71": {
+        "sam2_f1": 0.7911550268711073,
+        "fgo_f1": 0.9140392623481043
+      },
+      "MASD_000264_91": {
+        "sam2_f1": 0.9216983145035847,
+        "fgo_f1": 0.867799811173796
+      },
+      "SBVPI_000396_81": {
+        "sam2_f1": 5.211318984563483e-11,
+        "fgo_f1": 5.928033670879836e-11
+      }
+    }
+  },
+  "files": [
+    "01_three_run_learning_curves.png",
+    "02_three_run_metric_bars.png",
+    "03_phase1_hard_case_comparison.png",
+    "04_phase2_hard_case_comparison.png"
+  ]
+}
