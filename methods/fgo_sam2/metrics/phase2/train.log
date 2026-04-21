@@ -1,0 +1,636 @@
+2026-04-20 06:35:18,784 | INFO | Starting run: phase2_finetune
+2026-04-20 06:35:18,784 | INFO | Phase kind: finetuning
+2026-04-20 06:35:18,784 | INFO | Device: cuda
+2026-04-20 06:35:18,784 | INFO | Output dir: /home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16
+2026-04-20 06:35:18,841 | INFO | Train samples: 3090 | per dataset: {'MASD': 1807, 'SBVPI': 1283}
+2026-04-20 06:35:18,841 | INFO | Val samples: 676 | per dataset: {'MASD': 397, 'SBVPI': 279}
+2026-04-20 06:35:18,841 | INFO | Test samples: 669 | per dataset: {'MASD': 391, 'SBVPI': 278}
+2026-04-20 06:35:26,250 | INFO | Loaded init checkpoint /home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase1_fgo_sam2_a100_bs16/best.pt | missing=0 unexpected=0
+2026-04-20 06:35:26,250 | INFO | Finetuning initialized from pretrained checkpoint /home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase1_fgo_sam2_a100_bs16/best.pt
+2026-04-20 06:35:26,263 | INFO | Model: FGO-SAM2 | SAM backbone: hiera_base_plus_224 | Florence backend: florence | trainable params: 7551779 / 308023972
+2026-04-20 06:35:26,265 | INFO | Epoch 1/20
+2026-04-20 06:37:56,601 | INFO | New best checkpoint at epoch 1 | val f1=0.943154 | threshold=0.3500
+2026-04-20 06:37:57,065 | INFO | {"epoch": 1, "learning_rate": 8.27739753512318e-05, "epoch_seconds": 150.79992866516113, "threshold": 0.3499999940395355, "train_loss": 0.3027335151306634, "train_binary_f1": 0.9225522616585131, "train_f1": 0.9225522616585131, "train_iou": 0.8562385244583627, "train_precision": 0.9059364661788801, "train_recall": 0.9397889460222529, "train_prob_f1": 0.9153174719893314, "train_probabilistic_f1": 0.9153174719893314, "train_prob_iou": 0.8438574867321276, "train_probabilistic_iou": 0.8438574867321276, "train_auc": 0.9929137505159906, "train_optimizer_steps": 194, "val_loss": 0.23304875997396615, "val_binary_f1": 0.9431540849563266, "val_f1": 0.9431540849563266, "val_iou": 0.892423456940132, "val_precision": 0.9447557089475908, "val_recall": 0.9415578821718792, "val_prob_f1": 0.9378081506625007, "val_probabilistic_f1": 0.9378081506625007, "val_prob_iou": 0.8828990273719649, "val_probabilistic_iou": 0.8828990273719649, "val_auc": 0.9942054488641503, "val_MASD_loss": 0.22456547122458068, "val_MASD_binary_f1": 0.9475232454616352, "val_MASD_f1": 0.9475232454616352, "val_MASD_iou": 0.9002794991678881, "val_MASD_precision": 0.9463058664006367, "val_MASD_recall": 0.9487437607618368, "val_MASD_prob_f1": 0.9418208065857198, "val_MASD_probabilistic_f1": 0.9418208065857198, "val_MASD_prob_iou": 0.8900390524093429, "val_MASD_probabilistic_iou": 0.8900390524093429, "val_MASD_auc": 0.99478630449617, "val_SBVPI_loss": 0.245119962961443, "val_SBVPI_binary_f1": 0.9353717827705643, "val_SBVPI_f1": 0.9353717827705643, "val_SBVPI_iou": 0.8785900726967129, "val_SBVPI_precision": 0.9419715260885746, "val_SBVPI_recall": 0.9288638756978148, "val_SBVPI_prob_f1": 0.9306664682031253, "val_SBVPI_probabilistic_f1": 0.9306664682031253, "val_SBVPI_prob_iou": 0.8703238424023616, "val_SBVPI_probabilistic_iou": 0.8703238424023616, "val_SBVPI_auc": 0.993240218643028, "val_domain_real_loss": 0.23304875997396615, "val_domain_real_binary_f1": 0.9431540849563266, "val_domain_real_f1": 0.9431540849563266, "val_domain_real_iou": 0.892423456940132, "val_domain_real_precision": 0.9447557089475908, "val_domain_real_recall": 0.9415578821718792, "val_domain_real_prob_f1": 0.9378081564055666, "val_domain_real_probabilistic_f1": 0.9378081564055666, "val_domain_real_prob_iou": 0.8828990375524358, "val_domain_real_probabilistic_iou": 0.8828990375524358, "val_domain_real_auc": 0.9942054488641503}
+2026-04-20 06:37:57,066 | INFO | Epoch 2/20
+2026-04-20 06:40:24,033 | INFO | New best checkpoint at epoch 2 | val f1=0.948519 | threshold=0.7000
+2026-04-20 06:40:24,841 | INFO | {"epoch": 2, "learning_rate": 0.00014999996967868712, "epoch_seconds": 147.77438306808472, "threshold": 0.699999988079071, "train_loss": 0.2015084140701973, "train_binary_f1": 0.9525829703492545, "train_f1": 0.9525829703492545, "train_iou": 0.909459120276943, "train_precision": 0.946677577869131, "train_recall": 0.9585625012039739, "train_prob_f1": 0.9472680472395089, "train_probabilistic_f1": 0.9472680472395089, "train_prob_iou": 0.8998188425416062, "train_probabilistic_iou": 0.8998188425416062, "train_auc": 0.9974527416830818, "train_optimizer_steps": 194, "val_loss": 0.21911838368551265, "val_binary_f1": 0.9485189170903032, "val_f1": 0.9485189170903032, "val_iou": 0.9020789175450805, "val_precision": 0.9453564122786378, "val_recall": 0.9517026520046198, "val_prob_f1": 0.943371628605472, "val_probabilistic_f1": 0.943371628605472, "val_prob_iou": 0.8928130780365329, "val_probabilistic_iou": 0.8928130780365329, "val_auc": 0.9959347170677555, "val_MASD_loss": 0.21422831725413613, "val_MASD_binary_f1": 0.9524433677863431, "val_MASD_f1": 0.9524433677863431, "val_MASD_iou": 0.9092046563379425, "val_MASD_precision": 0.9466652659052796, "val_MASD_recall": 0.95829243771252, "val_MASD_prob_f1": 0.9467010129368738, "val_MASD_probabilistic_f1": 0.9467010129368738, "val_MASD_prob_iou": 0.8987960916743426, "val_MASD_probabilistic_iou": 0.8987960916743426, "val_MASD_auc": 0.9965306786407825, "val_SBVPI_loss": 0.22607665025632442, "val_SBVPI_binary_f1": 0.9415328020530258, "val_SBVPI_f1": 0.9415328020530258, "val_SBVPI_iou": 0.8895247806254732, "val_SBVPI_precision": 0.9430085596401064, "val_SBVPI_recall": 0.9400616562110508, "val_SBVPI_prob_f1": 0.9374430909700567, "val_SBVPI_probabilistic_f1": 0.9374430909700567, "val_SBVPI_prob_iou": 0.8822521250423264, "val_SBVPI_probabilistic_iou": 0.8822521250423264, "val_SBVPI_auc": 0.9949247077918386, "val_domain_real_loss": 0.21911838368551265, "val_domain_real_binary_f1": 0.9485189170903032, "val_domain_real_f1": 0.9485189170903032, "val_domain_real_iou": 0.9020789175450805, "val_domain_real_precision": 0.9453564122786378, "val_domain_real_recall": 0.9517026520046198, "val_domain_real_prob_f1": 0.9433716382520643, "val_domain_real_probabilistic_f1": 0.9433716382520643, "val_domain_real_prob_iou": 0.8928130953171557, "val_domain_real_probabilistic_iou": 0.8928130953171557, "val_domain_real_auc": 0.9959347170677555}
+2026-04-20 06:40:24,841 | INFO | Epoch 3/20
+2026-04-20 06:42:47,639 | INFO | New best checkpoint at epoch 3 | val f1=0.952891 | threshold=0.5250
+2026-04-20 06:42:48,488 | INFO | {"epoch": 3, "learning_rate": 0.0001488499860029786, "epoch_seconds": 143.63991284370422, "threshold": 0.5249999761581421, "train_loss": 0.1811971181033113, "train_binary_f1": 0.957708572862268, "train_f1": 0.957708572862268, "train_iou": 0.91884913175604, "train_precision": 0.9661144932341812, "train_recall": 0.949447666378854, "train_prob_f1": 0.9535507451508356, "train_probabilistic_f1": 0.9535507451508356, "train_prob_iou": 0.9112250218843931, "train_probabilistic_iou": 0.9112250218843931, "train_auc": 0.9976921160955071, "train_optimizer_steps": 194, "val_loss": 0.19671532846766815, "val_binary_f1": 0.9528913063596003, "val_f1": 0.9528913063596003, "val_iou": 0.9100213876047226, "val_precision": 0.9567093114529169, "val_recall": 0.9491036536834274, "val_prob_f1": 0.9491930812449103, "val_probabilistic_f1": 0.9491930812449103, "val_prob_iou": 0.9032992306231119, "val_probabilistic_iou": 0.9032992306231119, "val_auc": 0.994806252893172, "val_MASD_loss": 0.1903349251981346, "val_MASD_binary_f1": 0.956636557746218, "val_MASD_f1": 0.956636557746218, "val_MASD_iou": 0.9168775893467981, "val_MASD_precision": 0.9608437152684064, "val_MASD_recall": 0.9524660825895275, "val_MASD_prob_f1": 0.9529232869596387, "val_MASD_probabilistic_f1": 0.9529232869596387, "val_MASD_prob_iou": 0.9100797249063775, "val_MASD_probabilistic_iou": 0.9100797249063775, "val_MASD_auc": 0.9938593383021123, "val_SBVPI_loss": 0.2057942535501227, "val_SBVPI_binary_f1": 0.9462823036383339, "val_SBVPI_f1": 0.9462823036383339, "val_SBVPI_iou": 0.8980415787888195, "val_SBVPI_precision": 0.9494214452934356, "val_SBVPI_recall": 0.9431638519224824, "val_SBVPI_prob_f1": 0.9426126506713063, "val_SBVPI_probabilistic_f1": 0.9426126506713063, "val_SBVPI_prob_iou": 0.8914544431326522, "val_SBVPI_probabilistic_iou": 0.8914544431326522, "val_SBVPI_auc": 0.9965213676259027, "val_domain_real_loss": 0.19671532846766815, "val_domain_real_binary_f1": 0.9528913063596003, "val_domain_real_f1": 0.9528913063596003, "val_domain_real_iou": 0.9100213876047226, "val_domain_real_precision": 0.9567093114529169, "val_domain_real_recall": 0.9491036536834274, "val_domain_real_prob_f1": 0.9491930886023126, "val_domain_real_probabilistic_f1": 0.9491930886023126, "val_domain_real_prob_iou": 0.9032992439493832, "val_domain_real_probabilistic_iou": 0.9032992439493832, "val_domain_real_auc": 0.994806252893172}
+2026-04-20 06:42:48,488 | INFO | Epoch 4/20
+2026-04-20 06:45:11,145 | INFO | New best checkpoint at epoch 4 | val f1=0.954535 | threshold=0.4000
+2026-04-20 06:45:11,917 | INFO | {"epoch": 4, "learning_rate": 0.0001454583867095138, "epoch_seconds": 143.42838168144226, "threshold": 0.4000000059604645, "train_loss": 0.16539817786139577, "train_binary_f1": 0.9624915595664207, "train_f1": 0.9624915595664207, "train_iou": 0.9276951608838886, "train_precision": 0.9633651756494818, "train_recall": 0.9616195265042204, "train_prob_f1": 0.958210949556808, "train_probabilistic_f1": 0.958210949556808, "train_prob_iou": 0.9197744487227738, "train_probabilistic_iou": 0.9197744487227738, "train_auc": 0.9982135649037953, "train_optimizer_steps": 194, "val_loss": 0.18978865612188034, "val_binary_f1": 0.9545345026599436, "val_f1": 0.9545345026599436, "val_iou": 0.913023437969535, "val_precision": 0.9572930721828047, "val_recall": 0.9517917858380918, "val_prob_f1": 0.9506989828707946, "val_probabilistic_f1": 0.9506989828707946, "val_prob_iou": 0.9060307455641543, "val_probabilistic_iou": 0.9060307455641543, "val_auc": 0.9953412593006484, "val_MASD_loss": 0.17945827911572731, "val_MASD_binary_f1": 0.9586052958775165, "val_MASD_f1": 0.9586052958775165, "val_MASD_iou": 0.9205014122721875, "val_MASD_precision": 0.9562654597211053, "val_MASD_recall": 0.9609566105666494, "val_MASD_prob_f1": 0.9550580460954381, "val_MASD_probabilistic_f1": 0.9550580460954381, "val_MASD_prob_iou": 0.9139819130878476, "val_MASD_probabilistic_iou": 0.9139819130878476, "val_MASD_auc": 0.9953797585874097, "val_SBVPI_loss": 0.20448815315214108, "val_SBVPI_binary_f1": 0.9472360808299887, "val_SBVPI_f1": 0.9472360808299887, "val_SBVPI_iou": 0.8997611559263872, "val_SBVPI_precision": 0.9591632156227926, "val_SBVPI_recall": 0.9356019291655043, "val_SBVPI_prob_f1": 0.9428847563159046, "val_SBVPI_probabilistic_f1": 0.9428847563159046, "val_SBVPI_prob_iou": 0.8919413109869869, "val_SBVPI_probabilistic_iou": 0.8919413109869869, "val_SBVPI_auc": 0.9953075585898578, "val_domain_real_loss": 0.18978865612188034, "val_domain_real_binary_f1": 0.9545345026599436, "val_domain_real_f1": 0.9545345026599436, "val_domain_real_iou": 0.913023437969535, "val_domain_real_precision": 0.9572930721828047, "val_domain_real_recall": 0.9517917858380918, "val_domain_real_prob_f1": 0.9506989865051889, "val_domain_real_probabilistic_f1": 0.9506989865051889, "val_domain_real_prob_iou": 0.9060307521659465, "val_domain_real_probabilistic_iou": 0.9060307521659465, "val_domain_real_auc": 0.9953412593006484}
+2026-04-20 06:45:11,917 | INFO | Epoch 5/20
+2026-04-20 06:47:31,860 | INFO | {"epoch": 5, "learning_rate": 0.0001399282238265926, "epoch_seconds": 139.934734582901, "threshold": 0.625, "train_loss": 0.16362234380060028, "train_binary_f1": 0.9629801752752034, "train_f1": 0.9629801752752034, "train_iou": 0.928603438734413, "train_precision": 0.9599069463675092, "train_recall": 0.9660731458281746, "train_prob_f1": 0.9588006701134886, "train_probabilistic_f1": 0.9588006701134886, "train_prob_iou": 0.920861781785815, "train_probabilistic_iou": 0.920861781785815, "train_auc": 0.9981244956820517, "train_optimizer_steps": 194, "val_loss": 0.19777829689387033, "val_binary_f1": 0.9544504089393508, "val_f1": 0.9544504089393508, "val_iou": 0.912869573188892, "val_precision": 0.9587530197930025, "val_recall": 0.9501862433417593, "val_prob_f1": 0.9501252565423158, "val_probabilistic_f1": 0.9501252565423158, "val_prob_iou": 0.9049891546234877, "val_probabilistic_iou": 0.9049891546234877, "val_auc": 0.9940177552156056, "val_MASD_loss": 0.19243684827680851, "val_MASD_binary_f1": 0.9586866307679842, "val_MASD_f1": 0.9586866307679842, "val_MASD_iou": 0.9206514187703518, "val_MASD_precision": 0.959516847517189, "val_MASD_recall": 0.9578578494578608, "val_MASD_prob_f1": 0.9537655033763577, "val_MASD_probabilistic_f1": 0.9537655033763577, "val_MASD_prob_iou": 0.9116173347890085, "val_MASD_probabilistic_iou": 0.9116173347890085, "val_MASD_auc": 0.9937530686142765, "val_SBVPI_loss": 0.20537885281133822, "val_SBVPI_binary_f1": 0.946891620460153, "val_SBVPI_f1": 0.946891620460153, "val_SBVPI_iou": 0.8991397645833085, "val_SBVPI_precision": 0.9573762055854143, "val_SBVPI_recall": 0.9366341889220835, "val_SBVPI_prob_f1": 0.9436281793996739, "val_SBVPI_probabilistic_f1": 0.9436281793996739, "val_SBVPI_prob_iou": 0.8932727672188702, "val_SBVPI_probabilistic_iou": 0.8932727672188702, "val_SBVPI_auc": 0.9945291472791387, "val_domain_real_loss": 0.19777829689387033, "val_domain_real_binary_f1": 0.9544504089393508, "val_domain_real_f1": 0.9544504089393508, "val_domain_real_iou": 0.912869573188892, "val_domain_real_precision": 0.9587530197930025, "val_domain_real_recall": 0.9501862433417593, "val_domain_real_prob_f1": 0.9501252586962473, "val_domain_real_probabilistic_f1": 0.9501252586962473, "val_domain_real_prob_iou": 0.9049891585317789, "val_domain_real_probabilistic_iou": 0.9049891585317789, "val_domain_real_auc": 0.9940177552156056}
+2026-04-20 06:47:31,860 | INFO | Epoch 6/20
+2026-04-20 06:49:56,916 | INFO | New best checkpoint at epoch 6 | val f1=0.956861 | threshold=0.6250
+2026-04-20 06:49:57,652 | INFO | {"epoch": 6, "learning_rate": 0.00013242752855501506, "epoch_seconds": 145.7863073348999, "threshold": 0.625, "train_loss": 0.15461820366891843, "train_binary_f1": 0.9651644113101112, "train_f1": 0.9651644113101112, "train_iou": 0.9326741579616709, "train_precision": 0.9625689191720124, "train_recall": 0.9677739383771979, "train_prob_f1": 0.961206740321061, "train_probabilistic_f1": 0.961206740321061, "train_prob_iou": 0.9253109137598209, "train_probabilistic_iou": 0.9253109137598209, "train_auc": 0.9983485497517959, "train_optimizer_steps": 194, "val_loss": 0.18404745350222615, "val_binary_f1": 0.9568608019534885, "val_f1": 0.9568608019534885, "val_iou": 0.9172896615767174, "val_precision": 0.9595828099527826, "val_recall": 0.95415419308223, "val_prob_f1": 0.9533940678003971, "val_probabilistic_f1": 0.9533940678003971, "val_prob_iou": 0.9109389106907677, "val_probabilistic_iou": 0.9109389106907677, "val_auc": 0.9950629944928328, "val_MASD_loss": 0.17495288157493102, "val_MASD_binary_f1": 0.9614115155548413, "val_MASD_f1": 0.9614115155548413, "val_MASD_iou": 0.9256905212736484, "val_MASD_precision": 0.962528233792305, "val_MASD_recall": 0.9602973855312675, "val_MASD_prob_f1": 0.9581026251088128, "val_MASD_probabilistic_f1": 0.9581026251088128, "val_MASD_prob_iou": 0.9195748527621359, "val_MASD_probabilistic_iou": 0.9195748527621359, "val_MASD_auc": 0.9949833038660398, "val_SBVPI_loss": 0.1969884752052232, "val_SBVPI_binary_f1": 0.9487845184976369, "val_SBVPI_f1": 0.9487845184976369, "val_SBVPI_iou": 0.9025594991634623, "val_SBVPI_precision": 0.9543310225048505, "val_SBVPI_recall": 0.9433021137236259, "val_SBVPI_prob_f1": 0.945041878621672, "val_SBVPI_probabilistic_f1": 0.945041878621672, "val_SBVPI_prob_iou": 0.895809852041299, "val_SBVPI_probabilistic_iou": 0.895809852041299, "val_SBVPI_auc": 0.9952127572714154, "val_domain_real_loss": 0.18404745350222615, "val_domain_real_binary_f1": 0.9568608019534885, "val_domain_real_f1": 0.9568608019534885, "val_domain_real_iou": 0.9172896615767174, "val_domain_real_precision": 0.9595828099527826, "val_domain_real_recall": 0.95415419308223, "val_domain_real_prob_f1": 0.9533940587014244, "val_domain_real_probabilistic_f1": 0.9533940587014244, "val_domain_real_prob_iou": 0.9109388940774651, "val_domain_real_probabilistic_iou": 0.9109388940774651, "val_domain_real_auc": 0.9950629944928328}
+2026-04-20 06:49:57,653 | INFO | Epoch 7/20
+2026-04-20 06:52:24,878 | INFO | New best checkpoint at epoch 7 | val f1=0.957176 | threshold=0.7000
+2026-04-20 06:52:25,541 | INFO | {"epoch": 7, "learning_rate": 0.0001231842057250732, "epoch_seconds": 147.88644742965698, "threshold": 0.699999988079071, "train_loss": 0.15429239447159288, "train_binary_f1": 0.965399634777705, "train_f1": 0.965399634777705, "train_iou": 0.9331135646470404, "train_precision": 0.969521527886352, "train_recall": 0.9613126415152091, "train_prob_f1": 0.9617322003182048, "train_probabilistic_f1": 0.9617322003182048, "train_prob_iou": 0.9262853000092598, "train_probabilistic_iou": 0.9262853000092598, "train_auc": 0.9983554150545914, "train_optimizer_steps": 194, "val_loss": 0.18237022623507934, "val_binary_f1": 0.9571764406952998, "val_f1": 0.9571764406952998, "val_iou": 0.9178699811246103, "val_precision": 0.9594456279470845, "val_recall": 0.9549179618379463, "val_prob_f1": 0.9541430667792852, "val_probabilistic_f1": 0.9541430667792852, "val_prob_iou": 0.9123074451885189, "val_probabilistic_iou": 0.9123074451885189, "val_auc": 0.9964969914308709, "val_MASD_loss": 0.1700116313374613, "val_MASD_binary_f1": 0.9622838515473977, "val_MASD_f1": 0.9622838515473977, "val_MASD_iou": 0.9273093157337098, "val_MASD_precision": 0.9603790204619677, "val_MASD_recall": 0.9641962537943825, "val_MASD_prob_f1": 0.9588167534311391, "val_MASD_probabilistic_f1": 0.9588167534311391, "val_MASD_prob_iou": 0.9208914536330202, "val_MASD_probabilistic_iou": 0.9208914536330202, "val_MASD_auc": 0.9975318039865713, "val_SBVPI_loss": 0.1999557537417258, "val_SBVPI_binary_f1": 0.9480444908390702, "val_SBVPI_f1": 0.9480444908390702, "val_SBVPI_iou": 0.9012210902296354, "val_SBVPI_precision": 0.9577563003794838, "val_SBVPI_recall": 0.9385276629080538, "val_SBVPI_prob_f1": 0.9457827038996294, "val_SBVPI_probabilistic_f1": 0.9457827038996294, "val_SBVPI_prob_iou": 0.89714208579025, "val_SBVPI_probabilistic_iou": 0.89714208579025, "val_SBVPI_auc": 0.9947012656530558, "val_domain_real_loss": 0.18237022623507934, "val_domain_real_binary_f1": 0.9571764406952998, "val_domain_real_f1": 0.9571764406952998, "val_domain_real_iou": 0.9178699811246103, "val_domain_real_precision": 0.9594456279470845, "val_domain_real_recall": 0.9549179618379463, "val_domain_real_prob_f1": 0.9541430530272333, "val_domain_real_probabilistic_f1": 0.9541430530272333, "val_domain_real_prob_iou": 0.912307420043444, "val_domain_real_probabilistic_iou": 0.912307420043444, "val_domain_real_auc": 0.9964969914308709}
+2026-04-20 06:52:25,543 | INFO | Epoch 8/20
+2026-04-20 06:54:50,180 | INFO | New best checkpoint at epoch 8 | val f1=0.958504 | threshold=0.5250
+2026-04-20 06:54:50,890 | INFO | {"epoch": 8, "learning_rate": 0.00011247910902360773, "epoch_seconds": 145.3403606414795, "threshold": 0.5249999761581421, "train_loss": 0.15022267141774248, "train_binary_f1": 0.9662296684906578, "train_f1": 0.9662296684906578, "train_iou": 0.9346656980181742, "train_precision": 0.972377745811704, "train_recall": 0.9601588479038794, "train_prob_f1": 0.9629530321218907, "train_probabilistic_f1": 0.9629530321218907, "train_prob_iou": 0.9285529604239424, "train_probabilistic_iou": 0.9285529604239424, "train_auc": 0.9985278031346164, "train_optimizer_steps": 194, "val_loss": 0.17865428734107835, "val_binary_f1": 0.9585041690324962, "val_f1": 0.9585041690324962, "val_iou": 0.9203149360109221, "val_precision": 0.9597609329602735, "val_recall": 0.9572506921525586, "val_prob_f1": 0.9548946181939164, "val_probabilistic_f1": 0.9548946181939164, "val_prob_iou": 0.9136826149949909, "val_probabilistic_iou": 0.9136826149949909, "val_auc": 0.9963510189221291, "val_MASD_loss": 0.16562443588782919, "val_MASD_binary_f1": 0.9638094226826179, "val_MASD_f1": 0.9638094226826179, "val_MASD_iou": 0.9301468704510442, "val_MASD_precision": 0.9637839160186975, "val_MASD_recall": 0.9638349306966542, "val_MASD_prob_f1": 0.9605080428656669, "val_MASD_probabilistic_f1": 0.9605080428656669, "val_MASD_prob_iou": 0.9240168105904325, "val_MASD_probabilistic_iou": 0.9240168105904325, "val_MASD_auc": 0.9967073063911381, "val_SBVPI_loss": 0.19719497202545083, "val_SBVPI_binary_f1": 0.9490976064833578, "val_SBVPI_f1": 0.9490976064833578, "val_SBVPI_iou": 0.9031263153825348, "val_SBVPI_precision": 0.9526013977659774, "val_SBVPI_recall": 0.9456194955411437, "val_SBVPI_prob_f1": 0.9449436311380828, "val_SBVPI_probabilistic_f1": 0.9449436311380828, "val_SBVPI_prob_iou": 0.8956333130877191, "val_SBVPI_probabilistic_iou": 0.8956333130877191, "val_SBVPI_auc": 0.9957106598041808, "val_domain_real_loss": 0.17865428734107835, "val_domain_real_binary_f1": 0.9585041690324962, "val_domain_real_f1": 0.9585041690324962, "val_domain_real_iou": 0.9203149360109221, "val_domain_real_precision": 0.9597609329602735, "val_domain_real_recall": 0.9572506921525586, "val_domain_real_prob_f1": 0.9548946295854526, "val_domain_real_probabilistic_f1": 0.9548946295854526, "val_domain_real_prob_iou": 0.9136826358539257, "val_domain_real_probabilistic_iou": 0.9136826358539257, "val_domain_real_auc": 0.9963510189221291}
+2026-04-20 06:54:50,890 | INFO | Epoch 9/20
+2026-04-20 06:57:13,056 | INFO | New best checkpoint at epoch 9 | val f1=0.958992 | threshold=0.3500
+2026-04-20 06:57:13,930 | INFO | {"epoch": 9, "learning_rate": 0.00010063750739685235, "epoch_seconds": 143.03272557258606, "threshold": 0.3499999940395355, "train_loss": 0.14352158270414594, "train_binary_f1": 0.9679522061701267, "train_f1": 0.9679522061701267, "train_iou": 0.937894748631853, "train_precision": 0.9686138998371117, "train_recall": 0.9672914159376493, "train_prob_f1": 0.9643284684472798, "train_probabilistic_f1": 0.9643284684472798, "train_prob_iou": 0.9311141989212747, "train_probabilistic_iou": 0.9311141989212747, "train_auc": 0.9986222188513277, "train_optimizer_steps": 194, "val_loss": 0.17691663172118058, "val_binary_f1": 0.9589921067310958, "val_f1": 0.9589921067310958, "val_iou": 0.9212150195324036, "val_precision": 0.9616330397682188, "val_recall": 0.9563656395563839, "val_prob_f1": 0.9559522256772756, "val_probabilistic_f1": 0.9559522256772756, "val_prob_iou": 0.9156211518169345, "val_probabilistic_iou": 0.9156211518169345, "val_auc": 0.9955107987237491, "val_MASD_loss": 0.1652060057264131, "val_MASD_binary_f1": 0.9639319250070446, "val_MASD_f1": 0.9639319250070446, "val_MASD_iou": 0.9303750866115669, "val_MASD_precision": 0.9666533428044788, "val_MASD_recall": 0.961225787398722, "val_MASD_prob_f1": 0.9608487001988459, "val_MASD_probabilistic_f1": 0.9608487001988459, "val_MASD_prob_iou": 0.9246475468805307, "val_MASD_probabilistic_iou": 0.9246475468805307, "val_MASD_auc": 0.9955852007818429, "val_SBVPI_loss": 0.19358013896104684, "val_SBVPI_binary_f1": 0.9502674741386478, "val_SBVPI_f1": 0.9502674741386478, "val_SBVPI_iou": 0.9052472422524248, "val_SBVPI_precision": 0.9527679529923556, "val_SBVPI_recall": 0.9477800856254058, "val_SBVPI_prob_f1": 0.9473046300439351, "val_SBVPI_probabilistic_f1": 0.9473046300439351, "val_SBVPI_prob_iou": 0.8998848642067133, "val_SBVPI_probabilistic_iou": 0.8998848642067133, "val_SBVPI_auc": 0.9953963457232154, "val_domain_real_loss": 0.17691663172118058, "val_domain_real_binary_f1": 0.9589921067310958, "val_domain_real_f1": 0.9589921067310958, "val_domain_real_iou": 0.9212150195324036, "val_domain_real_precision": 0.9616330397682188, "val_domain_real_recall": 0.9563656395563839, "val_domain_real_prob_f1": 0.9559522241219933, "val_domain_real_probabilistic_f1": 0.9559522241219933, "val_domain_real_prob_iou": 0.9156211489632994, "val_domain_real_probabilistic_iou": 0.9156211489632994, "val_domain_real_auc": 0.9955107987237491}
+2026-04-20 06:57:13,930 | INFO | Epoch 10/20
+2026-04-20 06:59:36,187 | INFO | {"epoch": 10, "learning_rate": 8.801920191809653e-05, "epoch_seconds": 142.25155091285706, "threshold": 0.699999988079071, "train_loss": 0.14142154966357456, "train_binary_f1": 0.9684369184055414, "train_f1": 0.9684369184055414, "train_iou": 0.9388053291987299, "train_precision": 0.9640110056993217, "train_recall": 0.972903658555677, "train_prob_f1": 0.965037868929295, "train_probabilistic_f1": 0.965037868929295, "train_prob_iou": 0.9324378544468386, "train_probabilistic_iou": 0.9324378544468386, "train_auc": 0.998713515211706, "train_optimizer_steps": 194, "val_loss": 0.18310266027789143, "val_binary_f1": 0.9587726819724601, "val_f1": 0.9587726819724601, "val_iou": 0.9208101491120358, "val_precision": 0.9605208181649741, "val_recall": 0.9570308973932571, "val_prob_f1": 0.9565664143300967, "val_probabilistic_f1": 0.9565664143300967, "val_prob_iou": 0.9167487298350359, "val_probabilistic_iou": 0.9167487298350359, "val_auc": 0.9947752364951631, "val_MASD_loss": 0.1718845443251151, "val_MASD_binary_f1": 0.9633274623554297, "val_MASD_f1": 0.9633274623554297, "val_MASD_iou": 0.929249524198082, "val_MASD_precision": 0.9621523465326274, "val_MASD_recall": 0.9645054521218712, "val_MASD_prob_f1": 0.9607623564455684, "val_MASD_probabilistic_f1": 0.9607623564455684, "val_MASD_prob_iou": 0.9244876399584088, "val_MASD_probabilistic_iou": 0.9244876399584088, "val_MASD_auc": 0.995577770209768, "val_SBVPI_loss": 0.19906535573757678, "val_SBVPI_binary_f1": 0.9506584175381295, "val_SBVPI_f1": 0.9506584175381295, "val_SBVPI_iou": 0.9059570624350881, "val_SBVPI_precision": 0.9575895110317836, "val_SBVPI_recall": 0.9438269384162142, "val_SBVPI_prob_f1": 0.9490907919758046, "val_SBVPI_probabilistic_f1": 0.9490907919758046, "val_SBVPI_prob_iou": 0.9031139747649516, "val_SBVPI_probabilistic_iou": 0.9031139747649516, "val_SBVPI_auc": 0.9933836757495826, "val_domain_real_loss": 0.18310266027789143, "val_domain_real_binary_f1": 0.9587726819724601, "val_domain_real_f1": 0.9587726819724601, "val_domain_real_iou": 0.9208101491120358, "val_domain_real_precision": 0.9605208181649741, "val_domain_real_recall": 0.9570308973932571, "val_domain_real_prob_f1": 0.9565664245612191, "val_domain_real_probabilistic_f1": 0.9565664245612191, "val_domain_real_prob_iou": 0.9167487486292277, "val_domain_real_probabilistic_iou": 0.9167487486292277, "val_domain_real_auc": 0.9947752364951631}
+2026-04-20 06:59:36,187 | INFO | Epoch 11/20
+2026-04-20 07:01:59,655 | INFO | New best checkpoint at epoch 11 | val f1=0.959583 | threshold=0.7000
+2026-04-20 07:02:00,567 | INFO | {"epoch": 11, "learning_rate": 7.500759341414152e-05, "epoch_seconds": 144.37794756889343, "threshold": 0.699999988079071, "train_loss": 0.13400296642170756, "train_binary_f1": 0.9704190025701668, "train_f1": 0.9704190025701668, "train_iou": 0.9425377944937278, "train_precision": 0.9665062395885912, "train_recall": 0.9743635748555084, "train_prob_f1": 0.9672617658076064, "train_probabilistic_f1": 0.9672617658076064, "train_prob_iou": 0.9365991630628555, "train_probabilistic_iou": 0.9365991630628555, "train_auc": 0.9988170976726086, "train_optimizer_steps": 194, "val_loss": 0.17950547834825234, "val_binary_f1": 0.9595827392555938, "val_f1": 0.9595827392555938, "val_iou": 0.9223056704855394, "val_precision": 0.9555295192521617, "val_recall": 0.9636704921053222, "val_prob_f1": 0.9561051813077268, "val_probabilistic_f1": 0.9561051813077268, "val_prob_iou": 0.9159018362649606, "val_probabilistic_iou": 0.9159018362649606, "val_auc": 0.9968986309359216, "val_MASD_loss": 0.16692817999373755, "val_MASD_binary_f1": 0.9647404610053762, "val_MASD_f1": 0.9647404610053762, "val_MASD_iou": 0.9318827063813142, "val_MASD_precision": 0.9607044697873547, "val_MASD_recall": 0.9688105062880598, "val_MASD_prob_f1": 0.961423442587337, "val_MASD_probabilistic_f1": 0.961423442587337, "val_MASD_prob_iou": 0.9257126359393992, "val_MASD_probabilistic_iou": 0.9257126359393992, "val_MASD_auc": 0.9972429689078517, "val_SBVPI_loss": 0.19740220754804577, "val_SBVPI_binary_f1": 0.9504725469736968, "val_SBVPI_f1": 0.9504725469736968, "val_SBVPI_iou": 0.9056195187967984, "val_SBVPI_precision": 0.946389922204143, "val_SBVPI_recall": 0.9545905483662716, "val_SBVPI_prob_f1": 0.9467207697240017, "val_SBVPI_probabilistic_f1": 0.9467207697240017, "val_SBVPI_prob_iou": 0.8988317081653074, "val_SBVPI_probabilistic_iou": 0.8988317081653074, "val_SBVPI_auc": 0.9962842981602286, "val_domain_real_loss": 0.17950547834825234, "val_domain_real_binary_f1": 0.9595827392555938, "val_domain_real_f1": 0.9595827392555938, "val_domain_real_iou": 0.9223056704855394, "val_domain_real_precision": 0.9555295192521617, "val_domain_real_recall": 0.9636704921053222, "val_domain_real_prob_f1": 0.9561051906428619, "val_domain_real_probabilistic_f1": 0.9561051906428619, "val_domain_real_prob_iou": 0.9159018533981069, "val_domain_real_probabilistic_iou": 0.9159018533981069, "val_domain_real_auc": 0.9968986309359216}
+2026-04-20 07:02:00,568 | INFO | Epoch 12/20
+2026-04-20 07:04:23,097 | INFO | New best checkpoint at epoch 12 | val f1=0.960037 | threshold=0.4500
+2026-04-20 07:04:23,783 | INFO | {"epoch": 12, "learning_rate": 6.199803302518846e-05, "epoch_seconds": 143.2096700668335, "threshold": 0.44999998807907104, "train_loss": 0.1329369141253067, "train_binary_f1": 0.9706965261155687, "train_f1": 0.9706965261155687, "train_iou": 0.9430615467101374, "train_precision": 0.9755121151108989, "train_recall": 0.965928247621156, "train_prob_f1": 0.9677901486156907, "train_probabilistic_f1": 0.9677901486156907, "train_prob_iou": 0.9375904980152786, "train_probabilistic_iou": 0.9375904980152786, "train_auc": 0.9989561872152397, "train_optimizer_steps": 194, "val_loss": 0.17286654495628628, "val_binary_f1": 0.960037034825732, "val_f1": 0.960037034825732, "val_iou": 0.9231454070721271, "val_precision": 0.9615503768913217, "val_recall": 0.9585284488404813, "val_prob_f1": 0.9571675612903767, "val_probabilistic_f1": 0.9571675612903767, "val_prob_iou": 0.9178536510378963, "val_probabilistic_iou": 0.9178536510378963, "val_auc": 0.9960184198117742, "val_MASD_loss": 0.1609737355853208, "val_MASD_binary_f1": 0.9648316845796212, "val_MASD_f1": 0.9648316845796212, "val_MASD_iou": 0.9320529523624489, "val_MASD_precision": 0.9640490763346157, "val_MASD_recall": 0.9656155644886745, "val_MASD_prob_f1": 0.9623671254709137, "val_MASD_probabilistic_f1": 0.9623671254709137, "val_MASD_prob_iou": 0.9274639895229564, "val_MASD_probabilistic_iou": 0.9274639895229564, "val_MASD_auc": 0.9965884391320504, "val_SBVPI_loss": 0.1897892880397031, "val_SBVPI_binary_f1": 0.9515110016934575, "val_SBVPI_f1": 0.9515110016934575, "val_SBVPI_iou": 0.9075069011027249, "val_SBVPI_precision": 0.9570774701710691, "val_SBVPI_recall": 0.9460089091913748, "val_SBVPI_prob_f1": 0.9479143803944751, "val_SBVPI_probabilistic_f1": 0.9479143803944751, "val_SBVPI_prob_iou": 0.9009859679955571, "val_SBVPI_probabilistic_iou": 0.9009859679955571, "val_SBVPI_auc": 0.9950026760646414, "val_domain_real_loss": 0.17286654495628628, "val_domain_real_binary_f1": 0.960037034825732, "val_domain_real_f1": 0.960037034825732, "val_domain_real_iou": 0.9231454070721271, "val_domain_real_precision": 0.9615503768913217, "val_domain_real_recall": 0.9585284488404813, "val_domain_real_prob_f1": 0.9571675750097547, "val_domain_real_probabilistic_f1": 0.9571675750097547, "val_domain_real_prob_iou": 0.9178536762689482, "val_domain_real_probabilistic_iou": 0.9178536762689482, "val_domain_real_auc": 0.9960184198117742}
+2026-04-20 07:04:23,783 | INFO | Epoch 13/20
+2026-04-20 07:06:53,163 | INFO | {"epoch": 13, "learning_rate": 4.9385809660500445e-05, "epoch_seconds": 149.37254428863525, "threshold": 0.4749999940395355, "train_loss": 0.12722265458029836, "train_binary_f1": 0.9720575845587935, "train_f1": 0.9720575845587935, "train_iou": 0.9456342786882418, "train_precision": 0.9711695943574125, "train_recall": 0.9729472001163489, "train_prob_f1": 0.9689303175034144, "train_probabilistic_f1": 0.9689303175034144, "train_prob_iou": 0.9397331082001081, "train_probabilistic_iou": 0.9397331082001081, "train_auc": 0.9990151514267164, "train_optimizer_steps": 194, "val_loss": 0.17254716387161842, "val_binary_f1": 0.9598289744683645, "val_f1": 0.9598289744683645, "val_iou": 0.9227607296384708, "val_precision": 0.9625266171502308, "val_recall": 0.9571464107196411, "val_prob_f1": 0.9570338688417211, "val_probabilistic_f1": 0.9570338688417211, "val_prob_iou": 0.9176078112708028, "val_probabilistic_iou": 0.9176078112708028, "val_auc": 0.9962385563388011, "val_MASD_loss": 0.16015542747091585, "val_MASD_binary_f1": 0.9647357969457537, "val_MASD_f1": 0.9647357969457537, "val_MASD_iou": 0.9318740028869795, "val_MASD_precision": 0.9671679061006936, "val_MASD_recall": 0.9623158890178173, "val_MASD_prob_f1": 0.9623865605710334, "val_MASD_probabilistic_f1": 0.9623865605710334, "val_MASD_prob_iou": 0.9275000920387779, "val_MASD_probabilistic_iou": 0.9275000920387779, "val_MASD_auc": 0.9965389280871856, "val_SBVPI_loss": 0.1901798497177794, "val_SBVPI_binary_f1": 0.9511540763999533, "val_SBVPI_f1": 0.9511540763999533, "val_SBVPI_iou": 0.9068577710015179, "val_SBVPI_precision": 0.9543145999058869, "val_SBVPI_recall": 0.9480144179976533, "val_SBVPI_prob_f1": 0.9475733898942439, "val_SBVPI_probabilistic_f1": 0.9475733898942439, "val_SBVPI_prob_iou": 0.9003700408136187, "val_SBVPI_probabilistic_iou": 0.9003700408136187, "val_SBVPI_auc": 0.9956983159402963, "val_domain_real_loss": 0.17254716387161842, "val_domain_real_binary_f1": 0.9598289744683645, "val_domain_real_f1": 0.9598289744683645, "val_domain_real_iou": 0.9227607296384708, "val_domain_real_precision": 0.9625266171502308, "val_domain_real_recall": 0.9571464107196411, "val_domain_real_prob_f1": 0.9570338783326379, "val_domain_real_probabilistic_f1": 0.9570338783326379, "val_domain_real_prob_iou": 0.9176078287208962, "val_domain_real_probabilistic_iou": 0.9176078287208962, "val_domain_real_auc": 0.9962385563388011}
+2026-04-20 07:06:53,163 | INFO | Epoch 14/20
+2026-04-20 07:09:20,235 | INFO | New best checkpoint at epoch 14 | val f1=0.960414 | threshold=0.6250
+2026-04-20 07:09:21,019 | INFO | {"epoch": 14, "learning_rate": 3.755413934492062e-05, "epoch_seconds": 147.8533456325531, "threshold": 0.625, "train_loss": 0.12413809878154866, "train_binary_f1": 0.9729497526251433, "train_f1": 0.9729497526251433, "train_iou": 0.9473243934383991, "train_precision": 0.9717419309570983, "train_recall": 0.9741605805413318, "train_prob_f1": 0.9698996547558932, "train_probabilistic_f1": 0.9698996547558932, "train_prob_iou": 0.9415584212099775, "train_probabilistic_iou": 0.9415584212099775, "train_auc": 0.9990149843875784, "train_optimizer_steps": 194, "val_loss": 0.17245563088789495, "val_binary_f1": 0.9604138338569701, "val_f1": 0.9604138338569701, "val_iou": 0.9238424530216738, "val_precision": 0.9611932645403766, "val_recall": 0.9596356662285239, "val_prob_f1": 0.9576047813110231, "val_probabilistic_f1": 0.9576047813110231, "val_prob_iou": 0.918658071470636, "val_probabilistic_iou": 0.918658071470636, "val_auc": 0.9970685702782415, "val_MASD_loss": 0.16088406666550287, "val_MASD_binary_f1": 0.9653994665008754, "val_MASD_f1": 0.9653994665008754, "val_MASD_iou": 0.9331132502278935, "val_MASD_precision": 0.9645593360519973, "val_MASD_recall": 0.9662410617315483, "val_MASD_prob_f1": 0.9630219012736937, "val_MASD_probabilistic_f1": 0.9630219012736937, "val_MASD_prob_iou": 0.9286810420167549, "val_MASD_probabilistic_iou": 0.9286810420167549, "val_MASD_auc": 0.9973926667476793, "val_SBVPI_loss": 0.18892126169896895, "val_SBVPI_binary_f1": 0.9515654702305616, "val_SBVPI_f1": 0.9515654702305616, "val_SBVPI_iou": 0.9076060003859601, "val_SBVPI_precision": 0.9551912671903907, "val_SBVPI_recall": 0.9479670954017979, "val_SBVPI_prob_f1": 0.9479989076801072, "val_SBVPI_probabilistic_f1": 0.9479989076801072, "val_SBVPI_prob_iou": 0.901138710407207, "val_SBVPI_probabilistic_iou": 0.901138710407207, "val_SBVPI_auc": 0.9964589322872468, "val_domain_real_loss": 0.17245563088789495, "val_domain_real_binary_f1": 0.9604138338569701, "val_domain_real_f1": 0.9604138338569701, "val_domain_real_iou": 0.9238424530216738, "val_domain_real_precision": 0.9611932645403766, "val_domain_real_recall": 0.9596356662285239, "val_domain_real_prob_f1": 0.9576047885925947, "val_domain_real_probabilistic_f1": 0.9576047885925947, "val_domain_real_prob_iou": 0.9186580848732743, "val_domain_real_probabilistic_iou": 0.9186580848732743, "val_domain_real_auc": 0.9970685702782415}
+2026-04-20 07:09:21,019 | INFO | Epoch 15/20
+2026-04-20 07:11:49,486 | INFO | {"epoch": 15, "learning_rate": 2.6862521393873776e-05, "epoch_seconds": 148.46457266807556, "threshold": 0.5, "train_loss": 0.12219033137108516, "train_binary_f1": 0.97312579216353, "train_f1": 0.97312579216353, "train_iou": 0.9476582279866759, "train_precision": 0.9758611807024064, "train_recall": 0.9704056956268824, "train_prob_f1": 0.9702153738090173, "train_probabilistic_f1": 0.9702153738090173, "train_prob_iou": 0.9421536786752176, "train_probabilistic_iou": 0.9421536786752176, "train_auc": 0.9990840898820682, "train_optimizer_steps": 194, "val_loss": 0.1749796717477268, "val_binary_f1": 0.9597127202753779, "val_f1": 0.9597127202753779, "val_iou": 0.9225458572649572, "val_precision": 0.9613944924909159, "val_recall": 0.9580368216503137, "val_prob_f1": 0.9568259383619795, "val_probabilistic_f1": 0.9568259383619795, "val_prob_iou": 0.9172255844432611, "val_probabilistic_iou": 0.9172255844432611, "val_auc": 0.9952882822664366, "val_MASD_loss": 0.16412094085282583, "val_MASD_binary_f1": 0.9643527262093852, "val_MASD_f1": 0.9643527262093852, "val_MASD_iou": 0.9311594310287943, "val_MASD_precision": 0.9654351837924359, "val_MASD_recall": 0.9632726932368574, "val_MASD_prob_f1": 0.9618751721758931, "val_MASD_probabilistic_f1": 0.9618751721758931, "val_MASD_prob_iou": 0.9265505904448641, "val_MASD_probabilistic_iou": 0.9265505904448641, "val_MASD_auc": 0.9951799537583256, "val_SBVPI_loss": 0.19043098416806978, "val_SBVPI_binary_f1": 0.9515018090494137, "val_SBVPI_f1": 0.9515018090494137, "val_SBVPI_iou": 0.9074901771521219, "val_SBVPI_precision": 0.9542316486635786, "val_SBVPI_recall": 0.9487875437805426, "val_SBVPI_prob_f1": 0.947887075635301, "val_SBVPI_probabilistic_f1": 0.947887075635301, "val_SBVPI_prob_iou": 0.90093663302129, "val_SBVPI_probabilistic_iou": 0.90093663302129, "val_SBVPI_auc": 0.9954755983221424, "val_domain_real_loss": 0.1749796717477268, "val_domain_real_binary_f1": 0.9597127202753779, "val_domain_real_f1": 0.9597127202753779, "val_domain_real_iou": 0.9225458572649572, "val_domain_real_precision": 0.9613944924909159, "val_domain_real_recall": 0.9580368216503137, "val_domain_real_prob_f1": 0.9568259527737998, "val_domain_real_probabilistic_f1": 0.9568259527737998, "val_domain_real_prob_iou": 0.917225610930414, "val_domain_real_probabilistic_iou": 0.917225610930414, "val_domain_real_auc": 0.9952882822664366}
+2026-04-20 07:11:49,486 | INFO | Epoch 16/20
+2026-04-20 07:14:14,661 | INFO | New best checkpoint at epoch 16 | val f1=0.960522 | threshold=0.4500
+2026-04-20 07:14:15,415 | INFO | {"epoch": 16, "learning_rate": 1.7635815208582716e-05, "epoch_seconds": 145.9245491027832, "threshold": 0.44999998807907104, "train_loss": 0.1174657464509643, "train_binary_f1": 0.9741671980031291, "train_f1": 0.9741671980031291, "train_iou": 0.949635453367089, "train_precision": 0.9766962312015942, "train_recall": 0.9716512282113219, "train_prob_f1": 0.9714090068186669, "train_probabilistic_f1": 0.9714090068186669, "train_prob_iou": 0.9444074595813763, "train_probabilistic_iou": 0.9444074595813763, "train_auc": 0.9991218788379769, "train_optimizer_steps": 194, "val_loss": 0.17220506142582415, "val_binary_f1": 0.9605222908539036, "val_f1": 0.9605222908539036, "val_iou": 0.9240431828431909, "val_precision": 0.962328558133073, "val_recall": 0.9587227915109185, "val_prob_f1": 0.9583073113339678, "val_probabilistic_f1": 0.9583073113339678, "val_prob_iou": 0.9199520374489317, "val_probabilistic_iou": 0.9199520374489317, "val_auc": 0.9957228735628337, "val_MASD_loss": 0.16008672508544824, "val_MASD_binary_f1": 0.9654773586050318, "val_MASD_f1": 0.9654773586050318, "val_MASD_iou": 0.9332587997331512, "val_MASD_precision": 0.9665671041175667, "val_MASD_recall": 0.9643900675685546, "val_MASD_prob_f1": 0.9635922259942233, "val_MASD_probabilistic_f1": 0.9635922259942233, "val_MASD_prob_iou": 0.9297423756962847, "val_MASD_probabilistic_iou": 0.9297423756962847, "val_MASD_auc": 0.9959310625789141, "val_SBVPI_loss": 0.1894487156449253, "val_SBVPI_binary_f1": 0.9517509045481075, "val_SBVPI_f1": 0.9517509045481075, "val_SBVPI_iou": 0.9079434541632758, "val_SBVPI_precision": 0.9548099188824014, "val_SBVPI_recall": 0.948711428520944, "val_SBVPI_prob_f1": 0.9489522060031683, "val_SBVPI_probabilistic_f1": 0.9489522060031683, "val_SBVPI_prob_iou": 0.9028630395527406, "val_SBVPI_probabilistic_iou": 0.9028630395527406, "val_SBVPI_auc": 0.995340282264192, "val_domain_real_loss": 0.17220506142582415, "val_domain_real_binary_f1": 0.9605222908539036, "val_domain_real_f1": 0.9605222908539036, "val_domain_real_iou": 0.9240431828431909, "val_domain_real_precision": 0.962328558133073, "val_domain_real_recall": 0.9587227915109185, "val_domain_real_prob_f1": 0.9583073288992368, "val_domain_real_probabilistic_f1": 0.9583073288992368, "val_domain_real_prob_iou": 0.9199520698236184, "val_domain_real_probabilistic_iou": 0.9199520698236184, "val_domain_real_auc": 0.9957228735628337}
+2026-04-20 07:14:15,415 | INFO | Epoch 17/20
+2026-04-20 07:16:38,825 | INFO | New best checkpoint at epoch 17 | val f1=0.960544 | threshold=0.4250
+2026-04-20 07:16:39,662 | INFO | {"epoch": 17, "learning_rate": 1.0154369587548923e-05, "epoch_seconds": 144.24250388145447, "threshold": 0.42500001192092896, "train_loss": 0.11755454474186049, "train_binary_f1": 0.9746668725974742, "train_f1": 0.9746668725974742, "train_iou": 0.9505855673137142, "train_precision": 0.9734029232452129, "train_recall": 0.9759341086566946, "train_prob_f1": 0.9717170800909644, "train_probabilistic_f1": 0.9717170800909644, "train_prob_iou": 0.9449900035069388, "train_probabilistic_iou": 0.9449900035069388, "train_auc": 0.9991722466525533, "train_optimizer_steps": 194, "val_loss": 0.17191989217284162, "val_binary_f1": 0.9605438393269013, "val_f1": 0.9605438393269013, "val_iou": 0.924083069270479, "val_precision": 0.9622484988653307, "val_recall": 0.9588452088452131, "val_prob_f1": 0.95825158138043, "val_probabilistic_f1": 0.95825158138043, "val_prob_iou": 0.9198493266255415, "val_probabilistic_iou": 0.9198493266255415, "val_auc": 0.9955032648645495, "val_MASD_loss": 0.1598786372757078, "val_MASD_binary_f1": 0.9654378632376169, "val_MASD_f1": 0.9654378632376169, "val_MASD_iou": 0.9331849957885738, "val_MASD_precision": 0.9668309801940159, "val_MASD_recall": 0.9640487552185345, "val_MASD_prob_f1": 0.9635644888838063, "val_MASD_probabilistic_f1": 0.9635644888838063, "val_MASD_prob_iou": 0.9296907318875026, "val_MASD_probabilistic_iou": 0.9296907318875026, "val_MASD_auc": 0.9956964995882325, "val_SBVPI_loss": 0.18905386419492812, "val_SBVPI_binary_f1": 0.9518905415416292, "val_SBVPI_f1": 0.9518905415416292, "val_SBVPI_iou": 0.9081976446827856, "val_SBVPI_precision": 0.9541386175593677, "val_SBVPI_recall": 0.9496530341481135, "val_SBVPI_prob_f1": 0.9488545699908638, "val_SBVPI_probabilistic_f1": 0.9488545699908638, "val_SBVPI_prob_iou": 0.902686291451251, "val_SBVPI_probabilistic_iou": 0.902686291451251, "val_SBVPI_auc": 0.9951483509385942, "val_domain_real_loss": 0.17191989217284162, "val_domain_real_binary_f1": 0.9605438393269013, "val_domain_real_f1": 0.9605438393269013, "val_domain_real_iou": 0.924083069270479, "val_domain_real_precision": 0.9622484988653307, "val_domain_real_recall": 0.9588452088452131, "val_domain_real_prob_f1": 0.9582515880276579, "val_domain_real_probabilistic_f1": 0.9582515880276579, "val_domain_real_prob_iou": 0.9198493388757889, "val_domain_real_probabilistic_iou": 0.9198493388757889, "val_domain_real_auc": 0.9955032648645495}
+2026-04-20 07:16:39,662 | INFO | Epoch 18/20
+2026-04-20 07:19:02,960 | INFO | New best checkpoint at epoch 18 | val f1=0.960734 | threshold=0.5250
+2026-04-20 07:19:03,666 | INFO | {"epoch": 18, "learning_rate": 4.645504470173391e-06, "epoch_seconds": 143.99696230888367, "threshold": 0.5249999761581421, "train_loss": 0.11563020792690296, "train_binary_f1": 0.9751888680659909, "train_f1": 0.9751888680659909, "train_iou": 0.9515791131441251, "train_precision": 0.973238551663985, "train_recall": 0.9771470168166861, "train_prob_f1": 0.9722872968647155, "train_probabilistic_f1": 0.9722872968647155, "train_prob_iou": 0.9460691630049138, "train_probabilistic_iou": 0.9460691630049138, "train_auc": 0.9992109963757295, "train_optimizer_steps": 194, "val_loss": 0.1720729928750258, "val_binary_f1": 0.9607335750259255, "val_f1": 0.9607335750259255, "val_iou": 0.9244343432435007, "val_precision": 0.9635659477987517, "val_recall": 0.9579178047975273, "val_prob_f1": 0.9586787497665902, "val_probabilistic_f1": 0.9586787497665902, "val_prob_iou": 0.9206368827599635, "val_probabilistic_iou": 0.9206368827599635, "val_auc": 0.9955915691250792, "val_MASD_loss": 0.15966380085392623, "val_MASD_binary_f1": 0.9657677545366528, "val_MASD_f1": 0.9657677545366528, "val_MASD_iou": 0.9338016279931242, "val_MASD_precision": 0.9677078578901466, "val_MASD_recall": 0.9638354148276471, "val_MASD_prob_f1": 0.9641112465745275, "val_MASD_probabilistic_f1": 0.9641112465745275, "val_MASD_prob_iou": 0.930709251728445, "val_MASD_probabilistic_iou": 0.930709251728445, "val_MASD_auc": 0.995867355570091, "val_SBVPI_loss": 0.1897305170054077, "val_SBVPI_binary_f1": 0.9518176043604016, "val_SBVPI_f1": 0.9518176043604016, "val_SBVPI_iou": 0.9080648638251723, "val_SBVPI_precision": 0.9562111774437297, "val_SBVPI_recall": 0.9474642215518654, "val_SBVPI_prob_f1": 0.9490642629906384, "val_SBVPI_probabilistic_f1": 0.9490642629906384, "val_SBVPI_prob_iou": 0.9030659340707129, "val_SBVPI_probabilistic_iou": 0.9030659340707129, "val_SBVPI_auc": 0.9950883445139245, "val_domain_real_loss": 0.1720729928750258, "val_domain_real_binary_f1": 0.9607335750259255, "val_domain_real_f1": 0.9607335750259255, "val_domain_real_iou": 0.9244343432435007, "val_domain_real_precision": 0.9635659477987517, "val_domain_real_recall": 0.9579178047975273, "val_domain_real_prob_f1": 0.9586787593983336, "val_domain_real_probabilistic_f1": 0.9586787593983336, "val_domain_real_prob_iou": 0.9206369005249728, "val_domain_real_probabilistic_iou": 0.9206369005249728, "val_domain_real_auc": 0.9955915691250792}
+2026-04-20 07:19:03,667 | INFO | Epoch 19/20
+2026-04-20 07:21:25,432 | INFO | {"epoch": 19, "learning_rate": 1.276603935427256e-06, "epoch_seconds": 141.76122546195984, "threshold": 0.42500001192092896, "train_loss": 0.11301867814318647, "train_binary_f1": 0.9755000210039098, "train_f1": 0.9755000210039098, "train_iou": 0.952171831140304, "train_precision": 0.9754794013306981, "train_recall": 0.9755206415488573, "train_prob_f1": 0.9726918038324839, "train_probabilistic_f1": 0.9726918038324839, "train_prob_iou": 0.9468354360076324, "train_probabilistic_iou": 0.9468354360076324, "train_auc": 0.9991529707519452, "train_optimizer_steps": 194, "val_loss": 0.17227678168454819, "val_binary_f1": 0.960718908975, "val_f1": 0.960718908975, "val_iou": 0.924407186151618, "val_precision": 0.9614550895398, "val_recall": 0.9599838549259828, "val_prob_f1": 0.9586918535371521, "val_probabilistic_f1": 0.9586918535371521, "val_prob_iou": 0.920661051960147, "val_probabilistic_iou": 0.920661051960147, "val_auc": 0.9953843513369588, "val_MASD_loss": 0.1604416629003938, "val_MASD_binary_f1": 0.9656134394583384, "val_MASD_f1": 0.9656134394583384, "val_MASD_iou": 0.9335131335742565, "val_MASD_precision": 0.9658998649442102, "val_MASD_recall": 0.9653271837938819, "val_MASD_prob_f1": 0.9639374504268794, "val_MASD_probabilistic_f1": 0.9639374504268794, "val_MASD_prob_iou": 0.9303853814849762, "val_MASD_probabilistic_iou": 0.9303853814849762, "val_MASD_auc": 0.995597254695824, "val_SBVPI_loss": 0.1891174345781299, "val_SBVPI_binary_f1": 0.9520613891070094, "val_SBVPI_f1": 0.9520613891070094, "val_SBVPI_iou": 0.9085087420299677, "val_SBVPI_precision": 0.9535828741811609, "val_SBVPI_recall": 0.95054475149652, "val_SBVPI_prob_f1": 0.9494115478289654, "val_SBVPI_probabilistic_f1": 0.9494115478289654, "val_SBVPI_prob_iou": 0.903695015747628, "val_SBVPI_probabilistic_iou": 0.903695015747628, "val_SBVPI_auc": 0.9949914301315407, "val_domain_real_loss": 0.17227678168454819, "val_domain_real_binary_f1": 0.960718908975, "val_domain_real_f1": 0.960718908975, "val_domain_real_iou": 0.924407186151618, "val_domain_real_precision": 0.9614550895398, "val_domain_real_recall": 0.9599838549259828, "val_domain_real_prob_f1": 0.9586918617288471, "val_domain_real_probabilistic_f1": 0.9586918617288471, "val_domain_real_prob_iou": 0.9206610670694781, "val_domain_real_probabilistic_iou": 0.9206610670694781, "val_domain_real_auc": 0.9953843513369588}
+2026-04-20 07:21:25,432 | INFO | Epoch 20/20
+2026-04-20 07:23:51,262 | INFO | New best checkpoint at epoch 20 | val f1=0.960788 | threshold=0.4750
+2026-04-20 07:23:51,985 | INFO | {"epoch": 20, "learning_rate": 1.5003032131289212e-07, "epoch_seconds": 146.54745483398438, "threshold": 0.4749999940395355, "train_loss": 0.11428393306373393, "train_binary_f1": 0.9751050999178693, "train_f1": 0.9751050999178693, "train_iou": 0.9514196039415643, "train_precision": 0.9752362768831275, "train_recall": 0.9749739582365371, "train_prob_f1": 0.9722536746980163, "train_probabilistic_f1": 0.9722536746980163, "train_prob_iou": 0.9460054984018927, "train_probabilistic_iou": 0.9460054984018927, "train_auc": 0.9992061371796671, "train_optimizer_steps": 194, "val_loss": 0.17200368536999944, "val_binary_f1": 0.9607882427149593, "val_f1": 0.9607882427149593, "val_iou": 0.9245355780279465, "val_precision": 0.9628098185804213, "val_recall": 0.9587751383171658, "val_prob_f1": 0.958760218409725, "val_probabilistic_f1": 0.958760218409725, "val_prob_iou": 0.9207871571574267, "val_probabilistic_iou": 0.9207871571574267, "val_auc": 0.9954133573757742, "val_MASD_loss": 0.16008592609043987, "val_MASD_binary_f1": 0.9657023888767206, "val_MASD_f1": 0.9657023888767206, "val_MASD_iou": 0.9336794153744037, "val_MASD_precision": 0.9671767020238788, "val_MASD_recall": 0.9642325636188527, "val_MASD_prob_f1": 0.9640303224684027, "val_MASD_probabilistic_f1": 0.9640303224684027, "val_MASD_prob_iou": 0.930558435615028, "val_MASD_probabilistic_iou": 0.930558435615028, "val_MASD_auc": 0.9956287953064198, "val_SBVPI_loss": 0.18896193065310038, "val_SBVPI_binary_f1": 0.9520934898436871, "val_SBVPI_f1": 0.9520934898436871, "val_SBVPI_iou": 0.9085672057726595, "val_SBVPI_precision": 0.9550710061921499, "val_SBVPI_recall": 0.9491344811248555, "val_SBVPI_prob_f1": 0.9494369346597503, "val_SBVPI_probabilistic_f1": 0.9494369346597503, "val_SBVPI_prob_iou": 0.9037410184911332, "val_SBVPI_probabilistic_iou": 0.9037410184911332, "val_SBVPI_auc": 0.9950165707119322, "val_domain_real_loss": 0.17200368536999944, "val_domain_real_binary_f1": 0.9607882427149593, "val_domain_real_f1": 0.9607882427149593, "val_domain_real_iou": 0.9245355780279465, "val_domain_real_precision": 0.9628098185804213, "val_domain_real_recall": 0.9587751383171658, "val_domain_real_prob_f1": 0.9587602256923494, "val_domain_real_probabilistic_f1": 0.9587602256923494, "val_domain_real_prob_iou": 0.9207871705917688, "val_domain_real_probabilistic_iou": 0.9207871705917688, "val_domain_real_auc": 0.9954133573757742}
+2026-04-20 07:24:54,408 | INFO | Run complete. Summary written to /home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/summary.json
+2026-04-20 07:24:54,409 | INFO | {
+  "phase_name": "phase2_finetune",
+  "phase_kind": "finetuning",
+  "dataset_root": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/dataset_70_15_15",
+  "train_manifest": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/hosted_training_handoff/manifests/phase2_finetune_train_real.csv",
+  "val_manifest": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/hosted_training_handoff/manifests/phase2_finetune_val_real.csv",
+  "test_manifest": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/hosted_training_handoff/manifests/final_test_real.csv",
+  "output_dir": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16",
+  "device": "cuda",
+  "model_name": "FGO-SAM2",
+  "sam_model_name": "sam2_hiera_b",
+  "resolved_sam_model_name": "hiera_base_plus_224",
+  "florence_model_name": "microsoft/Florence-2-base",
+  "florence_backend": "florence",
+  "image_width": 400,
+  "image_height": 300,
+  "canvas_width": 672,
+  "canvas_height": 448,
+  "best_epoch": 20,
+  "best_selector_metric": 0.9607882427149593,
+  "best_threshold": 0.4749999940395355,
+  "selector_name": "val",
+  "train_samples": 3090,
+  "val_samples": 676,
+  "test_samples": 669,
+  "train_dataset_counts": {
+    "MASD": 1807,
+    "SBVPI": 1283
+  },
+  "val_dataset_counts": {
+    "MASD": 397,
+    "SBVPI": 279
+  },
+  "test_dataset_counts": {
+    "MASD": 391,
+    "SBVPI": 278
+  },
+  "total_parameters": 308023972,
+  "trainable_parameters": 7551779,
+  "lora_module_count": 48,
+  "artifacts": {
+    "config_json": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/config.json",
+    "history_csv": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/history.csv",
+    "history_json": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/history.json",
+    "train_log": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/train.log",
+    "best_checkpoint": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/best.pt",
+    "last_checkpoint": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/last.pt",
+    "summary_json": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/summary.json",
+    "test_metrics_json": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_metrics.json",
+    "test_per_image_csv": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_per_image_metrics.csv"
+  },
+  "final_val_metrics": {
+    "loss": 0.17200368536999944,
+    "binary_f1": 0.9607882427149593,
+    "f1": 0.9607882427149593,
+    "iou": 0.9245355780279465,
+    "precision": 0.9628098185804213,
+    "recall": 0.9587751383171658,
+    "prob_f1": 0.958760218409725,
+    "probabilistic_f1": 0.958760218409725,
+    "prob_iou": 0.9207871571574267,
+    "probabilistic_iou": 0.9207871571574267,
+    "auc": 0.9954133573757742
+  },
+  "final_val_per_dataset": {
+    "MASD": {
+      "loss": 0.16008592609043987,
+      "binary_f1": 0.9657023888767206,
+      "f1": 0.9657023888767206,
+      "iou": 0.9336794153744037,
+      "precision": 0.9671767020238788,
+      "recall": 0.9642325636188527,
+      "prob_f1": 0.9640303224684027,
+      "probabilistic_f1": 0.9640303224684027,
+      "prob_iou": 0.930558435615028,
+      "probabilistic_iou": 0.930558435615028,
+      "auc": 0.9956287953064198
+    },
+    "SBVPI": {
+      "loss": 0.18896193065310038,
+      "binary_f1": 0.9520934898436871,
+      "f1": 0.9520934898436871,
+      "iou": 0.9085672057726595,
+      "precision": 0.9550710061921499,
+      "recall": 0.9491344811248555,
+      "prob_f1": 0.9494369346597503,
+      "probabilistic_f1": 0.9494369346597503,
+      "prob_iou": 0.9037410184911332,
+      "probabilistic_iou": 0.9037410184911332,
+      "auc": 0.9950165707119322
+    }
+  },
+  "final_val_per_domain": {
+    "real": {
+      "loss": 0.17200368536999944,
+      "binary_f1": 0.9607882427149593,
+      "f1": 0.9607882427149593,
+      "iou": 0.9245355780279465,
+      "precision": 0.9628098185804213,
+      "recall": 0.9587751383171658,
+      "prob_f1": 0.9587602256923494,
+      "probabilistic_f1": 0.9587602256923494,
+      "prob_iou": 0.9207871705917688,
+      "probabilistic_iou": 0.9207871705917688,
+      "auc": 0.9954133573757742
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.4749999940395355,
+    "micro": {
+      "loss": 0.15637804164658392,
+      "binary_f1": 0.9651574997314929,
+      "f1": 0.9651574997314929,
+      "iou": 0.9326612498820549,
+      "precision": 0.9640736583220233,
+      "recall": 0.9662437808598091,
+      "prob_f1": 0.9630132393747577,
+      "probabilistic_f1": 0.9630132393747577,
+      "prob_iou": 0.928664931839748,
+      "probabilistic_iou": 0.928664931839748,
+      "auc": 0.9973780927561818
+    },
+    "micro_per_dataset": {
+      "MASD": {
+        "loss": 0.14687960783538917,
+        "binary_f1": 0.9703149103069418,
+        "f1": 0.9703149103069418,
+        "iou": 0.942341420711638,
+        "precision": 0.9700211642226021,
+        "recall": 0.9706088343521455,
+        "prob_f1": 0.9685760784604027,
+        "probabilistic_f1": 0.9685760784604027,
+        "prob_iou": 0.9390669134516709,
+        "probabilistic_iou": 0.9390669134516709,
+        "auc": 0.9976477794492078
+      },
+      "SBVPI": {
+        "loss": 0.16973734963283266,
+        "binary_f1": 0.9564742330230132,
+        "f1": 0.9564742330230132,
+        "iou": 0.9165794111570978,
+        "precision": 0.9540821670243597,
+        "recall": 0.9588783239019126,
+        "prob_f1": 0.9536477994919835,
+        "probabilistic_f1": 0.9536477994919835,
+        "prob_iou": 0.9114022974568116,
+        "probabilistic_iou": 0.9114022974568116,
+        "auc": 0.9969219529330843
+      }
+    },
+    "micro_per_domain": {
+      "real": {
+        "loss": 0.15637804164658392,
+        "binary_f1": 0.9651574997314929,
+        "f1": 0.9651574997314929,
+        "iou": 0.9326612498820549,
+        "precision": 0.9640736583220233,
+        "recall": 0.9662437808598091,
+        "prob_f1": 0.9630132396373646,
+        "probabilistic_f1": 0.9630132396373646,
+        "prob_iou": 0.9286649323281637,
+        "probabilistic_iou": 0.9286649323281637,
+        "auc": 0.9973780927561818
+      }
+    },
+    "macro_all": {
+      "count": 669,
+      "binary_f1": 0.9596055270213826,
+      "f1": 0.9596055270213826,
+      "iou": 0.9244350391850615,
+      "precision": 0.9595398741810273,
+      "recall": 0.9622786649659583,
+      "prob_f1": 0.9575085441048022,
+      "probabilistic_f1": 0.9575085441048022,
+      "prob_iou": 0.9205672117658872,
+      "probabilistic_iou": 0.9205672117658872,
+      "auc": 0.99573217298857
+    },
+    "macro_by_dataset": {
+      "MASD": {
+        "count": 391,
+        "binary_f1": 0.9655691862107763,
+        "f1": 0.9655691862107763,
+        "iou": 0.9340259860163477,
+        "precision": 0.9647535698433446,
+        "recall": 0.967209371360776,
+        "prob_f1": 0.9640154221303234,
+        "probabilistic_f1": 0.9640154221303234,
+        "prob_iou": 0.9311177275080483,
+        "probabilistic_iou": 0.9311177275080483,
+        "auc": 0.995937477613838
+      },
+      "SBVPI": {
+        "count": 278,
+        "binary_f1": 0.9512177905355808,
+        "f1": 0.9512177905355808,
+        "iou": 0.9109456139655187,
+        "precision": 0.9522069425120846,
+        "recall": 0.9553437505761243,
+        "prob_f1": 0.948356784004159,
+        "probabilistic_f1": 0.948356784004159,
+        "prob_iou": 0.9057281770350062,
+        "probabilistic_iou": 0.9057281770350062,
+        "auc": 0.9954423747630116
+      }
+    },
+    "macro_by_domain": {
+      "real": {
+        "count": 669,
+        "binary_f1": 0.9596055270213826,
+        "f1": 0.9596055270213826,
+        "iou": 0.9244350391850615,
+        "precision": 0.9595398741810273,
+        "recall": 0.9622786649659583,
+        "prob_f1": 0.9575085441048022,
+        "probabilistic_f1": 0.9575085441048022,
+        "prob_iou": 0.9205672117658872,
+        "probabilistic_iou": 0.9205672117658872,
+        "auc": 0.99573217298857
+      }
+    },
+    "macro_real": {
+      "count": 669,
+      "binary_f1": 0.9596055270213826,
+      "f1": 0.9596055270213826,
+      "iou": 0.9244350391850615,
+      "precision": 0.9595398741810273,
+      "recall": 0.9622786649659583,
+      "prob_f1": 0.9575085441048022,
+      "probabilistic_f1": 0.9575085441048022,
+      "prob_iou": 0.9205672117658872,
+      "probabilistic_iou": 0.9205672117658872,
+      "auc": 0.99573217298857
+    },
+    "macro_synthetic": {
+      "count": 0,
+      "binary_f1": null,
+      "f1": null,
+      "iou": null,
+      "precision": null,
+      "recall": null,
+      "prob_f1": null,
+      "probabilistic_f1": null,
+      "prob_iou": null,
+      "probabilistic_iou": null,
+      "auc": null
+    },
+    "macro_MASD": {
+      "count": 391,
+      "binary_f1": 0.9655691862107763,
+      "f1": 0.9655691862107763,
+      "iou": 0.9340259860163477,
+      "precision": 0.9647535698433446,
+      "recall": 0.967209371360776,
+      "prob_f1": 0.9640154221303234,
+      "probabilistic_f1": 0.9640154221303234,
+      "prob_iou": 0.9311177275080483,
+      "probabilistic_iou": 0.9311177275080483,
+      "auc": 0.995937477613838
+    },
+    "macro_SBVPI": {
+      "count": 278,
+      "binary_f1": 0.9512177905355808,
+      "f1": 0.9512177905355808,
+      "iou": 0.9109456139655187,
+      "precision": 0.9522069425120846,
+      "recall": 0.9553437505761243,
+      "prob_f1": 0.948356784004159,
+      "probabilistic_f1": 0.948356784004159,
+      "prob_iou": 0.9057281770350062,
+      "probabilistic_iou": 0.9057281770350062,
+      "auc": 0.9954423747630116
+    },
+    "artifacts": {
+      "per_image_csv": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_per_image_metrics.csv",
+      "probability_masks_dir": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_predictions/probabilities",
+      "binary_masks_dir": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_predictions/binary"
+    }
+  }
+}
+2026-04-20 08:09:46,042 | INFO | Starting run: phase2_finetune
+2026-04-20 08:09:46,044 | INFO | Phase kind: finetuning
+2026-04-20 08:09:46,044 | INFO | Device: cuda
+2026-04-20 08:09:46,044 | INFO | Output dir: /home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16
+2026-04-20 08:09:46,161 | INFO | Train samples: 3090 | per dataset: {'MASD': 1807, 'SBVPI': 1283}
+2026-04-20 08:09:46,161 | INFO | Val samples: 676 | per dataset: {'MASD': 397, 'SBVPI': 279}
+2026-04-20 08:09:46,161 | INFO | Test samples: 669 | per dataset: {'MASD': 391, 'SBVPI': 278}
+2026-04-20 08:10:10,527 | INFO | Resumed training from /home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/best.pt at epoch 21
+2026-04-20 08:10:10,531 | INFO | Model: FGO-SAM2 | SAM backbone: hiera_base_plus_224 | Florence backend: florence | trainable params: 7551779 / 308023972
+2026-04-20 08:24:15,556 | INFO | Run complete. Summary written to /home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/summary.json
+2026-04-20 08:24:15,557 | INFO | {
+  "phase_name": "phase2_finetune",
+  "phase_kind": "finetuning",
+  "dataset_root": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/dataset_70_15_15",
+  "train_manifest": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/hosted_training_handoff/manifests/phase2_finetune_train_real.csv",
+  "val_manifest": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/hosted_training_handoff/manifests/phase2_finetune_val_real.csv",
+  "test_manifest": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/hosted_training_handoff/manifests/final_test_real.csv",
+  "output_dir": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16",
+  "device": "cuda",
+  "model_name": "FGO-SAM2",
+  "sam_model_name": "sam2_hiera_b",
+  "resolved_sam_model_name": "hiera_base_plus_224",
+  "florence_model_name": "microsoft/Florence-2-base",
+  "florence_backend": "florence",
+  "image_width": 400,
+  "image_height": 300,
+  "canvas_width": 672,
+  "canvas_height": 448,
+  "best_epoch": 0,
+  "best_selector_metric": 0.9607882427149593,
+  "best_threshold": 0.4749999940395355,
+  "selector_name": "val",
+  "train_samples": 3090,
+  "val_samples": 676,
+  "test_samples": 669,
+  "train_dataset_counts": {
+    "MASD": 1807,
+    "SBVPI": 1283
+  },
+  "val_dataset_counts": {
+    "MASD": 397,
+    "SBVPI": 279
+  },
+  "test_dataset_counts": {
+    "MASD": 391,
+    "SBVPI": 278
+  },
+  "total_parameters": 308023972,
+  "trainable_parameters": 7551779,
+  "lora_module_count": 48,
+  "artifacts": {
+    "config_json": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/config.json",
+    "history_csv": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/history.csv",
+    "history_json": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/history.json",
+    "train_log": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/train.log",
+    "best_checkpoint": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/best.pt",
+    "last_checkpoint": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/last.pt",
+    "summary_json": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/summary.json",
+    "test_metrics_json": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_metrics.json",
+    "test_per_image_csv": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_per_image_metrics.csv"
+  },
+  "final_val_metrics": {
+    "loss": 0.17200368536999944,
+    "binary_f1": 0.9607882427149593,
+    "f1": 0.9607882427149593,
+    "iou": 0.9245355780279465,
+    "precision": 0.9628098185804213,
+    "recall": 0.9587751383171658,
+    "prob_f1": 0.958760218409725,
+    "probabilistic_f1": 0.958760218409725,
+    "prob_iou": 0.9207871571574267,
+    "probabilistic_iou": 0.9207871571574267,
+    "auc": 0.9954133573757742
+  },
+  "final_val_per_dataset": {
+    "MASD": {
+      "loss": 0.16008592609043987,
+      "binary_f1": 0.9657023888767206,
+      "f1": 0.9657023888767206,
+      "iou": 0.9336794153744037,
+      "precision": 0.9671767020238788,
+      "recall": 0.9642325636188527,
+      "prob_f1": 0.9640303224684027,
+      "probabilistic_f1": 0.9640303224684027,
+      "prob_iou": 0.930558435615028,
+      "probabilistic_iou": 0.930558435615028,
+      "auc": 0.9956287953064198
+    },
+    "SBVPI": {
+      "loss": 0.18896193065310038,
+      "binary_f1": 0.9520934898436871,
+      "f1": 0.9520934898436871,
+      "iou": 0.9085672057726595,
+      "precision": 0.9550710061921499,
+      "recall": 0.9491344811248555,
+      "prob_f1": 0.9494369346597503,
+      "probabilistic_f1": 0.9494369346597503,
+      "prob_iou": 0.9037410184911332,
+      "probabilistic_iou": 0.9037410184911332,
+      "auc": 0.9950165707119322
+    }
+  },
+  "final_val_per_domain": {
+    "real": {
+      "loss": 0.17200368536999944,
+      "binary_f1": 0.9607882427149593,
+      "f1": 0.9607882427149593,
+      "iou": 0.9245355780279465,
+      "precision": 0.9628098185804213,
+      "recall": 0.9587751383171658,
+      "prob_f1": 0.9587602256923494,
+      "probabilistic_f1": 0.9587602256923494,
+      "prob_iou": 0.9207871705917688,
+      "probabilistic_iou": 0.9207871705917688,
+      "auc": 0.9954133573757742
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.4749999940395355,
+    "micro": {
+      "loss": 0.15637804164658392,
+      "binary_f1": 0.9651574997314929,
+      "f1": 0.9651574997314929,
+      "iou": 0.9326612498820549,
+      "precision": 0.9640736583220233,
+      "recall": 0.9662437808598091,
+      "prob_f1": 0.9630132393747577,
+      "probabilistic_f1": 0.9630132393747577,
+      "prob_iou": 0.928664931839748,
+      "probabilistic_iou": 0.928664931839748,
+      "auc": 0.9973780927561818
+    },
+    "micro_per_dataset": {
+      "MASD": {
+        "loss": 0.14687960783538917,
+        "binary_f1": 0.9703149103069418,
+        "f1": 0.9703149103069418,
+        "iou": 0.942341420711638,
+        "precision": 0.9700211642226021,
+        "recall": 0.9706088343521455,
+        "prob_f1": 0.9685760784604027,
+        "probabilistic_f1": 0.9685760784604027,
+        "prob_iou": 0.9390669134516709,
+        "probabilistic_iou": 0.9390669134516709,
+        "auc": 0.9976477794492078
+      },
+      "SBVPI": {
+        "loss": 0.16973734963283266,
+        "binary_f1": 0.9564742330230132,
+        "f1": 0.9564742330230132,
+        "iou": 0.9165794111570978,
+        "precision": 0.9540821670243597,
+        "recall": 0.9588783239019126,
+        "prob_f1": 0.9536477994919835,
+        "probabilistic_f1": 0.9536477994919835,
+        "prob_iou": 0.9114022974568116,
+        "probabilistic_iou": 0.9114022974568116,
+        "auc": 0.9969219529330843
+      }
+    },
+    "micro_per_domain": {
+      "real": {
+        "loss": 0.15637804164658392,
+        "binary_f1": 0.9651574997314929,
+        "f1": 0.9651574997314929,
+        "iou": 0.9326612498820549,
+        "precision": 0.9640736583220233,
+        "recall": 0.9662437808598091,
+        "prob_f1": 0.9630132396373646,
+        "probabilistic_f1": 0.9630132396373646,
+        "prob_iou": 0.9286649323281637,
+        "probabilistic_iou": 0.9286649323281637,
+        "auc": 0.9973780927561818
+      }
+    },
+    "macro_all": {
+      "count": 669,
+      "binary_f1": 0.9596055270213826,
+      "f1": 0.9596055270213826,
+      "iou": 0.9244350391850615,
+      "precision": 0.9595398741810273,
+      "recall": 0.9622786649659583,
+      "prob_f1": 0.9575085441048022,
+      "probabilistic_f1": 0.9575085441048022,
+      "prob_iou": 0.9205672117658872,
+      "probabilistic_iou": 0.9205672117658872,
+      "auc": 0.99573217298857
+    },
+    "macro_by_dataset": {
+      "MASD": {
+        "count": 391,
+        "binary_f1": 0.9655691862107763,
+        "f1": 0.9655691862107763,
+        "iou": 0.9340259860163477,
+        "precision": 0.9647535698433446,
+        "recall": 0.967209371360776,
+        "prob_f1": 0.9640154221303234,
+        "probabilistic_f1": 0.9640154221303234,
+        "prob_iou": 0.9311177275080483,
+        "probabilistic_iou": 0.9311177275080483,
+        "auc": 0.995937477613838
+      },
+      "SBVPI": {
+        "count": 278,
+        "binary_f1": 0.9512177905355808,
+        "f1": 0.9512177905355808,
+        "iou": 0.9109456139655187,
+        "precision": 0.9522069425120846,
+        "recall": 0.9553437505761243,
+        "prob_f1": 0.948356784004159,
+        "probabilistic_f1": 0.948356784004159,
+        "prob_iou": 0.9057281770350062,
+        "probabilistic_iou": 0.9057281770350062,
+        "auc": 0.9954423747630116
+      }
+    },
+    "macro_by_domain": {
+      "real": {
+        "count": 669,
+        "binary_f1": 0.9596055270213826,
+        "f1": 0.9596055270213826,
+        "iou": 0.9244350391850615,
+        "precision": 0.9595398741810273,
+        "recall": 0.9622786649659583,
+        "prob_f1": 0.9575085441048022,
+        "probabilistic_f1": 0.9575085441048022,
+        "prob_iou": 0.9205672117658872,
+        "probabilistic_iou": 0.9205672117658872,
+        "auc": 0.99573217298857
+      }
+    },
+    "macro_real": {
+      "count": 669,
+      "binary_f1": 0.9596055270213826,
+      "f1": 0.9596055270213826,
+      "iou": 0.9244350391850615,
+      "precision": 0.9595398741810273,
+      "recall": 0.9622786649659583,
+      "prob_f1": 0.9575085441048022,
+      "probabilistic_f1": 0.9575085441048022,
+      "prob_iou": 0.9205672117658872,
+      "probabilistic_iou": 0.9205672117658872,
+      "auc": 0.99573217298857
+    },
+    "macro_synthetic": {
+      "count": 0,
+      "binary_f1": null,
+      "f1": null,
+      "iou": null,
+      "precision": null,
+      "recall": null,
+      "prob_f1": null,
+      "probabilistic_f1": null,
+      "prob_iou": null,
+      "probabilistic_iou": null,
+      "auc": null
+    },
+    "macro_MASD": {
+      "count": 391,
+      "binary_f1": 0.9655691862107763,
+      "f1": 0.9655691862107763,
+      "iou": 0.9340259860163477,
+      "precision": 0.9647535698433446,
+      "recall": 0.967209371360776,
+      "prob_f1": 0.9640154221303234,
+      "probabilistic_f1": 0.9640154221303234,
+      "prob_iou": 0.9311177275080483,
+      "probabilistic_iou": 0.9311177275080483,
+      "auc": 0.995937477613838
+    },
+    "macro_SBVPI": {
+      "count": 278,
+      "binary_f1": 0.9512177905355808,
+      "f1": 0.9512177905355808,
+      "iou": 0.9109456139655187,
+      "precision": 0.9522069425120846,
+      "recall": 0.9553437505761243,
+      "prob_f1": 0.948356784004159,
+      "probabilistic_f1": 0.948356784004159,
+      "prob_iou": 0.9057281770350062,
+      "probabilistic_iou": 0.9057281770350062,
+      "auc": 0.9954423747630116
+    },
+    "artifacts": {
+      "per_image_csv": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_per_image_metrics.csv",
+      "probability_masks_dir": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_predictions/probabilities",
+      "binary_masks_dir": "/home/workspace/ssbc2026_track1_fgo_sam2_24gb/runs/phase2_fgo_sam2_a100_bs16/test_predictions/binary"
+    }
+  }
+}
