@@ -659,10 +659,6 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/stix2-math
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/stix2-mathtt.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/stix2-mathtt.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/stix2-mathtt.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
-INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
-INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraMono-Regular-tosf-t1.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/t1-stix2text.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraSans-Italic-osf-t1.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraSans-Italic-osf-t1.tfm
@@ -675,6 +671,9 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/t1-stix2te
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/t1-stix2text.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/t1-stix2text.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/t1-stix2text-bold.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
+INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraMono-Regular-tosf-t1.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraMono-Regular-tosf-t1.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/t1-stix2text.tfm
@@ -716,9 +715,6 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraSans-Regular-
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraSans-Regular-osf-t1.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraSans-Regular-osf-t1--base.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathrm.enc
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraMono-Regular-tosf-t1.vf
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraMono-Regular-tosf-t1--base.tfm
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_d4q673.enc
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraSans-Bold-osf-t1.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraSans-Bold-osf-t1--base.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraSans-Italic-osf-t1.vf
@@ -728,6 +724,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraSans-Bold-osf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-t1.enc
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraMono-Regular-tosf-t1.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraMono-Regular-tosf-t1--base.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_d4q673.enc
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraSans-Regular-osf-ts1.vf
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraSans-Regular-osf-ts1--base.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraSans-Regular-osf-t1.vf
@@ -758,6 +755,9 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraSans-Italic-os
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraSans-Italic-osf-t1--base.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathcal.enc
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathit.enc
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraMono-Oblique-tosf-t1.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/vf/public/fira/FiraMono-Oblique-tosf-t1.vf
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraMono-Oblique-tosf-t1--base.tfm
 INPUT ./implementation_details.py
 INPUT ./implementation_details.py
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/fira/FiraMono-Regular-tosf-t1.tfm
@@ -819,11 +819,17 @@ INPUT ./figures/three_approach/08_summary_heatmap.png
 INPUT ./figures/three_approach/08_summary_heatmap.png
 INPUT ./figures/three_approach/08_summary_heatmap.png
 INPUT ./figures/three_approach/08_summary_heatmap.png
+INPUT ./figures/three_approach/09_training_cost_comparison.png
+INPUT ./figures/three_approach/09_training_cost_comparison.png
+INPUT ./figures/three_approach/09_training_cost_comparison.png
+INPUT ./figures/three_approach/09_training_cost_comparison.png
+INPUT ./figures/three_approach/09_training_cost_comparison.png
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/stix2-type1/t1-stix2text-italic.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-t1sc.enc
 INPUT main.aux
 INPUT main.run.xml
 OUTPUT main.run.xml
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraMono-Oblique.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraMono-Regular.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraSans-Bold.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraSans-Italic.pfb

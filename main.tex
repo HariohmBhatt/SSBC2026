@@ -3,7 +3,7 @@
 \usepackage{tabularx}
 
 \doctype{Technical Report}
-\title{SSBC 2026 Track 1 Report: ConvNeXt--FPN, SAM2/Hiera-B+, and Three-Run Comparison Evidence}
+\title{SSBC 2026 Track 1 Report: ConvNeXt--FPN, SAM2/Hiera-B+, PD-SAM2, and ScleraCLIP-HQ-SAM2 Comparative Evidence}
 
 % [PLACEHOLDER: Replace with final author list and ordering.]
 \author[{{\textasteriskcentered}},a,1]{TBD Author}
@@ -15,7 +15,7 @@
 
 \corres{\textsuperscript{\textasteriskcentered}Corresponding author: \href{mailto:placeholder@example.com}{placeholder@example.com} (TBD Author).}
 
-\docinfo{Compiled with pdf\LaTeX{}. This report merges the local Track 1 baseline report with transferred three-run comparison assets.}
+\docinfo{Compiled with pdf\LaTeX{}. This report summarizes the local Track 1 baseline report together with the later PD-SAM2 and ScleraCLIP-HQ-SAM2 comparison artifacts and regenerated figure set.}
 
 \journalname{SSBC 2026}
 \journal{Sclera Segmentation Benchmark Challenge, Track 1, 2026}
@@ -24,10 +24,10 @@
 \no{1}
 
 \begin{abstract}
-SSBC 2026 Track 1 requires a sclera segmentation system whose core is a foundation model or vision-language model and whose output masks are produced at the official submission resolution of 400\,$\times$\,300 pixels in PNG format. This report consolidates the local artifact-backed evidence for three related comparisons in a single rho-class document. First, it summarizes the earlier transition from a ConvNeXt--FPN baseline to a LoRA-adapted SAM2/Hiera-B+ pipeline trained with the same two-stage curriculum of SynCROI pretraining followed by MASD and SBVPI fine-tuning. Second, it integrates a transferred three-run comparison that tests an FGO-SAM2 variant against the earlier SAM2 baselines. The merged evidence supports a restrained conclusion. The SAM2/Hiera-B+ baseline remains the stronger foundation-model-centered operating point relative to the earlier ConvNeXt system. However, the newer FGO-SAM2 run does not provide a consistent further gain: in phase 1 it underperforms the earlier SAM2 baseline markedly, and in phase 2 it reaches only near-parity overall, with a slight SBVPI improvement, a slight MASD regression, heterogeneous hard-case behavior, and one unresolved catastrophic failure on \texttt{SBVPI\_000396\_81}. The report therefore treats the FGO variant as exploratory rather than as a replacement for the baseline submission recipe.
+SSBC 2026 Track 1 requires a sclera segmentation system whose core is a foundation model or vision-language model and whose output masks are produced at the official submission resolution of 400\,$\times$\,300 pixels in PNG format. This report consolidates the local artifact-backed evidence for four implementation families in a single rho-class document. It preserves the earlier ConvNeXt--FPN baseline, the LoRA-adapted SAM2/Hiera-B+ baseline, and the later PD-SAM2 extension, then adds the newly trained ScleraCLIP-HQ-SAM2 method. ScleraCLIP-HQ-SAM2 keeps Hugging Face SAM2.1 Hiera-B+ as the visual core, adds frozen CLIP text prototypes, uses domain-adaptive LoRA and text-conditioned semantic gates, and decodes with a boundary-aware HQ/FPN head to produce 400\,$\times$\,300 masks. The resulting evidence supports a restrained interpretation. The earlier SAM2/Hiera-B+ baseline remains the cleanest fully comparable mixed-test operating point because PD-SAM2 and ScleraCLIP were not both evaluated under the same full final-test protocol. PD-SAM2 remains architecturally interesting but weaker overall than the stronger SAM2 baseline. ScleraCLIP-HQ-SAM2 reaches a capped MASD-only phase-2 test F1 of 0.9631 and IoU of 0.9296 with best validation F1 of 0.9637, but these numbers come from a 256-sample MASD-only validation/test cap and must not be overclaimed against the full 676-image validation or 2{,}319-image mixed final-test results used elsewhere in the report.
 \end{abstract}
 
-\keywords{SSBC 2026, Track 1, sclera segmentation, foundation models, SAM2, Hiera, LoRA, run comparison}
+\keywords{SSBC 2026, Track 1, sclera segmentation, foundation models, SAM2, CLIP, LoRA, run comparison}
 
 \begin{document}
 
@@ -38,9 +38,9 @@ SSBC 2026 Track 1 requires a sclera segmentation system whose core is a foundati
 
 \rhostart{S}SBC 2026 Track 1 is a constrained sclera segmentation task in which a valid competitive system must keep a foundation model or a vision-language model at the core of the method rather than use it only as a superficial add-on. That requirement changes the engineering objective. The goal is not only to maximize segmentation quality, but to do so with a pipeline whose representational center is demonstrably foundation-model-based and whose predictions remain compatible with the challenge output format.
 
-This merged report is grounded only in the local repository state and transferred assets. It combines two evidence blocks that had previously been separated. The first is the existing artifact-backed comparison between an earlier ConvNeXt-Base + FPN + edge-head pipeline and a later LoRA-adapted SAM2/Hiera-B+ pipeline trained under the same two-stage schedule. The second is a later three-run comparison, stored under \inlinecode{report/figures/run\_compare/}, that evaluates an FGO-SAM2 variant against the earlier SAM2 baselines.
+This report is grounded only in the local repository state and the archived hosted-training outputs. It combines three evidence blocks that now belong together. The first is the existing artifact-backed comparison between an earlier ConvNeXt-Base + FPN + edge-head pipeline and a later LoRA-adapted SAM2/Hiera-B+ pipeline trained under the same two-stage schedule. The second is a SAM2-baseline-versus-PD-SAM2 comparison, stored under \inlinecode{report/figures/run\_compare/}, that evaluates whether a more explicit prompt-driven SAM2 design improves on the earlier baseline. The third is a newly archived ScleraCLIP-HQ-SAM2 phase-2 run, whose trainer, metrics, and regenerated report figures are now available locally.
 
-The resulting interpretation is more nuanced than the earlier single-comparison report. The LoRA-adapted SAM2/Hiera-B+ baseline remains the strongest foundation-model-centered candidate supported by the local evidence. However, the transferred FGO comparison does not justify a simple monotonic-improvement narrative. Phase 1 degrades sharply relative to the earlier SAM2 baseline, phase 2 is close to parity overall rather than clearly superior, and hard-case behavior remains mixed.
+The resulting interpretation is more nuanced than the earlier single-comparison report. The LoRA-adapted SAM2/Hiera-B+ baseline remains the strongest directly comparable foundation-model-centered candidate supported by the local mixed-test evidence. However, the newer PD-SAM2 comparison still does not justify a monotonic-improvement narrative. Phase 1 degrades relative to the earlier SAM2 baseline, and phase 2 remains below it on the aggregate metrics that matter most. The newly added ScleraCLIP-HQ-SAM2 run is promising, but it was executed under a capped MASD-only phase-2 evaluation protocol with 256 validation and 256 test images, no test-time augmentation, and no archived prediction overlays. It should therefore be treated as a strong partial-evidence run rather than as a directly interchangeable replacement for the fully evaluated baseline.
 
 \section{Related Work}
 
@@ -48,7 +48,9 @@ The previous pipeline is built around ConvNeXt-Base, a modernized convolutional 
 
 The later baseline moves to a foundation-style visual backbone. In the available code, the requested \inlinecode{sam2\_hiera\_b\_plus} alias is resolved to a Hiera-B+ model through \inlinecode{timm}, giving a pretrained hierarchical representation that better matches the Track 1 requirement that a foundation model be structurally central to the method \cite{ravi2024sam2,ryali2023hiera}. Adaptation is performed with LoRA, which freezes most backbone weights and trains only low-rank updates injected into attention projections \cite{hu2021lora}. This is especially attractive when domain-specific data are limited, because it preserves pretrained structure while reducing optimization cost.
 
-The transferred three-run assets introduce an additional FGO-SAM2 variant. After archiving the remote training scripts locally, the implementation can now be described more concretely: FGO-SAM2 keeps a SAM-compatible Hiera encoder at the core, adds a Florence-2 grounding branch, injects prompt-conditioned decoder features, and finishes with a boundary refinement head. This gives the method a richer semantic conditioning path than the pure SAM2 baseline, but it also increases implementation complexity and runtime cost.
+The later artifacts introduce two additional SAM2-centered variants. In the archived local trainer, PD-SAM2 keeps a Hugging Face SAM2.1 Hiera-B+ model at the core, freezes a DINO-style auxiliary branch, predicts four prompt heatmaps (sclera, iris, skin, eyelid), converts those heatmaps into positive and negative point prompts, and adds an HQ fusion head that mixes SAM decoder features, early high-resolution SAM features, and the frozen DINO features. The resulting method is still foundation-centered because SAM2 remains the segmentation core, but it adds a more explicit prompt-construction and refinement stack than the pure SAM2 baseline.
+
+The new ScleraCLIP-HQ-SAM2 trainer also keeps Hugging Face SAM2.1 Hiera-B+ at the center, but it moves the auxiliary conditioning from prompt synthesis to frozen language prototypes and domain-adaptive feature modulation. A CLIP text bank built from \inlinecode{openai/clip-vit-base-patch32} supplies four semantic groups, a text projection layer maps those embeddings to decoder channels, and text-conditioned gates refine the 1/4, 1/8, and 1/16 SAM2 features before a boundary-aware HQ/FPN decoder predicts the final mask.
 
 \section{Methodology}
 
@@ -56,13 +58,13 @@ The transferred three-run assets introduce an additional FGO-SAM2 variant. After
 
 Track 1 couples three practical constraints. First, the method must use a foundation model or VLM as a core component. Second, the final output masks used for inference, prediction, and result submission must be 400\,$\times$\,300 pixels (width $\times$ height) in PNG format, as required by SSBC 2026; binary masks are strictly black-and-white with white denoting sclera, while probabilistic masks are grayscale. Third, the solution must remain domain-aware because the data span synthetic and real domains with dataset-specific appearance differences. These constraints make a two-stage curriculum natural: broad representation alignment during synthetic pretraining, followed by targeted real-domain specialization.
 
-The available artifacts define the same data schedule for the ConvNeXt baseline and the SAM2/Hiera-B+ baseline. Phase 1 uses SynCROI for training and validation, with real held-out shadow validation on MASD and SBVPI as the selector. Phase 2 trains on real MASD and SBVPI, validates on held-out real splits, and tests on MASD, SBVPI, and SynCROI. The later FGO-SAM2 comparison reuses these phase definitions at run-summary level.
+The available artifacts define the same data schedule for the ConvNeXt, SAM2, and PD-SAM2 comparisons. Phase 1 uses SynCROI for training and validation, with real held-out shadow validation on MASD and SBVPI as the selector. Phase 2 trains on real MASD and SBVPI, validates on held-out real splits, and tests on MASD, SBVPI, and SynCROI. The PD-SAM2 run follows these same phase definitions, which makes that comparison materially cleaner than a mixed-protocol ablation would have been. The new ScleraCLIP-HQ-SAM2 phase-2 run uses the same real-training recipe plus a SynCROI replay ratio of 0.15, but its logged validation and test metrics are capped to 256 MASD samples each; this caveat is carried throughout the rest of the report.
 
 \subsection{Datasets and split protocol}
 
 The experiments use three named datasets: SynCROI as the synthetic source domain, and MASD and SBVPI as the real-domain datasets. The split logic is phase-dependent rather than globally fixed across all runs. In phase 1, synthetic data provide the optimization signal and the real data provide only a selector split. In phase 2, the real datasets become the optimization target. This distinction matters because some curves in the report describe synthetic validation behavior, some describe held-out real selector behavior, and some describe final test behavior after real-data fine-tuning.
 
-For the ConvNeXt and SAM2 baselines, the saved run configurations define the following protocol. Phase 1 trains on 7{,}700 SynCROI images, validates on 1{,}650 SynCROI images, and selects checkpoints using a held-out real shadow split of 676 images composed of 397 MASD and 279 SBVPI samples. Phase 2 trains on 3{,}090 real images composed of 1{,}807 MASD and 1{,}283 SBVPI samples, validates on 676 held-out real images with the same 397/279 MASD/SBVPI split, and evaluates on a mixed 2{,}319-image final test set with 391 MASD, 278 SBVPI, and 1{,}650 SynCROI images. The transferred FGO-SAM2 runs keep the same phase-1 split and the same real-data phase-2 train/validation splits, but the final phase-2 test is real-only: 669 images made up of 391 MASD and 278 SBVPI. That difference is the reason why the three-approach phase-2 plots mark the FGO all-test and SynCROI entries as unavailable.
+For the ConvNeXt baseline, the SAM2 baseline, and PD-SAM2, the saved run configurations define the same protocol. Phase 1 trains on 7{,}700 SynCROI images, validates on 1{,}650 SynCROI images, and selects checkpoints using a held-out real shadow split of 676 images composed of 397 MASD and 279 SBVPI samples. Phase 2 trains on 3{,}090 real images composed of 1{,}807 MASD and 1{,}283 SBVPI samples, validates on 676 held-out real images with the same 397/279 MASD/SBVPI split, and evaluates on a mixed 2{,}319-image final test set with 391 MASD, 278 SBVPI, and 1{,}650 SynCROI images. This shared evaluation layout means the later PD-SAM2 metrics can be compared directly against both earlier pipelines without caveats about missing synthetic coverage.
 
 \begin{table}[H]
     \caption{Exact dataset splits used by the reported runs}
@@ -81,11 +83,11 @@ For the ConvNeXt and SAM2 baselines, the saved run configurations define the fol
     Phase 1 (all methods) & Selector test & Real held-out shadow split: 676 images = 397 MASD + 279 SBVPI \\
     Phase 2 (all methods) & Train & Real train: 3{,}090 images = 1{,}807 MASD + 1{,}283 SBVPI \\
     Phase 2 (all methods) & Validation & Real val: 676 images = 397 MASD + 279 SBVPI \\
-    Phase 2 (ConvNeXt, SAM2) & Final test & Mixed final test: 2{,}319 images = 391 MASD + 278 SBVPI + 1{,}650 SynCROI \\
-    Phase 2 (FGO-SAM2) & Final test & Real-only final test: 669 images = 391 MASD + 278 SBVPI \\
+    Phase 2 (ConvNeXt/SAM2/PD-SAM2) & Final test & Mixed final test: 2{,}319 images = 391 MASD + 278 SBVPI + 1{,}650 SynCROI \\
+    Phase 2 (ScleraCLIP) & Validation / test cap & Logged run limited to 256 MASD val images and 256 MASD test images; SBVPI, SynCROI, and full mixed-test metrics unavailable \\
     \bottomrule
     \end{tabularx}
-    \tabletext{The phase-2 final-test difference is intentional in the saved artifacts and must be respected when comparing FGO-SAM2 against the earlier ConvNeXt and SAM2 runs. Direct comparison is clean on real-only metrics, but mixed all-test and SynCROI phase-2 comparisons are unavailable for FGO-SAM2.}
+    \tabletext{ConvNeXt, SAM2, and PD-SAM2 share the same phase-1 selector split and phase-2 mixed final test, so those three are directly comparable. ScleraCLIP-HQ-SAM2 is reported separately because the executed phase-2 run was validation/test-capped to MASD-only subsets.}
 \end{table}
 
 \subsection{Previous approach: ConvNeXt-Base + FPN + edge supervision}
@@ -144,16 +146,18 @@ return self.decoder(self.backbone(x), out_hw=(300, 400))
 \label{lst:current-code}
 \end{code}
 
-\subsection{Three implementation families}
+\subsection{Three implementation families and the PD-SAM2 design}
 
 The three methods differ in where they place representational capacity and how they adapt it to sclera segmentation. The ConvNeXt system is the most direct dense-prediction design: a pretrained convolutional encoder is fully exposed to the task, an FPN decoder aggregates multiscale features, and an auxiliary edge head sharpens boundaries. This design is easy to optimize at the official 400\,$\times$\,300 resolution and remains competitive on some real subsets, but it is only weakly aligned with the Track 1 requirement that a foundation model or VLM be structurally central.
 
 The SAM2/Hiera-B+ baseline shifts the representational center to a foundation-style hierarchical visual encoder. In code, the requested SAM2 alias resolves to a 224-native Hiera backbone, and LoRA is injected into attention projections across the backbone blocks. The decoder is still task-specific, but the backbone adaptation is parameter-efficient and preserves the pretrained structure. This is the cleanest foundation-model-centered implementation in the current project and it produced the strongest balanced results across real and synthetic evaluation.
 
-FGO-SAM2 is the most ambitious implementation family. It keeps the SAM-compatible Hiera backbone, but it augments the segmentation path with a Florence-2 grounding branch, prompt-conditioning layers, a larger outer canvas, and a dedicated boundary refinement head. In other words, the model no longer relies only on foundation segmentation priors; it also injects a semantic grounding pathway before decoding. This added structure makes the model more expressive, but it also introduces more moving parts, more preprocessing stages, and heavier training dynamics. The phase-1 results suggest that the added complexity was not yet controlled well enough to outperform the simpler SAM2 baseline reliably.
+PD-SAM2 is the most explicit attempt in the current project to turn prompt construction into a first-class learned component while keeping SAM2 at the center. The method runs the image through two aligned paths. A 1024\,$\times$\,1024 padded square path feeds SAM2.1 Hiera-B+ and a 448\,$\times$\,448 padded square path feeds a frozen DINO-style auxiliary encoder. The DINO branch produces four prompt heatmaps corresponding to sclera, iris, skin, and eyelid. Those heatmaps are converted into two positive sclera prompts and two negative prompts derived from the iris and eyelid channels. The prompt set is then fed into SAM2, and the HQ head fuses the SAM decoder embedding, an early high-resolution SAM feature map, and the frozen DINO features to predict the final 400\,$\times$\,300 mask.
+
+This architecture is more detailed than the pure SAM2 baseline in three important ways. First, it uses explicit prompt supervision rather than relying only on implicit decoder adaptation. Second, it adds an HQ fusion stage that aims to recover fine sclera boundaries after the low-resolution SAM decoding step. Third, it uses a much heavier internal image path than the earlier baseline, which materially affects training cost. In the executed hosted runs, the intended DINOv3-style branch was implemented with the accessible \inlinecode{facebook/dinov2-base} checkpoint because the originally targeted DINOv3 checkpoint was not available from the runtime. That deployed detail matters for reproducibility and is therefore recorded explicitly rather than hidden in a footnote.
 
 \begin{table*}[t]
-    \caption{Architecture and implementation differences across the three Track 1 methods}
+    \caption{Architecture and implementation differences across the first three fully comparable Track 1 methods}
     \label{tab:arch-compare}
     \small
     \begin{tabularx}{\textwidth}{@{}
@@ -163,29 +167,66 @@ FGO-SAM2 is the most ambitious implementation family. It keeps the SAM-compatibl
         >{\raggedright\arraybackslash}X
     @{}}
     \toprule
-    \textbf{Aspect} & \textbf{ConvNeXt--FPN} & \textbf{SAM2/Hiera-B+ baseline} & \textbf{FGO-SAM2} \\
+    \textbf{Aspect} & \textbf{ConvNeXt--FPN} & \textbf{SAM2/Hiera-B+ baseline} & \textbf{PD-SAM2} \\
     \midrule
-    Core encoder & ConvNeXt-Base \cite{liu2022convnext} & Hiera-B+ resolved through the SAM2 alias path \cite{ravi2024sam2,ryali2023hiera} & Hiera backbone plus Florence-2 grounding branch \\
-    Foundation/VLM role & Pretrained convolutional backbone only & Foundation backbone is the representational core & Foundation segmentation backbone plus explicit VLM grounding \\
-    Adaptation strategy & Full encoder-decoder training & LoRA on attention projections, decoder fully trainable & LoRA on Hiera attention, frozen Florence branch, trainable prompt/decoder/refiner \\
-    Decoder family & Custom FPN decoder & Foundation FPN decoder with residual refinement and context gate & Grounded FPN decoder with prompt conditioner \\
-    Auxiliary supervision & Edge head & Edge head & Boundary refinement head plus edge-style supervision \\
-    Image path & Native 400\,$\times$\,300 throughout & 400\,$\times$\,300 input resized to 224\,$\times$\,224 backbone path & 400\,$\times$\,300 input padded to 672\,$\times$\,448 canvas, Florence at 384\,$\times$\,384, Hiera at 224\,$\times$\,224 \\
+    Core encoder & ConvNeXt-Base \cite{liu2022convnext} & Hiera-B+ resolved through the SAM2 alias path \cite{ravi2024sam2,ryali2023hiera} & SAM2.1 Hiera-B+ with a frozen DINO-style auxiliary branch \\
+    Foundation/VLM role & Pretrained convolutional backbone only & Foundation backbone is the representational core & SAM2 remains the segmentation core; the auxiliary DINO branch supports prompt proposal and HQ fusion \\
+    Adaptation strategy & Full encoder-decoder training & LoRA on attention projections, decoder fully trainable & LoRA on SAM2 vision and decoder attention, prompt proposer and HQ head trainable, prompt encoder frozen \\
+    Decoder family & Custom FPN decoder & Foundation FPN decoder with residual refinement and context gate & SAM2 decoder plus learned HQ fusion head \\
+    Auxiliary supervision & Edge head & Edge head & Edge head plus prompt-heatmap and auxiliary-mask supervision \\
+    Image path & Native 400\,$\times$\,300 throughout & 400\,$\times$\,300 input resized to 224\,$\times$\,224 backbone path & 400\,$\times$\,300 input padded to 1024\,$\times$\,1024 for SAM2 and 448\,$\times$\,448 for DINO \\
     Output size & 400\,$\times$\,300 & 400\,$\times$\,300 & 400\,$\times$\,300 \\
-    Recorded trainable params & Not exposed in saved summaries & 8.97M / 77.93M & 7.55M / 308.02M \\
+    Recorded trainable params & Not exposed in saved summaries & 8.97M / 77.93M & 5.52M / 165.42M \\
     \bottomrule
     \end{tabularx}
-    \tabletext{All three columns are backed by archived local trainer files and saved run summaries. The FGO-SAM2 description is based on the transferred remote trainer that was copied into the local workspace before final editing.}
+    \tabletext{All three columns are backed by archived local trainer files and saved run summaries. The PD-SAM2 description is based on the locally archived hosted trainer and the executed hosted-run configs used for the final comparison. ScleraCLIP-HQ-SAM2 is summarized separately in \tabref{tab:scleraclip-arch} to preserve rho-class table fit.}
 \end{table*}
+
+\subsection{ScleraCLIP-HQ-SAM2 methodology}
+
+The newly trained ScleraCLIP-HQ-SAM2 method, also referred to by the user as CLIP-SAM2, is implemented directly in \inlinecode{workspace/jarvis\_phase2\_artifacts/train.py}. Its core backbone is Hugging Face \inlinecode{facebook/sam2.1-hiera-base-plus}. The underlying SAM2 weights are frozen, and adaptation is introduced through shared LoRA together with domain-adaptive LoRA modules attached to attention projection layers in the SAM2 vision encoder and mask decoder. In the executed phase-2 configuration, 76 attention projection modules are adapted and 8.07M of 81.40M parameters remain trainable.
+
+The model processes each input image at the official competition resolution of 400\,$\times$\,300 pixels, and all inference, prediction, and result submission masks are produced at 400\,$\times$\,300 pixels in PNG format as required by SSBC 2026. Binary masks are strictly black-and-white with white denoting sclera, while probabilistic masks are grayscale. Internally, each image is also resized and padded to a 1024\,$\times$\,1024 SAM2 path. The forward pass first runs a frozen no-adapter SAM2 feature extraction pass to estimate domain probabilities through a lightweight domain gate. Those probabilities then condition the domain-adaptive LoRA modules during a second SAM2 feature pass used for segmentation. This two-pass design is a real implementation detail from the archived trainer, not a conceptual simplification.
+
+Language conditioning is introduced through a frozen CLIP text prototype bank built with \inlinecode{CLIPModel.get\_text\_features} from \inlinecode{openai/clip-vit-base-patch32}. The stored text groups correspond to \inlinecode{sclera}, \inlinecode{iris\_pupil}, \inlinecode{eyelid\_skin}, and \inlinecode{background}. A learned projection maps these CLIP embeddings to the decoder channel dimension, after which text-conditioned semantic gates refine the 1/4, 1/8, and 1/16 SAM2 feature maps. The decoder is a boundary-aware HQ/FPN stack with a main mask head, a boundary head, and auxiliary 1/4 and 1/8 mask outputs. The native 400\,$\times$\,300 RGB input is also passed through a shallow refinement stem before the final mask prediction.
+
+The executed loss combines binary cross-entropy and Dice loss on the main mask, a boundary loss defined as \(0.7\,\mathrm{BCE}+0.3\,\mathrm{Dice}\) on a morphological boundary target, auxiliary BCE+Dice losses on the 1/4 and 1/8 outputs, a text-alignment loss that encourages foreground-pooled features to match the sclera text prototype while background-pooled features match the non-sclera prototypes, and a domain classification loss on the domain gate. A consistency loss exists in the trainer, but it was effectively disabled in the reported full phase-2 run because \inlinecode{consistency\_start\_epoch=999}. The phase-2 configuration used batch size 4 with accumulation 4, bf16 precision, no gradient checkpointing, no test-time augmentation, no saved prediction overlays, a replay ratio of 0.15 from SynCROI, and 30 epochs initialized from the earlier fast phase-1 profiling run.
+
+The main caveat is evaluation scope. Although phase-2 training used real MASD and SBVPI data together with SynCROI replay, the reported validation and test summaries are capped to 256 MASD samples each through \inlinecode{limit\_val=256} and \inlinecode{limit\_test=256}. As a result, SBVPI, SynCROI, and full mixed final-test values are unavailable for this run and are marked \inlinecode{n/a} where relevant. This method therefore contributes strong partial evidence rather than a like-for-like replacement for the earlier mixed-test SAM2 baseline.
+
+\begin{table}[H]
+    \caption{Compact architecture and run summary for ScleraCLIP-HQ-SAM2}
+    \label{tab:scleraclip-arch}
+    \small
+    \begin{tabularx}{\columnwidth}{@{}
+        >{\raggedright\arraybackslash}p{0.35\columnwidth}
+        >{\raggedright\arraybackslash}X
+    @{}}
+    \toprule
+    \textbf{Aspect} & \textbf{ScleraCLIP-HQ-SAM2} \\
+    \midrule
+    Core encoder & Hugging Face SAM2.1 Hiera-B+ (\texttt{facebook/sam2.1-hiera-base-plus}) \\
+    Adaptation & Frozen base with shared LoRA and domain-adaptive LoRA on vision and mask-decoder attention projections \\
+    Language branch & Frozen CLIP text bank from \texttt{openai/clip-vit-base-patch32} projected to decoder channels \\
+    Feature conditioning & Text-conditioned semantic gates at 1/4, 1/8, and 1/16 scales plus domain gate from a no-adapter SAM2 pass \\
+    Decoder & Boundary-aware HQ/FPN decoder with main mask head, boundary head, and auxiliary 1/4 and 1/8 heads \\
+    Internal image path & 400\,$\times$\,300 input with SAM2 resized/padded to 1024\,$\times$\,1024 \\
+    Competition output & 400\,$\times$\,300 PNG mask \\
+    Recorded parameters & 8.07M trainable / 81.40M total \\
+    Evaluation scope & MASD-only capped phase-2 val/test; SBVPI, SynCROI, and full mixed-test metrics unavailable \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{This table is derived from the archived \texttt{train.py}, the saved phase-2 config, and the phase-2 summary JSON.}
+\end{table}
 
 \subsection{Implementation details and recorded hyperparameters}
 
-To make the report reproducible rather than only narrative, the three trainer implementations were archived locally before final editing. The archived files are \inlinecode{workspace/analysis/trainers/convnext\_baseline\_train.py}, \inlinecode{workspace/analysis/trainers/sam2\_baseline\_train.py}, and \inlinecode{workspace/analysis/trainers/fgo\_sam2\_train.py}. The saved run configuration files were then used to separate code defaults from the settings actually used in the reported runs. Two practical details are especially important for interpreting the results.
+To make the report reproducible rather than only narrative, the trainer implementations were archived locally before final editing. The archived files are \inlinecode{workspace/analysis/trainers/convnext\_baseline\_train.py}, \inlinecode{workspace/analysis/trainers/sam2\_baseline\_train.py}, \inlinecode{workspace/analysis/trainers/pd\_sam2\_train.py}, the PD-SAM2 architecture companion \inlinecode{workspace/analysis/trainers/pd\_sam2\_model.py}, and the new \inlinecode{workspace/jarvis\_phase2\_artifacts/train.py} file for ScleraCLIP-HQ-SAM2. The saved run configuration files were then used to separate code defaults from the settings actually used in the reported runs. Two practical details are especially important for interpreting the results.
 
-First, all three pipelines produce competition-format 400\,$\times$\,300 masks, but they do not process the image in the same way internally. ConvNeXt remains fully native at 400\,$\times$\,300. Both SAM2-derived methods run a 224-native Hiera backbone, so they rely on an internal resize before decoding back to competition resolution. FGO-SAM2 adds an additional 672\,$\times$\,448 canvas and a 384\,$\times$\,384 Florence input path on top of that. Second, the reported optimization settings differ materially. The ConvNeXt baseline was trained at batch size 8, the SAM2 baseline at batch size 4, and the final FGO-SAM2 A100 runs at batch size 16 with accumulation disabled. Those differences matter for both runtime and stability and are therefore part of the method, not just deployment trivia.
+First, all four pipelines produce competition-format 400\,$\times$\,300 masks, but they do not process the image in the same way internally. ConvNeXt remains fully native at 400\,$\times$\,300. The earlier SAM2 baseline runs a compact 224-native Hiera backbone and then decodes back to competition resolution. PD-SAM2 is much heavier: it pads the image to a 1024\,$\times$\,1024 SAM2 path and a 448\,$\times$\,448 DINO path before projecting the result back to the official output size. ScleraCLIP-HQ-SAM2 also uses a 1024\,$\times$\,1024 SAM2 path, but replaces the frozen DINO branch with frozen CLIP text conditioning and a two-pass domain-gated SAM2 feature extraction. Second, the reported optimization settings differ materially. The ConvNeXt baseline was trained at batch size 8, the SAM2 baseline at batch size 4, the executed PD-SAM2 runs at batch size 8 with accumulation 2, and the executed ScleraCLIP-HQ-SAM2 run at batch size 4 with accumulation 4. Those differences matter for both runtime and stability and are therefore part of the method, not just deployment trivia.
 
 \begin{table}[H]
-    \caption{Recorded run-time hyperparameters and I/O settings for the three methods}
+    \caption{Recorded run-time hyperparameters and I/O settings for the three fully comparable methods}
     \label{tab:impl-hparams}
     \small
     \begin{tabularx}{\columnwidth}{@{}
@@ -195,43 +236,74 @@ First, all three pipelines produce competition-format 400\,$\times$\,300 masks, 
         >{\raggedright\arraybackslash}X
     @{}}
     \toprule
-    \textbf{Setting} & \textbf{ConvNeXt} & \textbf{SAM2} & \textbf{FGO-SAM2} \\
+    \textbf{Setting} & \textbf{ConvNeXt} & \textbf{SAM2} & \textbf{PD-SAM2} \\
     \midrule
-    Processed input & 400\,$\times$\,300 & 400\,$\times$\,300 & 400\,$\times$\,300 padded to 672\,$\times$\,448 \\
-    Backbone input & 400\,$\times$\,300 & 224\,$\times$\,224 & Hiera 224\,$\times$\,224; Florence 384\,$\times$\,384 \\
+    Processed input & 400\,$\times$\,300 & 400\,$\times$\,300 & 400\,$\times$\,300 \\
+    Backbone input & 400\,$\times$\,300 & 224\,$\times$\,224 & SAM2 at 1024\,$\times$\,1024; DINO at 448\,$\times$\,448 \\
     Output mask & 400\,$\times$\,300 & 400\,$\times$\,300 & 400\,$\times$\,300 \\
-    Phase-1 batch / accum. & 8 / 1 & 4 / 1 & 16 / 1 \\
-    Phase-2 batch / accum. & 8 / 1 & 4 / 1 & 16 / 1 \\
+    Phase-1 batch / accum. & 8 / 1 & 4 / 1 & 8 / 2 \\
+    Phase-2 batch / accum. & 8 / 1 & 4 / 1 & 8 / 2 \\
     Phase-1 epochs & 20 & 20 & 20 \\
     Phase-2 epochs & 25 & 20 & 20 \\
-    Peak LR & 2e-4 & 2e-4 & 1.5e-4 decoder, 9e-5 LoRA, 5e-6 Florence \\
-    Weight decay & 1e-4 & 1e-4 & 1e-2 \\
+    Peak LR & 2e-4 & 2e-4 & 2e-4 main, 1e-4 LoRA / decoder \\
+    Weight decay & 1e-4 & 1e-4 & 1e-4 \\
     Threshold search & 0.30 to 0.70 (17 steps) & 0.30 to 0.70 (17 steps) & 0.30 to 0.70 (17 steps) \\
     \bottomrule
     \end{tabularx}
-    \tabletext{The values in this table come directly from the saved run configuration files for the three reported methods. They reflect the actual reported runs rather than only the generic trainer defaults.}
+    \tabletext{The values in this table come directly from the saved run configuration files for the three reported methods. They reflect the actual reported runs rather than only the generic trainer defaults. ScleraCLIP-HQ-SAM2 is listed separately in \tabref{tab:scleraclip-hparams}.}
+\end{table}
+
+\begin{table}[H]
+    \caption{Recorded ScleraCLIP-HQ-SAM2 phase-2 hyperparameters and execution caveats}
+    \label{tab:scleraclip-hparams}
+    \small
+    \begin{tabularx}{\columnwidth}{@{}
+        >{\raggedright\arraybackslash}p{0.36\columnwidth}
+        >{\raggedright\arraybackslash}X
+    @{}}
+    \toprule
+    \textbf{Setting} & \textbf{Executed phase-2 value} \\
+    \midrule
+    Initializer & \texttt{runs/sclera\_clip\_hq\_sam2\_phase1\_fast/best.pt} \\
+    Train composition & MASD + SBVPI real train with SynCROI replay ratio 0.15 \\
+    Processed input / output & 400\,$\times$\,300 in, 400\,$\times$\,300 PNG masks out \\
+    SAM2 input path & 1024\,$\times$\,1024 resized/padded square \\
+    Batch / accumulation & 4 / 4 \\
+    Epochs & 30 \\
+    Precision & bf16 \\
+    Gradient checkpointing & Disabled \\
+    TTA & Disabled \\
+    Consistency training & Disabled in practice (\texttt{consistency\_start\_epoch=999}) \\
+    Threshold search & 0.30 to 0.70 with coarse and fine search; best threshold 0.6500 \\
+    Validation/test cap & 256 MASD validation images and 256 MASD test images \\
+    Save predictions & Disabled (\texttt{--no-save-preds}) \\
+    Mean epoch minutes & 10.31 \\
+    Peak CUDA allocated & 29.77 GB \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{These values come from the archived phase-2 config and summary JSON for the newly trained ScleraCLIP-HQ-SAM2 run.}
 \end{table}
 
 The Python listing below is the compact implementation record used to derive the tables above. It is deliberately kept as a human-readable structured dictionary so that the PDF contains the exact method summary used for the final write-up rather than a prose-only restatement.
 
 \begin{code}
 \lstinputlisting[language=Python,basicstyle=\ttfamily\scriptsize,breaklines=true]{implementation_details.py}
-\caption{Structured implementation record for the three methods, derived from the archived trainers and the saved run configs.}
+\caption{Structured implementation record for the four methods, derived from the archived trainers and the saved run configs.}
 \label{lst:impl-spec}
 \end{code}
 
 \section{Experiments}
 
-Both fully specified pipelines follow the same two-stage schedule and are therefore directly comparable. Phase 1 trains on 7{,}700 SynCROI samples and validates on 1{,}650 SynCROI samples, while selecting checkpoints using a real shadow validation set of 676 images split across 397 MASD and 279 SBVPI examples. Phase 2 trains on 3{,}090 real images, validates on 676 real images, and evaluates on a 2{,}319-image final test composed of 391 MASD, 278 SBVPI, and 1{,}650 SynCROI examples.
+The ConvNeXt, SAM2, and PD-SAM2 pipelines follow the same two-stage schedule and are therefore directly comparable. Phase 1 trains on 7{,}700 SynCROI samples and validates on 1{,}650 SynCROI samples, while selecting checkpoints using a real shadow validation set of 676 images split across 397 MASD and 279 SBVPI examples. Phase 2 trains on 3{,}090 real images, validates on 676 real images, and evaluates on a 2{,}319-image final test composed of 391 MASD, 278 SBVPI, and 1{,}650 SynCROI examples.
 
-The main metrics reported in the artifacts are binary F1 and IoU, together with per-dataset and per-domain breakdowns. Because phase 1 uses a real shadow selector and phase 2 uses real validation, selector F1 is useful but should not be confused with final generalization. For Track 1, the most important signals are therefore real overall F1, real overall IoU, per-dataset behavior on MASD and SBVPI, and the degree to which synthetic robustness is retained after real fine-tuning.
+The main metrics reported in the artifacts are binary F1 and IoU, together with per-dataset and per-domain breakdowns. Because phase 1 uses a real shadow selector and phase 2 uses real validation, selector F1 is useful but should not be confused with final generalization. For Track 1, the most important signals are therefore real overall F1, real overall IoU, per-dataset behavior on MASD and SBVPI, and the degree to which synthetic robustness is retained after real fine-tuning. The ScleraCLIP-HQ-SAM2 run adds precision, recall, and AUC, but only on the capped MASD-only validation/test subsets, so those values are interpreted as partial evidence rather than as a direct mixed-test leaderboard replacement.
 
-The transferred three-run comparison adds one more evidence source: \inlinecode{report/figures/run\_compare/run\_compare\_summary.json} and four generated figures under \inlinecode{report/figures/run\_compare/}. Those assets compare three principal runs---SAM2 phase 1 baseline, FGO-SAM2 phase 1, and FGO-SAM2 phase 2---while also using the SAM2 phase 2 baseline as supporting context for the final phase-2 comparison. No remote logs or undocumented reruns were used.
+The run-comparison evidence adds two more local sources: \inlinecode{report/figures/run\_compare/run\_compare\_summary.json} together with the four generated figures under \inlinecode{report/figures/run\_compare/}, and the ScleraCLIP-HQ-SAM2 artifacts under \inlinecode{workspace/jarvis\_phase2\_artifacts/sclera\_clip\_hq\_sam2\_phase2/}. No undocumented reruns or external summaries were used; the figures were regenerated directly from the saved local metrics and the downloaded hosted outputs.
 
 \tabref{tab:performance-summary} collects the principal baseline comparison results that motivated the transition away from the earlier ConvNeXt system.
 
 \begin{table}[H]
-    \caption{Headline ConvNeXt-versus-SAM2 baseline comparison from the available summaries}
+    \caption{Headline ConvNeXt-versus-SAM2 baseline comparison from the available fully shared summaries}
     \label{tab:performance-summary}
     \small
     \begin{tabularx}{\columnwidth}{@{}
@@ -263,19 +335,19 @@ The transferred three-run comparison adds one more evidence source: \inlinecode{
     \tabletext{Note: P1 denotes synthetic pretraining with real shadow selection; P2 denotes real-data fine-tuning and final test evaluation.}
 \end{table}
 
-\figref{fig:phase1-curves} and \figref{fig:phase1-threshold} now show the same project-style phase-1 diagnostics across all three approaches, while \figref{fig:run-compare-overview} summarizes the corresponding metric-level comparison.
+\figref{fig:phase1-curves} and \figref{fig:phase1-threshold} now show the same project-style phase-1 diagnostics across the report's four implementation families where phase-1 data exist, while \figref{fig:run-compare-overview} summarizes the corresponding metric-level comparison.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.98\columnwidth]{figures/three_approach/01_phase1_learning_curves.png}
-    \caption{Phase-1 learning curves for all three approaches: the earlier ConvNeXt pipeline, the SAM2/Hiera-B+ baseline, and FGO-SAM2. The same project-style learning dashboard now makes the phase-1 outcome explicit: SAM2 improves on ConvNeXt, while FGO-SAM2 underperforms both on the real-shadow selector split.}
+    \caption{Phase-1 learning curves for the available phase-1 methods. The figure now situates the later ScleraCLIP-HQ-SAM2 phase-2 initializer in the broader report context, but the plotted phase-1 curves remain those with archived phase-1 histories. SAM2 improves slightly on ConvNeXt, while PD-SAM2 does not surpass the stronger baseline and takes substantially longer per epoch.}
     \label{fig:phase1-curves}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.98\columnwidth]{figures/three_approach/02_phase1_threshold_runtime.png}
-    \caption{Phase-1 threshold and runtime comparison for all three approaches. FGO-SAM2 uses a much lower selected threshold and a substantially longer epoch time than the earlier ConvNeXt and SAM2 baselines, reflecting its heavier training path without a corresponding selector gain.}
+    \caption{Phase-1 threshold and runtime comparison for the archived phase-1 runs. PD-SAM2 settles on a lower best threshold than the earlier baselines and takes far longer per epoch because of its dual-path SAM2 and DINO processing, without producing a selector improvement over the stronger SAM2 baseline. ScleraCLIP-HQ-SAM2 does not have a directly comparable full phase-1 curve set in this figure panel.}
     \label{fig:phase1-threshold}
 \end{figure}
 
@@ -283,7 +355,7 @@ The transferred three-run comparison adds one more evidence source: \inlinecode{
     \centering
     \includegraphics[width=0.48\textwidth]{figures/three_approach/03_phase1_real_heldout_bars.png}\hfill
     \includegraphics[width=0.48\textwidth]{figures/three_approach/04_dataset_level_stage_comparison.png}
-    \caption{Three-approach metric overview using the same plotting style as the original project analysis. Left: held-out real phase-1 bars across ConvNeXt, SAM2, and FGO-SAM2. Right: dataset-level stage comparison across all phase-1 and phase-2 runs. Together these figures show that FGO-SAM2 is not a monotonic extension of the earlier SAM2 gains.}
+    \caption{Metric overview using the same plotting style as the original project analysis. Left: held-out real phase-1 bars across ConvNeXt, SAM2, and PD-SAM2. Right: dataset-level stage comparison across all plotted runs, now including ScleraCLIP-HQ-SAM2 where metrics exist. The ScleraCLIP phase-2 slots are valid only for the capped MASD-only evaluation, with SBVPI and synthetic entries marked unavailable.}
     \label{fig:run-compare-overview}
 \end{figure*}
 
@@ -320,24 +392,61 @@ This comes with a real but limited cost. The previous ConvNeXt system remains sl
     \tabletext{Note: The SAM2 baseline improves real overall F1 by +0.0249 and SynCROI F1 by +0.0379, while the previous model stays ahead on MASD and SBVPI by small margins.}
 \end{table}
 
-\figref{fig:phase2-curves} supports this interpretation visually across the three approaches.
+\figref{fig:phase2-curves} supports this interpretation visually across the four report methods, with the ScleraCLIP trace interpreted only within its capped MASD-only evaluation scope.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.98\columnwidth]{figures/three_approach/05_phase2_learning_curves.png}
-    \caption{Phase-2 learning curves during real-domain fine-tuning for ConvNeXt, SAM2, and FGO-SAM2. The three-approach view shows that FGO-SAM2 stays close to the strong baseline region in phase 2, but does not separate clearly enough from SAM2 to support a robust overall-improvement claim.}
+    \caption{Phase-2 learning curves during real-domain fine-tuning for the compared methods. The figure now includes ScleraCLIP-HQ-SAM2, whose curve is based on the capped MASD-only validation protocol. PD-SAM2 trains stably but remains below the earlier SAM2 baseline on the shared aggregate real-domain metrics, while ScleraCLIP continues improving through epoch 30 under its narrower evaluation regime.}
     \label{fig:phase2-curves}
 \end{figure}
 
-\subsection{Transferred FGO-SAM2 comparison: phase 1 underperforms, phase 2 is near parity}
+\subsection{PD-SAM2 comparison: richer prompting design, but weaker aggregate results}
 
-The transferred three-run comparison materially changes how the later run family should be described. The main phase-1 conclusion is unfavorable for FGO-SAM2. On the shared real-shadow selector split, the earlier SAM2 phase-1 baseline reaches best selector F1 of 0.8556 and real macro F1 of 0.8602, while FGO-SAM2 phase 1 reaches 0.7304 and 0.7431, respectively. The shared hard-sample mean and median deltas are both negative at $-0.1018$ and $-0.1135$, so the drop is not explained by a few isolated outliers.
+The new comparison materially changes how the next method family should be described. The main phase-1 conclusion is still unfavorable for the newer method. On the shared real-shadow selector split, the earlier SAM2 phase-1 baseline reaches best selector F1 of 0.8556 and real macro F1 of 0.8602, while PD-SAM2 phase 1 reaches 0.8470 and 0.8515, respectively. The gap is modest rather than catastrophic, but it remains negative, and the runtime cost is severe: the average PD-SAM2 phase-1 epoch takes roughly 853.5 seconds compared with 306.7 seconds for the earlier SAM2 baseline. The shared hard-sample mean and median deltas are also both negative at approximately $-0.0120$ and $-0.0106$, so the aggregate phase-1 regression is not explained away by a single extreme outlier.
 
-The phase-2 picture is much closer to parity overall. The earlier SAM2 phase-2 baseline achieves real macro F1 of 0.9607, compared with 0.9596 for FGO-SAM2 phase 2. The shared real-sample mean and median deltas are both approximately $-0.001$, which is too small to support a credible overall-improvement claim. At dataset level, however, the behavior is not neutral: MASD regresses slightly from 0.9678 to 0.9656, while SBVPI improves slightly from 0.9507 to 0.9512. The final comparison is therefore best described as near parity with a redistribution of errors rather than as a clean win.
+The phase-2 picture is clearer than the earlier exploratory comparison: PD-SAM2 still trails the earlier SAM2 baseline. The earlier SAM2 phase-2 baseline achieves real macro F1 of 0.9607, compared with 0.9560 for PD-SAM2 phase 2. The shared real-sample mean and median deltas are approximately $-0.0061$ and $-0.0048$, which is large enough to matter at this performance level. At dataset level, the behavior is again unfavorable overall rather than neutral: MASD regresses from 0.9678 to 0.9614, SBVPI regresses from 0.9507 to 0.9484, and SynCROI retention drops from 0.8219 to 0.7717. The final comparison is therefore best described as an informative but not yet successful architectural extension.
+
+\subsection{ScleraCLIP-HQ-SAM2 results: strong capped MASD-only phase-2 run}
+
+The new ScleraCLIP-HQ-SAM2 phase-2 run should be described precisely. It is not a replacement for the earlier full mixed-test summaries, because the executed configuration capped validation and test to 256 MASD samples each and disabled prediction archiving. Within that limited scope, however, the run is strong and stable. The best epoch is 30, the best selector or validation F1 is 0.9637, and the selected threshold is 0.6500. Final validation reaches IoU 0.9305, precision 0.9635, and recall 0.9651. The capped MASD-only test reaches F1 0.9631, IoU 0.9296, precision 0.9621, recall 0.9654, and AUC 0.99845.
+
+These values should not be compared directly against the full 676-image real validation or the 2{,}319-image mixed final test used by the earlier ConvNeXt, SAM2, and PD-SAM2 summaries. The ScleraCLIP run trained for 30 epochs with batch size 4 and accumulation 4, used bf16 precision, disabled gradient checkpointing, disabled TTA, and used a SynCROI replay ratio of 0.15 during phase 2. Mean epoch time is 10.31 minutes, peak CUDA allocated memory is 29.77 GB, and the estimated training cost is INR 371.79 using the JarvisLabs A100 rate of INR 72.09 per hour. The result is therefore best treated as promising partial evidence: it shows that text-conditioned SAM2 adaptation can reach strong MASD performance, but it does not yet establish superiority on SBVPI, SynCROI retention, or the full mixed final test.
 
 \begin{table}[H]
-    \caption{Transferred SAM2-baseline-versus-FGO comparison numbers from \texttt{run\_compare\_summary.json}}
-    \label{tab:fgo-summary}
+    \caption{ScleraCLIP-HQ-SAM2 phase-2 metrics from the archived capped MASD-only run}
+    \label{tab:scleraclip-results}
+    \small
+    \begin{tabularx}{\columnwidth}{@{}
+        >{\raggedright\arraybackslash}p{0.43\columnwidth}
+        >{\centering\arraybackslash}p{0.23\columnwidth}
+        >{\raggedright\arraybackslash}X
+    @{}}
+    \toprule
+    \textbf{Metric} & \textbf{Value} & \textbf{Scope} \\
+    \midrule
+    Best epoch & \textbf{30} & Phase-2 capped run \\
+    Best selector / val F1 & \textbf{0.9637} & 256-image MASD validation cap \\
+    Best threshold & 0.6500 & Validation-selected operating point \\
+    Final val IoU & 0.9305 & 256-image MASD validation cap \\
+    Final val precision & 0.9635 & 256-image MASD validation cap \\
+    Final val recall & 0.9651 & 256-image MASD validation cap \\
+    Test F1 & 0.9631 & 256-image MASD test cap \\
+    Test IoU & 0.9296 & 256-image MASD test cap \\
+    Test precision & 0.9621 & 256-image MASD test cap \\
+    Test recall & 0.9654 & 256-image MASD test cap \\
+    Test AUC & 0.99845 & 256-image MASD test cap \\
+    SBVPI / SynCROI / mixed-test & \textbf{n/a} & Not reported by this run \\
+    Mean epoch minutes & 10.31 & 30-epoch phase-2 average \\
+    Estimated training cost & INR 371.79 & Relative estimate only \\
+    \bottomrule
+    \end{tabularx}
+    \tabletext{Note: These numbers come from \texttt{summary.json} for the ScleraCLIP-HQ-SAM2 phase-2 run. They are valid only for the capped MASD-only validation/test protocol and should not be overclaimed against the full mixed-test results used by the other phase-2 runs.}
+\end{table}
+
+\begin{table}[H]
+    \caption{SAM2-baseline-versus-PD-SAM2 comparison numbers from \texttt{run\_compare\_summary.json}}
+    \label{tab:pd-summary}
     \small
     \begin{tabularx}{\columnwidth}{@{}
         >{\raggedright\arraybackslash}X
@@ -345,34 +454,34 @@ The phase-2 picture is much closer to parity overall. The earlier SAM2 phase-2 b
         >{\centering\arraybackslash}p{0.16\columnwidth}
     @{}}
     \toprule
-    \textbf{Setting} & \textbf{SAM2} & \textbf{FGO} \\
+    \textbf{Setting} & \textbf{SAM2} & \textbf{PD-SAM2} \\
     \midrule
-    Phase 1 best selector F1 & \textbf{0.8556} & 0.7304 \\
-    Phase 1 real macro F1 & \textbf{0.8602} & 0.7431 \\
-    Phase 2 real macro F1 & \textbf{0.9607} & 0.9596 \\
-    Phase 2 MASD F1 & \textbf{0.9678} & 0.9656 \\
-    Phase 2 SBVPI F1 & 0.9507 & \textbf{0.9512} \\
+    Phase 1 best selector F1 & \textbf{0.8556} & 0.8470 \\
+    Phase 1 real macro F1 & \textbf{0.8602} & 0.8515 \\
+    Phase 2 real macro F1 & \textbf{0.9607} & 0.9560 \\
+    Phase 2 MASD F1 & \textbf{0.9678} & 0.9614 \\
+    Phase 2 SBVPI F1 & \textbf{0.9507} & 0.9484 \\
     \bottomrule
     \end{tabularx}
-    \tabletext{Note: The phase-2 SAM2 baseline is included here as supporting context for the final-real comparison. The aggregate phase-2 gap is approximately 0.0011 F1 in favor of the baseline.}
+    \tabletext{Note: The aggregate phase-2 gap is approximately 0.0047 F1 in favor of the earlier SAM2 baseline, and the newer PD-SAM2 run is slower in both training phases.}
 \end{table}
 
-\figref{fig:run-case-comparison} shows why the macro average is not the whole story. Hard-case behavior is heterogeneous in both phases. In phase 1, some difficult cases improve under FGO-SAM2, such as \inlinecode{MASD\_000237\_87} from 0.4064 to 0.6758 and \inlinecode{MASD\_000008\_66} from 0.8494 to 0.9204, while others regress, including \inlinecode{MASD\_000001\_77} from 0.8375 to 0.6728. In phase 2, \inlinecode{MASD\_000145\_71} improves substantially from 0.7912 to 0.9140, whereas \inlinecode{MASD\_000264\_91} regresses from 0.9217 to 0.8678. The persistent failure \inlinecode{SBVPI\_000396\_81} remains effectively unresolved for both methods, with near-zero F1 in either case.
+\figref{fig:run-case-comparison} shows why the macro average is not the whole story for the PD-SAM2 comparison. Hard-case behavior is heterogeneous in both phases. In phase 1, some difficult cases improve under PD-SAM2, such as \inlinecode{MASD\_000237\_87} from 0.4064 to 0.5544 and \inlinecode{MASD\_000008\_66} from 0.8494 to 0.8801, while others regress, including \inlinecode{MASD\_000001\_77} from 0.8375 to 0.8245. In phase 2, \inlinecode{MASD\_000145\_71} improves modestly from 0.7912 to 0.8200, whereas \inlinecode{MASD\_000264\_91} regresses materially from 0.9217 to 0.8480. The persistent failure \inlinecode{SBVPI\_000396\_81} remains effectively unresolved for both methods, with near-zero F1 in either case. A matching hard-case overlay panel could not be added for ScleraCLIP-HQ-SAM2 because the executed run used \inlinecode{--no-save-preds}, so per-sample prediction PNG overlays were not archived.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.48\textwidth]{figures/run_compare/03_phase1_hard_case_comparison.png}\hfill
     \includegraphics[width=0.48\textwidth]{figures/run_compare/04_phase2_hard_case_comparison.png}
-    \caption{Qualitative hard-example comparisons from the transferred local artifacts. Left: phase-1 hard cases between the earlier SAM2 baseline and FGO-SAM2. Right: phase-2 hard cases, again using the SAM2 baseline as reference. The examples show heterogeneous behavior: some clear FGO wins, some regressions, and one persistent catastrophic failure on \texttt{SBVPI\_000396\_81}.}
+    \caption{Qualitative hard-example comparisons from the local artifacts. Left: phase-1 hard cases between the earlier SAM2 baseline and PD-SAM2. Right: phase-2 hard cases, again using the SAM2 baseline as reference. The examples show heterogeneous behavior: some isolated PD-SAM2 wins, several regressions, and one persistent catastrophic failure on \texttt{SBVPI\_000396\_81}. No analogous ScleraCLIP-HQ-SAM2 overlay panel is available because that run was executed with \texttt{--no-save-preds}.}
     \label{fig:run-case-comparison}
 \end{figure*}
 
-\figref{fig:phase2-final} is now the direct three-approach final-test comparison. It remains useful for the earlier ConvNeXt-to-SAM2 baseline transition, but it should also be read as evidence that the FGO variant reaches only near-parity on the real-only final split.
+\figref{fig:phase2-final} is now the direct phase-2 comparison figure for the report methods. It remains useful for the earlier ConvNeXt-to-SAM2 baseline transition, but it should also be read as evidence that PD-SAM2 does not yet recover the same balanced real-plus-synthetic performance as the earlier SAM2 baseline, while ScleraCLIP-HQ-SAM2 is shown only where its capped MASD-only metrics are valid.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=0.95\textwidth]{figures/three_approach/06_phase2_final_test_comparison.png}
-    \caption{Full-width final phase-2 comparison for ConvNeXt, SAM2, and FGO-SAM2. FGO-SAM2 is evaluated only on the real final split, so the mixed all-test and SynCROI slots are marked as unavailable. The real-overall bars confirm near parity between SAM2 and FGO-SAM2, with a slight SBVPI gain and a slight MASD regression for FGO-SAM2.}
+    \caption{Full-width final phase-2 comparison for the report methods. The figure now includes ScleraCLIP-HQ-SAM2 where valid. Its plotted values are limited to the capped MASD-only phase-2 evaluation, so SBVPI, SynCROI, and mixed-test entries remain unavailable. The shared real-overall bars still confirm that PD-SAM2 stays below the earlier SAM2 baseline overall.}
     \label{fig:phase2-final}
 \end{figure*}
 
@@ -381,26 +490,33 @@ The phase-2 picture is much closer to parity overall. The earlier SAM2 phase-2 b
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.98\columnwidth]{figures/three_approach/07_pipeline_progression.png}
-    \caption{Pipeline progression across phase 1 and phase 2 for ConvNeXt, SAM2, and FGO-SAM2. This graph highlights the main interaction between stages: SAM2 improves strongly from phase 1 to phase 2 and remains the most balanced baseline, while FGO-SAM2 recovers in phase 2 after a weak phase 1 but still does not establish a decisive overall lead.}
+    \caption{Pipeline progression across phase 1 and phase 2 for the report methods using dumbbell-style paired comparisons with explicit phase-to-phase deltas. ScleraCLIP-HQ-SAM2 is included only at the valid phase-2 endpoint because the archived evidence here is a capped MASD-only phase-2 run. SAM2 still shows the strongest fully comparable balanced progression, while PD-SAM2 improves over its own phase-1 state but does not overtake the earlier SAM2 operating point.}
     \label{fig:pipeline-progression}
 \end{figure}
 
-\figref{fig:summary-heatmap} now provides the compact three-approach overview in the same summary-heatmap format used elsewhere in the project.
+\figref{fig:summary-heatmap} now provides the compact multi-method overview in the same summary-heatmap format used elsewhere in the project.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.98\columnwidth]{figures/three_approach/08_summary_heatmap.png}
-    \caption{Summary heatmap across phases, datasets, selector quality, and runtime for all three approaches. The dominant pattern is still redistribution rather than uniform dominance: SAM2 remains the strongest balanced baseline, ConvNeXt retains some localized strengths, and FGO-SAM2 mixes selective gains with clear regressions and missing synthetic phase-2 coverage.}
+    \caption{Summary heatmap across phases, datasets, selector quality, and runtime for all report methods. The ScleraCLIP-HQ-SAM2 entries are included only where the capped MASD-only run provides valid values, with unavailable cells left as n/a. The dominant pattern is still redistribution rather than uniform dominance: SAM2 remains the strongest fully comparable baseline, ConvNeXt retains some localized strengths, PD-SAM2 mixes a few hard-case gains with aggregate regressions, and ScleraCLIP shows promising MASD-only phase-2 performance at substantially higher training cost.}
     \label{fig:summary-heatmap}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/three_approach/09_training_cost_comparison.png}
+    \caption{Estimated training cost comparison across the archived runs. The estimate is derived from recorded epoch seconds and a JarvisLabs A100 price of INR 72.09/hour, and excludes idle time, setup time, and storage charges. It should therefore be read as a relative comparison rather than as a billing statement. The ScleraCLIP-HQ-SAM2 phase-2 run is the most expensive plotted run because it trains for 30 epochs with a two-pass SAM2 forward design.}
+    \label{fig:training-cost}
 \end{figure}
 
 \section{Conclusion}
 
-This merged report compared three layers of local SSBC 2026 Track 1 evidence under a common two-stage training curriculum. The earlier system used a ConvNeXt-Base encoder with an FPN decoder and auxiliary edge supervision. The later baseline replaced that encoder with a SAM2/Hiera-B+ foundation backbone and adapted it with LoRA while preserving the same pretraining--fine-tuning structure. A further transferred comparison then tested an FGO-SAM2 variant against the earlier SAM2 baselines.
+This report compared four layers of local SSBC 2026 Track 1 evidence under a common two-stage training curriculum. The earlier system used a ConvNeXt-Base encoder with an FPN decoder and auxiliary edge supervision. The later baseline replaced that encoder with a SAM2/Hiera-B+ foundation backbone and adapted it with LoRA while preserving the same pretraining--fine-tuning structure. A further comparison then tested a prompt-driven SAM2 extension, PD-SAM2, against the earlier SAM2 baselines. The newest evidence added ScleraCLIP-HQ-SAM2, a text-conditioned and domain-adaptive SAM2 variant trained from the archived phase-1 initializer.
 
-The combined evidence supports four restrained conclusions. First, the SAM2/Hiera-B+ baseline remains a stronger foundation-model-centered operating point than the earlier ConvNeXt pipeline because it improves real overall F1, real overall IoU, runtime, and synthetic retention, even though ConvNeXt keeps small MASD and SBVPI advantages. Second, the FGO-SAM2 phase-1 run underperforms the earlier SAM2 phase-1 baseline clearly enough that it should not be presented as a phase-1 improvement. Third, the phase-2 FGO comparison is near parity overall rather than a clear gain: SBVPI improves slightly, MASD regresses slightly, and the macro gap remains about 0.0011 F1. Fourth, hard-case behavior is heterogeneous, and \inlinecode{SBVPI\_000396\_81} remains an unresolved failure case.
+The combined evidence supports five restrained conclusions. First, the SAM2/Hiera-B+ baseline remains a stronger foundation-model-centered operating point than the earlier ConvNeXt pipeline because it improves real overall F1, real overall IoU, runtime, and synthetic retention, even though ConvNeXt keeps small MASD and SBVPI advantages. Second, PD-SAM2 is a serious architectural extension and is now documented in enough detail to support future implementation work, but its current phase-1 and phase-2 runs do not improve on the earlier SAM2 baseline. Third, the phase-2 PD-SAM2 comparison is not near parity overall: the macro gap is about 0.0047 F1 in favor of the earlier SAM2 baseline, and the newer run also loses SynCROI retention. Fourth, ScleraCLIP-HQ-SAM2 demonstrates that CLIP-conditioned and domain-adaptive SAM2 training can reach strong capped MASD-only phase-2 results, with test F1 0.9631 and IoU 0.9296, but those metrics come from a narrower 256-sample MASD-only evaluation and should not be substituted for the earlier full mixed-test summaries. Fifth, hard-case behavior remains heterogeneous, and ScleraCLIP hard-case overlays could not be audited visually because prediction PNGs were not archived.
 
-Within the currently available local evidence, the defensible submission narrative is therefore conservative. A LoRA-adapted SAM2/Hiera-B+ baseline is supported as the main Track 1 recipe, whereas the current FGO variant should be described as exploratory and selectively beneficial on some hard examples rather than as a dependable across-the-board upgrade. Future work should focus on reducing heterogeneous hard-case failures without sacrificing the cross-domain balance already achieved by the baseline.
+Within the currently available local evidence, the defensible submission narrative is therefore conservative. A LoRA-adapted SAM2/Hiera-B+ baseline is still the cleanest fully comparable Track 1 recipe. PD-SAM2 should be described as an implementation-ready research direction rather than as a dependable across-the-board upgrade. ScleraCLIP-HQ-SAM2 should be presented as a promising fourth family whose reported outputs remain 400\,$\times$\,300 PNG masks and whose capped MASD-only evidence justifies further full-protocol evaluation, especially on SBVPI and mixed-test coverage. Future work should focus on rerunning ScleraCLIP-HQ-SAM2 under the full uncapped validation and final-test protocol, archiving prediction overlays, and recovering the baseline's cross-dataset comparability while preserving the gains from CLIP conditioning and domain-adaptive LoRA.
 
 \printbibliography
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.4.19)  20 APR 2026 21:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.4.19)  26 APR 2026 17:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2032,23 +2032,6 @@ ut line 34.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/regular/n' will be
 (Font)              scaled to size 8.5pt on input line 34.
 LaTeX Font Info:    Calculating math sizes for size <8.5> on input line 34.
-LaTeX Font Info:    Trying to load font information for T1+FiraMono-TOsF on inp
-ut line 34.
-
-(/usr/local/texlive/2026/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
-File: T1FiraMono-TOsF.fd 2019/10/10 (autoinst) Font definitions for T1/FiraMono
--TOsF.
-)
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <8.5> not availab
-le
-(Font)              Font shape `T1/FiraMono-TOsF/regular/n' tried instead on in
-put line 34.
-LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/n' will be
-(Font)              scaled to size 6.80002pt on input line 34.
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `FiraMono-TOsF' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/m/it' in size <8.5> not availab
 le
 (Font)              Font shape `T1/FiraSans-OsF/regular/it' tried instead on in
@@ -2090,90 +2073,157 @@ Package lettrine.sty Info: Targeted height = 15.846pt
 (lettrine.sty)             Lettrine height = 17.68498pt ({\fontsize {27}{24}\co
 lor {rhocolor}\bfseries {S}});
 (lettrine.sty)             reported on input line 39.
+LaTeX Font Info:    Trying to load font information for T1+FiraMono-TOsF on inp
+ut line 41.
+
+(/usr/local/texlive/2026/texmf-dist/tex/latex/fira/T1FiraMono-TOsF.fd
+File: T1FiraMono-TOsF.fd 2019/10/10 (autoinst) Font definitions for T1/FiraMono
+-TOsF.
+)
 LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <9> not available
 
 (Font)              Font shape `T1/FiraMono-TOsF/regular/n' tried instead on in
 put line 41.
 LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/n' will be
 (Font)              scaled to size 7.20003pt on input line 41.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `FiraMono-TOsF' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <8> not available
 
 (Font)              Font shape `T1/FiraMono-TOsF/regular/n' tried instead on in
 put line 41.
 LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/n' will be
 (Font)              scaled to size 6.40002pt on input line 41.
+
+Underfull \hbox (badness 1466) in paragraph at lines 41--42
+\T1/stix2/m/n/9 (+20) backed com-par-i-son be-tween an ear-lier ConvNeXt-Base +
+ FPN
+ []
+
+
+Underfull \hbox (badness 1072) in paragraph at lines 41--42
+\T1/stix2/m/n/9 (+20) pipeline trained un-der the same two-stage sched-ule. The
+ sec-
+ []
+
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/m/n' in size <5> not available
 (Font)              Font shape `T1/FiraSans-OsF/regular/n' tried instead on inp
-ut line 50.
+ut line 48.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/regular/n' will be
-(Font)              scaled to size 5.0pt on input line 50.
+(Font)              scaled to size 5.0pt on input line 48.
 LaTeX Font Info:    Font shape `TS1/FiraSans-OsF/m/n' in size <5> not available
 
 (Font)              Font shape `TS1/FiraSans-OsF/regular/n' tried instead on in
-put line 50.
+put line 48.
 LaTeX Font Info:    Font shape `TS1/FiraSans-OsF/regular/n' will be
-(Font)              scaled to size 5.0pt on input line 50.
+(Font)              scaled to size 5.0pt on input line 48.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/m/n' in size <8> not available
 (Font)              Font shape `T1/FiraSans-OsF/regular/n' tried instead on inp
-ut line 64.
+ut line 60.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/regular/n' will be
-(Font)              scaled to size 8.0pt on input line 64.
+(Font)              scaled to size 8.0pt on input line 60.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/b/n' in size <8> not available
 (Font)              Font shape `T1/FiraSans-OsF/bold/n' tried instead on input 
-line 64.
+line 60.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/bold/n' will be
-(Font)              scaled to size 8.0pt on input line 64.
- [1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/
-local/texlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_iln36p.enc}{/usr/local/t
-exlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_d67aat.enc}{/usr/local/texlive/
-2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathrm.enc}{/usr/local/texliv
-e/2026/texmf-dist/fonts/enc/dvips/fira/fir_d4q673.enc}
+(Font)              scaled to size 8.0pt on input line 60.
+[1{/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/l
+ocal/texlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_iln36p.enc}{/usr/local/te
+xlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_d67aat.enc}{/usr/local/texlive/2
+026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathrm.enc}
 
 
-{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-t1.enc}]
+{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-t1.enc}{/
+usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_d4q673.enc}]
+Overfull \hbox (30.9609pt too wide) in paragraph at lines 89--89
+\T1/stix2/m/n/8 (-20) (ConvNeXt/SAM2/PD- 
+ []
+
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/m/it' in size <7> not available
 
 (Font)              Font shape `T1/FiraSans-OsF/regular/it' tried instead on in
-put line 88.
+put line 90.
 LaTeX Font Info:    Font shape `T1/FiraSans-OsF/regular/it' will be
-(Font)              scaled to size 7.0pt on input line 88.
+(Font)              scaled to size 7.0pt on input line 90.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 
 (/usr/local/texlive/2026/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 113.
+nput line 115.
  [2{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathca
 l.enc}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mat
 hit.enc}]
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
+Underfull \hbox (badness 7613) in paragraph at lines 187--188
+\T1/stix2/m/n/9 (+20) to by the user as CLIP-SAM2, is im-ple-mented di-rectly i
+n
+ []
+
+
+Underfull \hbox (badness 1558) in paragraph at lines 187--188
+\T1/stix2/m/n/9 (+20) Hug-ging Face []. The un-der-ly-ing
+ []
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 191--192
+[]\T1/stix2/m/n/9 (+20) Language con-di-tion-ing is in-tro-duced through a froz
+en CLIP
+ []
+
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/it' in size <7> not availabl
+e
+(Font)              Font shape `T1/FiraMono-TOsF/regular/it' tried instead on i
+nput line 219.
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/it' in size <7> not av
+ailable
+(Font)              Font shape `T1/FiraMono-TOsF/regular/sl' tried instead on i
+nput line 219.
+LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/sl' will be
+(Font)              scaled to size 5.60002pt on input line 219.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3]
+Underfull \hbox (badness 10000) in paragraph at lines 224--225
 \T1/stix2/m/n/9 (+20) To make the re-port re-pro-ducible rather than only nar-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
-\T1/stix2/m/n/9 (+20) ra-tive, the three trainer im-ple-men-ta-tions were archi
-ved
+Underfull \hbox (badness 10000) in paragraph at lines 224--225
+\T1/stix2/m/n/9 (+20) ra-tive, the trainer im-ple-men-ta-tions were archived lo
+-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
-\T1/stix2/m/n/9 (+20) lo-cally be-fore fi-nal edit-ing. The archived files are
+Underfull \hbox (badness 10000) in paragraph at lines 224--225
+\T1/stix2/m/n/9 (+20) cally be-fore fi-nal edit-ing. The archived files are
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
+Underfull \hbox (badness 10000) in paragraph at lines 224--225
 []\T1/stix2/m/n/9 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 183--184
-[]\T1/stix2/m/n/9 (+20) , and
+Underfull \hbox (badness 10000) in paragraph at lines 224--225
+[]\T1/stix2/m/n/9 (+20) ,
  []
 
 
-Underfull \hbox (badness 2359) in paragraph at lines 183--184
-[]\T1/stix2/m/n/9 (+20) . The saved run
+Overfull \hbox (15.72034pt too wide) in paragraph at lines 283--283
+[]|\T1/FiraMono-TOsF/regular/n/8 runs/sclera_clip_hq_sam2_phase1_fast/best.pt| 
+ 
  []
 
 
@@ -2182,12 +2232,13 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+ [4]
 LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/m/n' in size <6> not available
 
 (Font)              Font shape `T1/FiraMono-TOsF/regular/n' tried instead on in
-put line 218.
+put line 290.
 LaTeX Font Info:    Font shape `T1/FiraMono-TOsF/regular/n' will be
-(Font)              scaled to size 4.80002pt on input line 218.
+(Font)              scaled to size 4.80002pt on input line 290.
 
 (./implementation_details.py
 LaTeX Info: Symbol \textasciigrave not provided by
@@ -2210,118 +2261,154 @@ LaTeX Info: Symbol \textasciigrave not provided by
 LaTeX Info: Symbol \textasciigrave not provided by
             font family FiraMono-TOsF in TS1 encoding.
             Default family used instead on input line 4.
- [3{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.en
-c}]
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [4{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathsf
-.enc}]
-<figures/three_approach/01_phase1_learning_curves.png, id=317, 1011.78pt x 650.
-43pt>
+ [5{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.en
+c}{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-mathsf.
+enc}])
+Underfull \hbox (badness 2326) in paragraph at lines 301--302
+[]\T1/stix2/m/n/9 (+20) The run-comparison ev-i-dence adds two more lo-cal sour
+ces:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--302
+[] \T1/stix2/m/n/9 (+20) to-gether
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 301--302
+\T1/stix2/m/n/9 (+20) and the ScleraCLIP-HQ-SAM2 ar-ti-facts un-der
+ []
+
+
+Overfull \hbox (2.51213pt too wide) in paragraph at lines 301--302
+[]\T1/stix2/m/n/9 (-20) .
+ []
+
+<figures/three_approach/01_phase1_learning_curves.png, id=317, 1019.9925pt x 65
+8.6425pt>
 File: figures/three_approach/01_phase1_learning_curves.png Graphic file (type p
 ng)
 <use figures/three_approach/01_phase1_learning_curves.png>
 Package pdftex.def Info: figures/three_approach/01_phase1_learning_curves.png  
-used on input line 270.
-(pdftex.def)             Requested size: 253.02313pt x 162.65672pt.
-<figures/three_approach/02_phase1_threshold_runtime.png, id=319, 867.24pt x 578
-.16pt>
+used on input line 342.
+(pdftex.def)             Requested size: 253.02313pt x 163.38385pt.
+<figures/three_approach/02_phase1_threshold_runtime.png, id=319, 875.4525pt x 5
+86.3725pt>
 File: figures/three_approach/02_phase1_threshold_runtime.png Graphic file (type
  png)
 <use figures/three_approach/02_phase1_threshold_runtime.png>
 Package pdftex.def Info: figures/three_approach/02_phase1_threshold_runtime.png
-  used on input line 277.
-(pdftex.def)             Requested size: 253.02313pt x 168.67664pt.
-<figures/three_approach/03_phase1_real_heldout_bars.png, id=320, 1084.05pt x 43
-3.62pt>
+  used on input line 349.
+(pdftex.def)             Requested size: 253.02313pt x 169.47104pt.
+[6 <./figures/three_approach/01_phase1_learning_curves.png>]
+<figures/three_approach/03_phase1_real_heldout_bars.png, id=405, 1092.2625pt x 
+441.8325pt>
 File: figures/three_approach/03_phase1_real_heldout_bars.png Graphic file (type
  png)
 <use figures/three_approach/03_phase1_real_heldout_bars.png>
 Package pdftex.def Info: figures/three_approach/03_phase1_real_heldout_bars.png
-  used on input line 284.
-(pdftex.def)             Requested size: 252.65823pt x 101.06041pt.
-<figures/three_approach/04_dataset_level_stage_comparison.png, id=321, 1156.32p
-t x 448.074pt>
+  used on input line 356.
+(pdftex.def)             Requested size: 252.65823pt x 102.19913pt.
+<figures/three_approach/04_dataset_level_stage_comparison.png, id=406, 1236.802
+5pt x 875.4525pt>
 File: figures/three_approach/04_dataset_level_stage_comparison.png Graphic file
  (type png)
 <use figures/three_approach/04_dataset_level_stage_comparison.png>
 Package pdftex.def Info: figures/three_approach/04_dataset_level_stage_comparis
-on.png  used on input line 285.
-(pdftex.def)             Requested size: 252.65823pt x 97.8997pt.
-<figures/three_approach/05_phase2_learning_curves.png, id=324, 1011.78pt x 650.
-43pt>
+on.png  used on input line 357.
+(pdftex.def)             Requested size: 252.65823pt x 178.82773pt.
+<figures/three_approach/05_phase2_learning_curves.png, id=409, 1019.9925pt x 65
+8.6425pt>
 File: figures/three_approach/05_phase2_learning_curves.png Graphic file (type p
 ng)
 <use figures/three_approach/05_phase2_learning_curves.png>
 Package pdftex.def Info: figures/three_approach/05_phase2_learning_curves.png  
-used on input line 327.
-(pdftex.def)             Requested size: 253.02313pt x 162.65672pt.
+used on input line 399.
+(pdftex.def)             Requested size: 253.02313pt x 163.38385pt.
 
-[5 <./figures/three_approach/01_phase1_learning_curves.png> <./figures/three_ap
-proach/02_phase1_threshold_runtime.png> <./figures/three_approach/05_phase2_lea
-rning_curves.png>]
-<figures/run_compare/03_phase1_hard_case_comparison.png, id=342, 694.7775pt x 4
-85.1945pt>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7 <./figures/three_approach/03_phase1_real_heldout_bars.png> <./figures/three
+_approach/04_dataset_level_stage_comparison.png> <./figures/three_approach/02_p
+hase1_threshold_runtime.png>]
+Underfull \hbox (badness 2884) in paragraph at lines 448--448
+[]\T1/FiraSans-OsF/bold/n/8 (+20) Table 9. |\T1/stix2/m/n/8 (+20) SAM2-baseline
+-versus-PD-SAM2 com-par-i-son num-bers from
+ []
+
+<figures/run_compare/03_phase1_hard_case_comparison.png, id=424, 1084.05pt x 82
+2.8925pt>
 File: figures/run_compare/03_phase1_hard_case_comparison.png Graphic file (type
  png)
 <use figures/run_compare/03_phase1_hard_case_comparison.png>
 Package pdftex.def Info: figures/run_compare/03_phase1_hard_case_comparison.png
-  used on input line 364.
-(pdftex.def)             Requested size: 252.65823pt x 176.43932pt.
-<figures/run_compare/04_phase2_hard_case_comparison.png, id=343, 694.7775pt x 4
-79.2815pt>
+  used on input line 473.
+(pdftex.def)             Requested size: 252.65823pt x 191.78511pt.
+<figures/run_compare/04_phase2_hard_case_comparison.png, id=425, 1084.05pt x 82
+2.8925pt>
 File: figures/run_compare/04_phase2_hard_case_comparison.png Graphic file (type
  png)
 <use figures/run_compare/04_phase2_hard_case_comparison.png>
 Package pdftex.def Info: figures/run_compare/04_phase2_hard_case_comparison.png
-  used on input line 365.
-(pdftex.def)             Requested size: 252.65823pt x 174.28906pt.
-<figures/three_approach/06_phase2_final_test_comparison.png, id=345, 1228.59pt 
-x 433.62pt>
+  used on input line 474.
+(pdftex.def)             Requested size: 252.65823pt x 191.78511pt.
+[8 <./figures/three_approach/05_phase2_learning_curves.png>]
+<figures/three_approach/06_phase2_final_test_comparison.png, id=439, 1069.2675p
+t x 1308.4155pt>
 File: figures/three_approach/06_phase2_final_test_comparison.png Graphic file (
 type png)
 <use figures/three_approach/06_phase2_final_test_comparison.png>
 Package pdftex.def Info: figures/three_approach/06_phase2_final_test_comparison
-.png  used on input line 374.
-(pdftex.def)             Requested size: 500.05559pt x 176.48851pt.
-<figures/three_approach/07_pipeline_progression.png, id=347, 1011.78pt x 722.7p
-t>
+.png  used on input line 483.
+(pdftex.def)             Requested size: 500.05559pt x 611.90077pt.
+<figures/three_approach/07_pipeline_progression.png, id=441, 1019.9925pt x 730.
+9125pt>
 File: figures/three_approach/07_pipeline_progression.png Graphic file (type png
 )
 <use figures/three_approach/07_pipeline_progression.png>
 Package pdftex.def Info: figures/three_approach/07_pipeline_progression.png  us
-ed on input line 383.
-(pdftex.def)             Requested size: 253.02313pt x 180.72969pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-<figures/three_approach/08_summary_heatmap.png, id=349, 939.51pt x 455.301pt>
+ed on input line 492.
+(pdftex.def)             Requested size: 253.02313pt x 181.31126pt.
+<figures/three_approach/08_summary_heatmap.png, id=443, 1019.3355pt x 499.6485p
+t>
 File: figures/three_approach/08_summary_heatmap.png Graphic file (type png)
 <use figures/three_approach/08_summary_heatmap.png>
 Package pdftex.def Info: figures/three_approach/08_summary_heatmap.png  used on
- input line 392.
-(pdftex.def)             Requested size: 253.02313pt x 122.61333pt.
- [6 <./figures/three_approach/03_phase1_real_heldout_bars.png> <./figures/three
-_approach/04_dataset_level_stage_comparison.png> <./figures/three_approach/07_p
-ipeline_progression.png> <./figures/three_approach/08_summary_heatmap.png>] [7{
-/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-t1sc.enc} 
-<./figures/run_compare/03_phase1_hard_case_comparison.png> <./figures/run_compa
-re/04_phase2_hard_case_comparison.png> <./figures/three_approach/06_phase2_fina
-l_test_comparison.png>] 
+ input line 501.
+(pdftex.def)             Requested size: 253.02313pt x 124.0198pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+<figures/three_approach/09_training_cost_comparison.png, id=444, 1164.5325pt x 
+427.3785pt>
+File: figures/three_approach/09_training_cost_comparison.png Graphic file (type
+ png)
+<use figures/three_approach/09_training_cost_comparison.png>
+Package pdftex.def Info: figures/three_approach/09_training_cost_comparison.png
+  used on input line 508.
+(pdftex.def)             Requested size: 253.02313pt x 92.85625pt.
+ [9 <./figures/run_compare/03_phase1_hard_case_comparison.png> <./figures/run_c
+ompare/04_phase2_hard_case_comparison.png> <./figures/three_approach/07_pipelin
+e_progression.png> <./figures/three_approach/08_summary_heatmap.png> <./figures
+/three_approach/09_training_cost_comparison.png>] [10{/usr/local/texlive/2026/t
+exmf-dist/fonts/enc/dvips/stix2-type1/stix2-t1sc.enc}
+
+] [11 <./figures/three_approach/06_phase2_final_test_comparison.png>]
+
 enddocument/afterlastpage (AED): lastpage setting LastPage.
-runsystem(latexminted cleantemp  --timestamp 20260420215336 FAD58DE7366495DB465
+runsystem(latexminted cleantemp  --timestamp 20260426173037 FAD58DE7366495DB465
 0CFEFAC2FCD61)...executed safely (allowed).
 
 (./main.aux)
@@ -2334,27 +2421,28 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 57887 strings out of 467525
- 1182849 string characters out of 5418982
- 3869221 words of memory out of 5000000
- 85340 multiletter control sequences out of 15000+600000
- 1104765 words of font info for 430 fonts, out of 8000000 for 9000
+ 58019 strings out of 467525
+ 1185408 string characters out of 5418982
+ 4329233 words of memory out of 5000000
+ 85376 multiletter control sequences out of 15000+600000
+ 1107149 words of font info for 443 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 137i,13n,143p,1374b,2525s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraMono-Regular.
-pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraSans-Bold.p
-fb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraSans-Italic.
-pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraSans-Regula
-r.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/stix2-type1/STIX2M
-ath.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/stix2-type1/STIX
-2Text-Bold.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/stix2-typ
-e1/STIX2Text-Italic.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/
-stix2-type1/STIX2Text-Regular.pfb></usr/local/texlive/2026/texmf-dist/fonts/typ
-e1/public/cm-super/sftt0800.pfb>
-Output written on main.pdf (7 pages, 5428905 bytes).
+ 137i,13n,143p,1486b,2777s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraMono-Oblique.
+pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraMono-Regula
+r.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraSans-Bold
+.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraSans-Itali
+c.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/fira/FiraSans-Regu
+lar.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/stix2-type1/STIX
+2Math.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/stix2-type1/ST
+IX2Text-Bold.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/stix2-t
+ype1/STIX2Text-Italic.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
+c/stix2-type1/STIX2Text-Regular.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
+ype1/public/cm-super/sftt0800.pfb>
+Output written on main.pdf (11 pages, 6521263 bytes).
 PDF statistics:
- 540 PDF objects out of 1000 (max. 8388607)
- 453 compressed objects within 5 object streams
- 240 named destinations out of 1000 (max. 500000)
- 107839 words of extra memory for PDF output out of 128383 (max. 10000000)
+ 661 PDF objects out of 1000 (max. 8388607)
+ 565 compressed objects within 6 object streams
+ 314 named destinations out of 1000 (max. 500000)
+ 107860 words of extra memory for PDF output out of 128383 (max. 10000000)
 
