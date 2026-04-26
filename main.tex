@@ -430,7 +430,9 @@ These values should not be compared directly against the full 676-image real val
     \midrule
     Phase-1 best epoch & \textbf{4} & 20-epoch capped phase-1 run \\
     Phase-1 SynCROI val F1 / IoU & 0.9467 / 0.8995 & 256-image synthetic validation cap \\
-    Phase-1 MASD shadow F1 / IoU & 0.8666 / 0.7748 & 256-image MASD real-shadow cap \\
+    Phase-1 SynCROI val P / R / AUC & 0.9369 / 0.9575 / 0.99794 & 256-image synthetic validation cap \\
+    Phase-1 MASD test F1 / IoU & 0.8666 / 0.7748 & 256-image MASD real-shadow/test cap \\
+    Phase-1 MASD test P / R / AUC & 0.8419 / 0.9210 / 0.97707 & 256-image MASD real-shadow/test cap \\
     Phase-1 best threshold & 0.3000 & Real-shadow selected operating point \\
     Phase-1 SBVPI shadow & \textbf{n/a} & Not reported by this run \\
     Phase-2 best epoch & \textbf{30} & Phase-2 capped run \\
@@ -439,11 +441,8 @@ These values should not be compared directly against the full 676-image real val
     Final val IoU & 0.9305 & 256-image MASD validation cap \\
     Final val precision & 0.9635 & 256-image MASD validation cap \\
     Final val recall & 0.9651 & 256-image MASD validation cap \\
-    Test F1 & 0.9631 & 256-image MASD test cap \\
-    Test IoU & 0.9296 & 256-image MASD test cap \\
-    Test precision & 0.9621 & 256-image MASD test cap \\
-    Test recall & 0.9654 & 256-image MASD test cap \\
-    Test AUC & 0.99845 & 256-image MASD test cap \\
+    Phase-2 test F1 / IoU & 0.9631 / 0.9296 & 256-image MASD test cap \\
+    Phase-2 test P / R / AUC & 0.9621 / 0.9654 / 0.99845 & 256-image MASD test cap \\
     SBVPI / SynCROI / mixed-test & \textbf{n/a} & Not reported by this run \\
     Mean epoch minutes & 10.31 & 30-epoch phase-2 average \\
     Estimated training cost & INR 371.79 & Relative estimate only \\

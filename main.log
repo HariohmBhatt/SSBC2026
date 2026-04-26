@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.4.19)  26 APR 2026 17:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.4.19)  26 APR 2026 17:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2358,7 +2358,7 @@ Underfull \vbox (badness 5578) has occurred while \output is active []
 Underfull \vbox (badness 5578) has occurred while \output is active []
 
 
-Underfull \hbox (badness 2884) in paragraph at lines 456--456
+Underfull \hbox (badness 2884) in paragraph at lines 455--455
 []\T1/FiraSans-OsF/bold/n/8 (+20) Table 9. |\T1/stix2/m/n/8 (+20) SAM2-baseline
 -versus-PD-SAM2 com-par-i-son num-bers from
  []
@@ -2377,7 +2377,7 @@ File: figures/run_compare/03_phase1_hard_case_comparison.png Graphic file (type
  png)
 <use figures/run_compare/03_phase1_hard_case_comparison.png>
 Package pdftex.def Info: figures/run_compare/03_phase1_hard_case_comparison.png
-  used on input line 481.
+  used on input line 480.
 (pdftex.def)             Requested size: 252.65823pt x 191.78511pt.
 <figures/run_compare/04_phase2_hard_case_comparison.png, id=467, 1084.05pt x 82
 2.8925pt>
@@ -2385,7 +2385,7 @@ File: figures/run_compare/04_phase2_hard_case_comparison.png Graphic file (type
  png)
 <use figures/run_compare/04_phase2_hard_case_comparison.png>
 Package pdftex.def Info: figures/run_compare/04_phase2_hard_case_comparison.png
-  used on input line 482.
+  used on input line 481.
 (pdftex.def)             Requested size: 252.65823pt x 191.78511pt.
 <figures/three_approach/06_phase2_final_test_comparison.png, id=469, 1069.2675p
 t x 1308.4155pt>
@@ -2393,7 +2393,7 @@ File: figures/three_approach/06_phase2_final_test_comparison.png Graphic file (
 type png)
 <use figures/three_approach/06_phase2_final_test_comparison.png>
 Package pdftex.def Info: figures/three_approach/06_phase2_final_test_comparison
-.png  used on input line 491.
+.png  used on input line 490.
 (pdftex.def)             Requested size: 500.05559pt x 611.90077pt.
 <figures/three_approach/07_pipeline_progression.png, id=471, 1019.9925pt x 730.
 9125pt>
@@ -2401,7 +2401,7 @@ File: figures/three_approach/07_pipeline_progression.png Graphic file (type png
 )
 <use figures/three_approach/07_pipeline_progression.png>
 Package pdftex.def Info: figures/three_approach/07_pipeline_progression.png  us
-ed on input line 500.
+ed on input line 499.
 (pdftex.def)             Requested size: 253.02313pt x 181.31126pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -2414,7 +2414,7 @@ t>
 File: figures/three_approach/08_summary_heatmap.png Graphic file (type png)
 <use figures/three_approach/08_summary_heatmap.png>
 Package pdftex.def Info: figures/three_approach/08_summary_heatmap.png  used on
- input line 509.
+ input line 508.
 (pdftex.def)             Requested size: 253.02313pt x 124.0198pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -2431,7 +2431,7 @@ File: figures/three_approach/09_training_cost_comparison.png Graphic file (type
  png)
 <use figures/three_approach/09_training_cost_comparison.png>
 Package pdftex.def Info: figures/three_approach/09_training_cost_comparison.png
-  used on input line 516.
+  used on input line 515.
 (pdftex.def)             Requested size: 253.02313pt x 92.85625pt.
  [10{/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/stix2-type1/stix2-t1sc.
 enc} <./figures/three_approach/08_summary_heatmap.png> <./figures/three_approac
@@ -2439,7 +2439,7 @@ h/09_training_cost_comparison.png>] [11 <./figures/three_approach/06_phase2_fin
 al_test_comparison.png>]
 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
-runsystem(latexminted cleantemp  --timestamp 20260426174925 FAD58DE7366495DB465
+runsystem(latexminted cleantemp  --timestamp 20260426175056 FAD58DE7366495DB465
 0CFEFAC2FCD61)...executed safely (allowed).
 
 (./main.aux)
@@ -2470,7 +2470,7 @@ IX2Text-Bold.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/public/stix2-t
 ype1/STIX2Text-Italic.pfb></usr/local/texlive/2026/texmf-dist/fonts/type1/publi
 c/stix2-type1/STIX2Text-Regular.pfb></usr/local/texlive/2026/texmf-dist/fonts/t
 ype1/public/cm-super/sftt0800.pfb>
-Output written on main.pdf (11 pages, 6580781 bytes).
+Output written on main.pdf (11 pages, 6580876 bytes).
 PDF statistics:
  701 PDF objects out of 1000 (max. 8388607)
  604 compressed objects within 7 object streams

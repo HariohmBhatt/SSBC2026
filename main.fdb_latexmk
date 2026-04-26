@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1777204806.13066 "main.bcf" "main.bbl" "main" 1777205970.61247 0
-  "main.bcf" 1777205970.43704 109251 745fc2cc5b488236a4fc343be6c0afcd "pdflatex"
+["biber main"] 1777204806.13066 "main.bcf" "main.bbl" "main" 1777206061.2493 0
+  "main.bcf" 1777206061.07491 109251 745fc2cc5b488236a4fc343be6c0afcd "pdflatex"
   "rho.bib" 1776786080.14091 3020 9eba9033829b4c3e8be2472f0f2b9a5d ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1777205965.68288 "main.tex" "main.pdf" "main" 1777205970.6127 0
+["pdflatex"] 1777206056.27643 "main.tex" "main.pdf" "main" 1777206061.24952 0
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_d4q673.enc" 1570828436 2978 6d777d1174162fa94ff58f36782f4570 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/fira/fir_d67aat.enc" 1570828436 3385 21a7e8c8dac3c39de5acda2c56e7bd7e ""
@@ -339,10 +339,10 @@
   "figures/three_approach/08_summary_heatmap.png" 1777205902.38028 264160 f4bb5ebdb18b0a6cf0ab2c234393b388 ""
   "figures/three_approach/09_training_cost_comparison.png" 1777205901.99828 147240 393ba6a64183b03a3f17cdae8658076a ""
   "implementation_details.py" 1777205954.58769 11430 4ce440faec9e863acccbab80a2d458bb ""
-  "main.aux" 1777205970.43211 26635 12d31a48a8e1d8e6083ab0a70b448d54 "pdflatex"
+  "main.aux" 1777206061.06963 26635 0419269a5bebd34ed8ec9896793e7500 "pdflatex"
   "main.bbl" 1777204827.70501 15520 296781e4d6c06abb5c2216287f749797 "biber main"
-  "main.run.xml" 1777205970.43759 2367 2e318f80a120c1aafa417bafd8a14358 "pdflatex"
-  "main.tex" 1777205948.37551 53739 592ca58d8e27c96212c1745a4ae6648c ""
+  "main.run.xml" 1777206061.07549 2367 2e318f80a120c1aafa417bafd8a14358 "pdflatex"
+  "main.tex" 1777206049.19407 53844 19df782546d7a4e2e5d68ab616d4de02 ""
   "rho-class/rho.cls" 1776786080.14038 17763 26c0f83bcf4a9b6345bef8f9a1dcd71a ""
   "rho-class/rhobabel.sty" 1776786080.14057 3824 058f7913dfd25dec044ef79d638dd649 ""
   "rho-class/rhoenvs.sty" 1776786080.14076 2971 6453957dec95b12ee09023bcd913f644 ""
