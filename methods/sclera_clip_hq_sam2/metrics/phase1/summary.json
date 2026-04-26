@@ -1,0 +1,231 @@
+{
+  "phase_name": "phase1_pretrain",
+  "selector_name": "shadow_real_val",
+  "best_epoch": 4,
+  "best_selector_score": 0.8666120637135983,
+  "best_threshold": 0.30000001192092896,
+  "final_val_metrics": {
+    "count": 256,
+    "binary_f1": 0.94671345466781,
+    "f1": 0.94671345466781,
+    "iou": 0.8994875336981891,
+    "precision": 0.9369000203390104,
+    "recall": 0.9575361633158752,
+    "prob_f1": 0.9412667716417809,
+    "probabilistic_f1": 0.9412667716417809,
+    "prob_iou": 0.8896283320281834,
+    "probabilistic_iou": 0.8896283320281834,
+    "auc": 0.9979403669040168,
+    "loss": 0.03251049091340974,
+    "soft_dice": null,
+    "selected_threshold": 0.30000001192092896
+  },
+  "final_val_per_dataset": {
+    "SYNCROI": {
+      "count": 256,
+      "binary_f1": 0.94671345466781,
+      "f1": 0.94671345466781,
+      "iou": 0.8994875336981891,
+      "precision": 0.9369000203390104,
+      "recall": 0.9575361633158752,
+      "prob_f1": 0.9412667716417809,
+      "probabilistic_f1": 0.9412667716417809,
+      "prob_iou": 0.8896283320281834,
+      "probabilistic_iou": 0.8896283320281834,
+      "auc": 0.9979403669040168,
+      "loss": 0.03251049091340974,
+      "soft_dice": null
+    }
+  },
+  "final_val_per_domain": {
+    "synthetic": {
+      "count": 256,
+      "binary_f1": 0.94671345466781,
+      "f1": 0.94671345466781,
+      "iou": 0.8994875336981891,
+      "precision": 0.9369000203390104,
+      "recall": 0.9575361633158752,
+      "prob_f1": 0.9412667716417809,
+      "probabilistic_f1": 0.9412667716417809,
+      "prob_iou": 0.8896283320281834,
+      "probabilistic_iou": 0.8896283320281834,
+      "auc": 0.9979403669040168,
+      "loss": 0.03251049091340974,
+      "soft_dice": null
+    }
+  },
+  "artifacts": {
+    "config_json": "/home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/config.json",
+    "history_csv": "/home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/history.csv",
+    "train_log": "/home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/train.log",
+    "best_checkpoint": "/home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/best.pt",
+    "last_checkpoint": "/home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/last.pt"
+  },
+  "test_metrics": {
+    "threshold": 0.30000001192092896,
+    "micro": {
+      "count": 256,
+      "binary_f1": 0.8666120637135983,
+      "f1": 0.8666120637135983,
+      "iou": 0.7747621970169787,
+      "precision": 0.8418592223430044,
+      "recall": 0.9209617001966584,
+      "prob_f1": 0.8631463314789842,
+      "probabilistic_f1": 0.8631463314789842,
+      "prob_iou": 0.769658355112769,
+      "probabilistic_iou": 0.769658355112769,
+      "auc": 0.9770735323565715,
+      "loss": 0.19173475401476026,
+      "soft_dice": null,
+      "selected_threshold": 0.30000001192092896
+    },
+    "micro_per_dataset": {
+      "MASD": {
+        "count": 256,
+        "binary_f1": 0.8666120637135983,
+        "f1": 0.8666120637135983,
+        "iou": 0.7747621970169787,
+        "precision": 0.8418592223430044,
+        "recall": 0.9209617001966584,
+        "prob_f1": 0.8631463314789842,
+        "probabilistic_f1": 0.8631463314789842,
+        "prob_iou": 0.769658355112769,
+        "probabilistic_iou": 0.769658355112769,
+        "auc": 0.9770735323565715,
+        "loss": 0.19173475401476026,
+        "soft_dice": null
+      }
+    },
+    "micro_per_domain": {
+      "real": {
+        "count": 256,
+        "binary_f1": 0.8666120637135983,
+        "f1": 0.8666120637135983,
+        "iou": 0.7747621970169787,
+        "precision": 0.8418592223430044,
+        "recall": 0.9209617001966584,
+        "prob_f1": 0.8631463314789842,
+        "probabilistic_f1": 0.8631463314789842,
+        "prob_iou": 0.769658355112769,
+        "probabilistic_iou": 0.769658355112769,
+        "auc": 0.9770735323565715,
+        "loss": 0.19173475401476026,
+        "soft_dice": null
+      }
+    },
+    "macro_all": {
+      "count": 256,
+      "binary_f1": 0.8666120637135983,
+      "f1": 0.8666120637135983,
+      "iou": 0.7747621970169787,
+      "precision": 0.8418592223430044,
+      "recall": 0.9209617001966584,
+      "prob_f1": 0.8631463314789842,
+      "probabilistic_f1": 0.8631463314789842,
+      "prob_iou": 0.769658355112769,
+      "probabilistic_iou": 0.769658355112769,
+      "auc": 0.9770735323565715,
+      "loss": 0.19173475401476026,
+      "soft_dice": null
+    },
+    "macro_by_dataset": {
+      "MASD": {
+        "count": 256,
+        "binary_f1": 0.8666120637135983,
+        "f1": 0.8666120637135983,
+        "iou": 0.7747621970169787,
+        "precision": 0.8418592223430044,
+        "recall": 0.9209617001966584,
+        "prob_f1": 0.8631463314789842,
+        "probabilistic_f1": 0.8631463314789842,
+        "prob_iou": 0.769658355112769,
+        "probabilistic_iou": 0.769658355112769,
+        "auc": 0.9770735323565715,
+        "loss": 0.19173475401476026,
+        "soft_dice": null
+      }
+    },
+    "macro_by_domain": {
+      "real": {
+        "count": 256,
+        "binary_f1": 0.8666120637135983,
+        "f1": 0.8666120637135983,
+        "iou": 0.7747621970169787,
+        "precision": 0.8418592223430044,
+        "recall": 0.9209617001966584,
+        "prob_f1": 0.8631463314789842,
+        "probabilistic_f1": 0.8631463314789842,
+        "prob_iou": 0.769658355112769,
+        "probabilistic_iou": 0.769658355112769,
+        "auc": 0.9770735323565715,
+        "loss": 0.19173475401476026,
+        "soft_dice": null
+      }
+    },
+    "macro_real": {
+      "count": 256,
+      "binary_f1": 0.8666120637135983,
+      "f1": 0.8666120637135983,
+      "iou": 0.7747621970169787,
+      "precision": 0.8418592223430044,
+      "recall": 0.9209617001966584,
+      "prob_f1": 0.8631463314789842,
+      "probabilistic_f1": 0.8631463314789842,
+      "prob_iou": 0.769658355112769,
+      "probabilistic_iou": 0.769658355112769,
+      "auc": 0.9770735323565715,
+      "loss": 0.19173475401476026,
+      "soft_dice": null
+    },
+    "macro_synthetic": {
+      "count": 0,
+      "binary_f1": null,
+      "f1": null,
+      "iou": null,
+      "precision": null,
+      "recall": null,
+      "prob_f1": null,
+      "probabilistic_f1": null,
+      "prob_iou": null,
+      "probabilistic_iou": null,
+      "auc": null,
+      "loss": null,
+      "soft_dice": null
+    },
+    "macro_MASD": {
+      "count": 256,
+      "binary_f1": 0.8666120637135983,
+      "f1": 0.8666120637135983,
+      "iou": 0.7747621970169787,
+      "precision": 0.8418592223430044,
+      "recall": 0.9209617001966584,
+      "prob_f1": 0.8631463314789842,
+      "probabilistic_f1": 0.8631463314789842,
+      "prob_iou": 0.769658355112769,
+      "probabilistic_iou": 0.769658355112769,
+      "auc": 0.9770735323565715,
+      "loss": 0.19173475401476026,
+      "soft_dice": null
+    },
+    "macro_SBVPI": {
+      "count": 0,
+      "binary_f1": null,
+      "f1": null,
+      "iou": null,
+      "precision": null,
+      "recall": null,
+      "prob_f1": null,
+      "probabilistic_f1": null,
+      "prob_iou": null,
+      "probabilistic_iou": null,
+      "auc": null,
+      "loss": null,
+      "soft_dice": null
+    },
+    "artifacts": {
+      "test_per_image_csv": "/home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/test_per_image_metrics.csv",
+      "probability_masks_dir": "/home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/test_predictions/probabilities",
+      "binary_masks_dir": "/home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/test_predictions/binary"
+    }
+  }
+}

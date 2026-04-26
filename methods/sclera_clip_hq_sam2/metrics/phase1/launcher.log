@@ -1,0 +1,513 @@
+2026-04-25 07:54:21,382 | INFO | Starting phase1_pretrain on cuda
+2026-04-25 07:54:21,382 | INFO | Dataset root: /home/workspace/ssbc2026_track1_clip_sam2/dataset_70_15_15
+2026-04-25 07:54:21,382 | INFO | Output dir: /home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast
+2026-04-25 07:54:21,444 | INFO | Train samples: 7700 | datasets={'SYNCROI': 7700}
+2026-04-25 07:54:21,444 | INFO | Val samples: 256 | datasets={'SYNCROI': 256}
+2026-04-25 07:54:21,444 | INFO | Selector samples: 256 | datasets={'MASD': 256}
+2026-04-25 07:54:21,445 | INFO | Test samples: 256 | datasets={'MASD': 256}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 28495.18it/s]
+[1mCLIPModel LOAD REPORT[0m from: openai/clip-vit-base-patch32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+2026-04-25 07:54:25,868 | INFO | Built CLIP text bank at /home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/text_bank.pt
+You are using a model of type `sam2_video` to instantiate a model of type `sam2`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+Loading weights:   0%|          | 0/453 [00:00<?, ?it/s]Loading weights: 100%|██████████| 453/453 [00:00<00:00, 6504.18it/s]
+2026-04-25 07:54:29,400 | INFO | extract_sam2_features shapes: {"1/4": [1, 32, 256, 256], "1/8": [1, 64, 128, 128], "1/16": [1, 256, 64, 64], "1/32": [1, 256, 32, 32]}
+2026-04-25 07:54:29,854 | INFO | Trainable params: 8069735 / 81398136
+2026-04-25 07:54:29,854 | INFO | Epoch 1/20
+2026-04-25 07:56:01,759 | INFO | train progress epoch=1 batch=100/1925 loss=1.96242 soft_dice=0.22942 lr=1.079e-05
+2026-04-25 07:57:05,776 | INFO | train progress epoch=1 batch=200/1925 loss=1.11748 soft_dice=0.57348 lr=2.116e-05
+2026-04-25 07:58:10,269 | INFO | train progress epoch=1 batch=300/1925 loss=0.86951 soft_dice=0.72185 lr=3.154e-05
+2026-04-25 07:59:14,385 | INFO | train progress epoch=1 batch=400/1925 loss=0.68394 soft_dice=0.77293 lr=4.191e-05
+2026-04-25 08:00:19,304 | INFO | train progress epoch=1 batch=500/1925 loss=0.58198 soft_dice=0.83106 lr=5.228e-05
+2026-04-25 08:01:24,043 | INFO | train progress epoch=1 batch=600/1925 loss=0.69062 soft_dice=0.78122 lr=6.266e-05
+2026-04-25 08:02:29,128 | INFO | train progress epoch=1 batch=700/1925 loss=0.50886 soft_dice=0.82355 lr=7.303e-05
+2026-04-25 08:03:34,092 | INFO | train progress epoch=1 batch=800/1925 loss=0.56128 soft_dice=0.82524 lr=8.340e-05
+2026-04-25 08:04:39,213 | INFO | train progress epoch=1 batch=900/1925 loss=0.52271 soft_dice=0.85161 lr=9.378e-05
+2026-04-25 08:05:44,144 | INFO | train progress epoch=1 batch=1000/1925 loss=0.37139 soft_dice=0.88084 lr=1.041e-04
+2026-04-25 08:06:49,232 | INFO | train progress epoch=1 batch=1100/1925 loss=0.37053 soft_dice=0.88139 lr=1.145e-04
+2026-04-25 08:07:54,159 | INFO | train progress epoch=1 batch=1200/1925 loss=0.37816 soft_dice=0.88718 lr=1.249e-04
+2026-04-25 08:08:59,389 | INFO | train progress epoch=1 batch=1300/1925 loss=0.30336 soft_dice=0.89906 lr=1.353e-04
+2026-04-25 08:10:04,380 | INFO | train progress epoch=1 batch=1400/1925 loss=0.25055 soft_dice=0.91268 lr=1.456e-04
+2026-04-25 08:11:09,185 | INFO | train progress epoch=1 batch=1500/1925 loss=0.26493 soft_dice=0.91334 lr=1.560e-04
+2026-04-25 08:12:13,497 | INFO | train progress epoch=1 batch=1600/1925 loss=0.26035 soft_dice=0.90437 lr=1.664e-04
+2026-04-25 08:13:18,312 | INFO | train progress epoch=1 batch=1700/1925 loss=0.23837 soft_dice=0.91808 lr=1.768e-04
+2026-04-25 08:14:22,808 | INFO | train progress epoch=1 batch=1800/1925 loss=0.24631 soft_dice=0.91911 lr=1.871e-04
+2026-04-25 08:15:28,003 | INFO | train progress epoch=1 batch=1900/1925 loss=0.24025 soft_dice=0.91993 lr=1.975e-04
+2026-04-25 08:15:44,174 | INFO | train progress epoch=1 batch=1925/1925 loss=0.23479 soft_dice=0.91952 lr=2.000e-04
+2026-04-25 08:16:06,402 | INFO | eval progress: 64/64 batches
+/home/workspace/ssbc2026_track1_clip_sam2/train.py:1445: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  return float(np.trapz(tpr, fpr))
+2026-04-25 08:16:28,157 | INFO | eval progress: 64/64 batches
+2026-04-25 08:16:29,305 | INFO | New best checkpoint | epoch=1 | shadow_real_val_f1=0.768821 | threshold=0.3000
+2026-04-25 08:16:30,148 | INFO | {"epoch": 1, "learning_rate": 0.0002, "epoch_seconds": 1320.2691731452942, "best_threshold": 0.30000001192092896, "best_score": 0.7688207281246666, "improved": true, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.6188712936097925, "train_soft_dice": 0.79077694118797, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.7688207281246666, "shadow_real_val_f1": 0.7688207281246666, "shadow_real_val_iou": 0.6357185572518242, "shadow_real_val_precision": 0.7387998108790977, "shadow_real_val_recall": 0.8520312300079016, "shadow_real_val_prob_f1": 0.5473040292027804, "shadow_real_val_probabilistic_f1": 0.5473040292027804, "shadow_real_val_prob_iou": 0.3821973859490892, "shadow_real_val_probabilistic_iou": 0.3821973859490892, "shadow_real_val_auc": 0.9683625333864356, "shadow_real_val_loss": 0.19698323286138475, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.8220737508693198, "val_f1": 0.8220737508693198, "val_iou": 0.7007484434904713, "val_precision": 0.7465029843087685, "val_recall": 0.9226246504547343, "val_prob_f1": 0.6545740427148939, "val_probabilistic_f1": 0.6545740427148939, "val_prob_iou": 0.4883779026745288, "val_probabilistic_iou": 0.4883779026745288, "val_auc": 0.9883918497308094, "val_loss": 0.1169113190844655, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 29.767508506774902}
+2026-04-25 08:16:30,148 | INFO | Epoch 2/20
+2026-04-25 08:17:36,017 | INFO | train progress epoch=2 batch=100/1925 loss=0.23416 soft_dice=0.91958 lr=2.000e-04
+2026-04-25 08:18:41,145 | INFO | train progress epoch=2 batch=200/1925 loss=0.21245 soft_dice=0.93066 lr=2.000e-04
+2026-04-25 08:19:46,134 | INFO | train progress epoch=2 batch=300/1925 loss=0.18078 soft_dice=0.93399 lr=2.000e-04
+2026-04-25 08:20:51,236 | INFO | train progress epoch=2 batch=400/1925 loss=0.33224 soft_dice=0.88345 lr=1.999e-04
+2026-04-25 08:21:56,334 | INFO | train progress epoch=2 batch=500/1925 loss=0.23300 soft_dice=0.92176 lr=1.999e-04
+2026-04-25 08:23:01,616 | INFO | train progress epoch=2 batch=600/1925 loss=0.19045 soft_dice=0.93379 lr=1.999e-04
+2026-04-25 08:24:06,557 | INFO | train progress epoch=2 batch=700/1925 loss=0.20557 soft_dice=0.93433 lr=1.998e-04
+2026-04-25 08:25:11,516 | INFO | train progress epoch=2 batch=800/1925 loss=0.17315 soft_dice=0.93530 lr=1.998e-04
+2026-04-25 08:26:16,568 | INFO | train progress epoch=2 batch=900/1925 loss=0.20530 soft_dice=0.93107 lr=1.997e-04
+2026-04-25 08:27:21,681 | INFO | train progress epoch=2 batch=1000/1925 loss=0.21586 soft_dice=0.93097 lr=1.996e-04
+2026-04-25 08:28:26,719 | INFO | train progress epoch=2 batch=1100/1925 loss=0.18351 soft_dice=0.94030 lr=1.996e-04
+2026-04-25 08:29:31,595 | INFO | train progress epoch=2 batch=1200/1925 loss=0.22216 soft_dice=0.92117 lr=1.995e-04
+2026-04-25 08:30:36,383 | INFO | train progress epoch=2 batch=1300/1925 loss=0.19202 soft_dice=0.93028 lr=1.994e-04
+2026-04-25 08:31:41,226 | INFO | train progress epoch=2 batch=1400/1925 loss=0.18211 soft_dice=0.92992 lr=1.993e-04
+2026-04-25 08:32:46,345 | INFO | train progress epoch=2 batch=1500/1925 loss=0.18238 soft_dice=0.93608 lr=1.992e-04
+2026-04-25 08:33:51,239 | INFO | train progress epoch=2 batch=1600/1925 loss=0.20732 soft_dice=0.92961 lr=1.991e-04
+2026-04-25 08:34:56,322 | INFO | train progress epoch=2 batch=1700/1925 loss=0.16712 soft_dice=0.94436 lr=1.989e-04
+2026-04-25 08:36:01,421 | INFO | train progress epoch=2 batch=1800/1925 loss=0.22767 soft_dice=0.92493 lr=1.988e-04
+2026-04-25 08:37:06,601 | INFO | train progress epoch=2 batch=1900/1925 loss=0.24873 soft_dice=0.91976 lr=1.987e-04
+2026-04-25 08:37:22,680 | INFO | train progress epoch=2 batch=1925/1925 loss=0.23847 soft_dice=0.92050 lr=1.986e-04
+2026-04-25 08:37:44,216 | INFO | eval progress: 64/64 batches
+2026-04-25 08:38:05,318 | INFO | eval progress: 64/64 batches
+2026-04-25 08:38:06,627 | INFO | New best checkpoint | epoch=2 | shadow_real_val_f1=0.847675 | threshold=0.3000
+2026-04-25 08:38:07,571 | INFO | {"epoch": 2, "learning_rate": 0.00019863613034027224, "epoch_seconds": 1297.398796081543, "best_threshold": 0.30000001192092896, "best_score": 0.8476753374943845, "improved": true, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.2259888631724692, "train_soft_dice": 0.925161239171957, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8476753374943845, "shadow_real_val_f1": 0.8476753374943845, "shadow_real_val_iou": 0.7451087058490097, "shadow_real_val_precision": 0.8311310024069483, "shadow_real_val_recall": 0.8967005604012654, "shadow_real_val_prob_f1": 0.8264041086074296, "shadow_real_val_probabilistic_f1": 0.8264041086074296, "shadow_real_val_prob_iou": 0.7139688267396256, "shadow_real_val_probabilistic_iou": 0.7139688267396256, "shadow_real_val_auc": 0.9849621946065525, "shadow_real_val_loss": 0.1599403556319885, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9047061036305437, "val_f1": 0.9047061036305437, "val_iou": 0.8269682074055471, "val_precision": 0.9078734859067316, "val_recall": 0.9029998035767892, "val_prob_f1": 0.883015646529577, "val_probabilistic_f1": 0.883015646529577, "val_prob_iou": 0.791300586428265, "val_probabilistic_iou": 0.791300586428265, "val_auc": 0.9949462337934762, "val_loss": 0.05860588588984683, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 08:38:07,571 | INFO | Epoch 3/20
+2026-04-25 08:39:13,098 | INFO | train progress epoch=3 batch=100/1925 loss=0.22856 soft_dice=0.92060 lr=1.985e-04
+2026-04-25 08:40:18,142 | INFO | train progress epoch=3 batch=200/1925 loss=0.21300 soft_dice=0.93599 lr=1.983e-04
+2026-04-25 08:41:23,228 | INFO | train progress epoch=3 batch=300/1925 loss=0.18670 soft_dice=0.93984 lr=1.982e-04
+2026-04-25 08:42:28,212 | INFO | train progress epoch=3 batch=400/1925 loss=0.24361 soft_dice=0.93578 lr=1.980e-04
+2026-04-25 08:43:33,535 | INFO | train progress epoch=3 batch=500/1925 loss=0.26245 soft_dice=0.90942 lr=1.978e-04
+2026-04-25 08:44:38,661 | INFO | train progress epoch=3 batch=600/1925 loss=0.16224 soft_dice=0.93989 lr=1.977e-04
+2026-04-25 08:45:44,042 | INFO | train progress epoch=3 batch=700/1925 loss=0.21703 soft_dice=0.93138 lr=1.975e-04
+2026-04-25 08:46:49,087 | INFO | train progress epoch=3 batch=800/1925 loss=0.18889 soft_dice=0.93768 lr=1.973e-04
+2026-04-25 08:47:54,197 | INFO | train progress epoch=3 batch=900/1925 loss=0.18261 soft_dice=0.93776 lr=1.971e-04
+2026-04-25 08:48:59,421 | INFO | train progress epoch=3 batch=1000/1925 loss=0.21292 soft_dice=0.92915 lr=1.969e-04
+2026-04-25 08:50:04,627 | INFO | train progress epoch=3 batch=1100/1925 loss=0.15916 soft_dice=0.94200 lr=1.966e-04
+2026-04-25 08:51:09,867 | INFO | train progress epoch=3 batch=1200/1925 loss=0.15310 soft_dice=0.95265 lr=1.964e-04
+2026-04-25 08:52:14,967 | INFO | train progress epoch=3 batch=1300/1925 loss=0.13446 soft_dice=0.95456 lr=1.962e-04
+2026-04-25 08:53:19,982 | INFO | train progress epoch=3 batch=1400/1925 loss=0.20719 soft_dice=0.93008 lr=1.960e-04
+2026-04-25 08:54:25,096 | INFO | train progress epoch=3 batch=1500/1925 loss=0.18548 soft_dice=0.94640 lr=1.957e-04
+2026-04-25 08:55:30,265 | INFO | train progress epoch=3 batch=1600/1925 loss=0.27575 soft_dice=0.91849 lr=1.955e-04
+2026-04-25 08:56:35,408 | INFO | train progress epoch=3 batch=1700/1925 loss=0.16213 soft_dice=0.94746 lr=1.952e-04
+2026-04-25 08:57:40,546 | INFO | train progress epoch=3 batch=1800/1925 loss=0.15538 soft_dice=0.94610 lr=1.949e-04
+2026-04-25 08:58:45,669 | INFO | train progress epoch=3 batch=1900/1925 loss=0.18310 soft_dice=0.93947 lr=1.947e-04
+2026-04-25 08:59:01,779 | INFO | train progress epoch=3 batch=1925/1925 loss=0.20589 soft_dice=0.92292 lr=1.946e-04
+2026-04-25 08:59:23,152 | INFO | eval progress: 64/64 batches
+2026-04-25 08:59:44,289 | INFO | eval progress: 64/64 batches
+2026-04-25 08:59:45,605 | INFO | New best checkpoint | epoch=3 | shadow_real_val_f1=0.865478 | threshold=0.3000
+2026-04-25 08:59:46,370 | INFO | {"epoch": 3, "learning_rate": 0.00019458172417006347, "epoch_seconds": 1298.784021615982, "best_threshold": 0.30000001192092896, "best_score": 0.8654779488477976, "improved": true, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.1908503537325116, "train_soft_dice": 0.9368736784489123, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8654779488477976, "shadow_real_val_f1": 0.8654779488477976, "shadow_real_val_iou": 0.7719315390201071, "shadow_real_val_precision": 0.8410476935870197, "shadow_real_val_recall": 0.9185832970136316, "shadow_real_val_prob_f1": 0.8585254829260272, "shadow_real_val_probabilistic_f1": 0.8585254829260272, "shadow_real_val_prob_iou": 0.761430195193058, "shadow_real_val_probabilistic_iou": 0.761430195193058, "shadow_real_val_auc": 0.9808873204994573, "shadow_real_val_loss": 0.1699735046713613, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9310546206890462, "val_f1": 0.9310546206890462, "val_iou": 0.8717937205339612, "val_precision": 0.9260846359720876, "val_recall": 0.9371106646315079, "val_prob_f1": 0.9232229911648182, "val_probabilistic_f1": 0.9232229911648182, "val_prob_iou": 0.8580693211921524, "val_probabilistic_iou": 0.8580693211921524, "val_auc": 0.9960627263908965, "val_loss": 0.043876687850570306, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 08:59:46,370 | INFO | Epoch 4/20
+2026-04-25 09:00:52,408 | INFO | train progress epoch=4 batch=100/1925 loss=0.15028 soft_dice=0.94973 lr=1.943e-04
+2026-04-25 09:01:57,580 | INFO | train progress epoch=4 batch=200/1925 loss=0.16145 soft_dice=0.94487 lr=1.940e-04
+2026-04-25 09:03:02,612 | INFO | train progress epoch=4 batch=300/1925 loss=0.16378 soft_dice=0.94154 lr=1.937e-04
+2026-04-25 09:04:07,705 | INFO | train progress epoch=4 batch=400/1925 loss=0.17845 soft_dice=0.94021 lr=1.934e-04
+2026-04-25 09:05:12,806 | INFO | train progress epoch=4 batch=500/1925 loss=0.16934 soft_dice=0.93654 lr=1.931e-04
+2026-04-25 09:06:18,116 | INFO | train progress epoch=4 batch=600/1925 loss=0.20859 soft_dice=0.93194 lr=1.928e-04
+2026-04-25 09:07:23,176 | INFO | train progress epoch=4 batch=700/1925 loss=0.15949 soft_dice=0.94727 lr=1.925e-04
+2026-04-25 09:08:28,361 | INFO | train progress epoch=4 batch=800/1925 loss=0.15230 soft_dice=0.94822 lr=1.921e-04
+2026-04-25 09:09:33,128 | INFO | train progress epoch=4 batch=900/1925 loss=0.17485 soft_dice=0.94224 lr=1.918e-04
+2026-04-25 09:10:38,146 | INFO | train progress epoch=4 batch=1000/1925 loss=0.16403 soft_dice=0.94950 lr=1.915e-04
+2026-04-25 09:11:43,359 | INFO | train progress epoch=4 batch=1100/1925 loss=0.13925 soft_dice=0.95339 lr=1.911e-04
+2026-04-25 09:12:48,364 | INFO | train progress epoch=4 batch=1200/1925 loss=0.15573 soft_dice=0.94913 lr=1.907e-04
+2026-04-25 09:13:53,534 | INFO | train progress epoch=4 batch=1300/1925 loss=0.16993 soft_dice=0.93985 lr=1.904e-04
+2026-04-25 09:14:58,696 | INFO | train progress epoch=4 batch=1400/1925 loss=0.17544 soft_dice=0.94364 lr=1.900e-04
+2026-04-25 09:16:03,853 | INFO | train progress epoch=4 batch=1500/1925 loss=0.17626 soft_dice=0.94304 lr=1.896e-04
+2026-04-25 09:17:09,089 | INFO | train progress epoch=4 batch=1600/1925 loss=0.16475 soft_dice=0.94807 lr=1.893e-04
+2026-04-25 09:18:14,187 | INFO | train progress epoch=4 batch=1700/1925 loss=0.14573 soft_dice=0.95445 lr=1.889e-04
+2026-04-25 09:19:19,432 | INFO | train progress epoch=4 batch=1800/1925 loss=0.21928 soft_dice=0.92672 lr=1.885e-04
+2026-04-25 09:20:24,447 | INFO | train progress epoch=4 batch=1900/1925 loss=0.14925 soft_dice=0.94810 lr=1.881e-04
+2026-04-25 09:20:40,515 | INFO | train progress epoch=4 batch=1925/1925 loss=0.15304 soft_dice=0.94731 lr=1.879e-04
+2026-04-25 09:21:02,144 | INFO | eval progress: 64/64 batches
+2026-04-25 09:21:23,338 | INFO | eval progress: 64/64 batches
+2026-04-25 09:21:24,709 | INFO | New best checkpoint | epoch=4 | shadow_real_val_f1=0.866612 | threshold=0.3000
+2026-04-25 09:21:25,478 | INFO | {"epoch": 4, "learning_rate": 0.0001879473751206489, "epoch_seconds": 1299.0912749767303, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": true, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.17663205212586885, "train_soft_dice": 0.9416397324165741, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8666120637135983, "shadow_real_val_f1": 0.8666120637135983, "shadow_real_val_iou": 0.7747621970169787, "shadow_real_val_precision": 0.8418592223430044, "shadow_real_val_recall": 0.9209617001966584, "shadow_real_val_prob_f1": 0.8631463314789842, "shadow_real_val_probabilistic_f1": 0.8631463314789842, "shadow_real_val_prob_iou": 0.769658355112769, "shadow_real_val_probabilistic_iou": 0.769658355112769, "shadow_real_val_auc": 0.9770735323565715, "shadow_real_val_loss": 0.19173475401476026, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.94671345466781, "val_f1": 0.94671345466781, "val_iou": 0.8994875336981891, "val_precision": 0.9369000203390104, "val_recall": 0.9575361633158752, "val_prob_f1": 0.9412667716417809, "val_probabilistic_f1": 0.9412667716417809, "val_prob_iou": 0.8896283320281834, "val_probabilistic_iou": 0.8896283320281834, "val_auc": 0.9979403669040168, "val_loss": 0.03251049091340974, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 09:21:25,478 | INFO | Epoch 5/20
+2026-04-25 09:22:31,263 | INFO | train progress epoch=5 batch=100/1925 loss=0.13488 soft_dice=0.95439 lr=1.875e-04
+2026-04-25 09:23:36,260 | INFO | train progress epoch=5 batch=200/1925 loss=0.19885 soft_dice=0.93955 lr=1.871e-04
+2026-04-25 09:24:41,555 | INFO | train progress epoch=5 batch=300/1925 loss=0.12608 soft_dice=0.95762 lr=1.867e-04
+2026-04-25 09:25:46,660 | INFO | train progress epoch=5 batch=400/1925 loss=0.16505 soft_dice=0.94700 lr=1.863e-04
+2026-04-25 09:26:51,923 | INFO | train progress epoch=5 batch=500/1925 loss=0.12135 soft_dice=0.96108 lr=1.858e-04
+2026-04-25 09:27:57,021 | INFO | train progress epoch=5 batch=600/1925 loss=0.15644 soft_dice=0.94728 lr=1.854e-04
+2026-04-25 09:29:02,284 | INFO | train progress epoch=5 batch=700/1925 loss=0.16125 soft_dice=0.94407 lr=1.849e-04
+2026-04-25 09:30:07,336 | INFO | train progress epoch=5 batch=800/1925 loss=0.16415 soft_dice=0.94150 lr=1.845e-04
+2026-04-25 09:31:12,544 | INFO | train progress epoch=5 batch=900/1925 loss=0.14906 soft_dice=0.94769 lr=1.840e-04
+2026-04-25 09:32:17,546 | INFO | train progress epoch=5 batch=1000/1925 loss=0.19974 soft_dice=0.93599 lr=1.835e-04
+2026-04-25 09:33:22,789 | INFO | train progress epoch=5 batch=1100/1925 loss=0.18941 soft_dice=0.92553 lr=1.831e-04
+2026-04-25 09:34:27,933 | INFO | train progress epoch=5 batch=1200/1925 loss=0.12508 soft_dice=0.95588 lr=1.826e-04
+2026-04-25 09:35:33,132 | INFO | train progress epoch=5 batch=1300/1925 loss=0.16496 soft_dice=0.94755 lr=1.821e-04
+2026-04-25 09:36:38,207 | INFO | train progress epoch=5 batch=1400/1925 loss=0.17621 soft_dice=0.94504 lr=1.816e-04
+2026-04-25 09:37:43,212 | INFO | train progress epoch=5 batch=1500/1925 loss=0.19941 soft_dice=0.93087 lr=1.811e-04
+2026-04-25 09:38:48,179 | INFO | train progress epoch=5 batch=1600/1925 loss=0.15533 soft_dice=0.94909 lr=1.806e-04
+2026-04-25 09:39:53,120 | INFO | train progress epoch=5 batch=1700/1925 loss=0.16688 soft_dice=0.94395 lr=1.801e-04
+2026-04-25 09:40:58,076 | INFO | train progress epoch=5 batch=1800/1925 loss=0.17721 soft_dice=0.93976 lr=1.796e-04
+2026-04-25 09:42:03,058 | INFO | train progress epoch=5 batch=1900/1925 loss=0.15566 soft_dice=0.95006 lr=1.791e-04
+2026-04-25 09:42:19,237 | INFO | train progress epoch=5 batch=1925/1925 loss=0.15978 soft_dice=0.94789 lr=1.789e-04
+2026-04-25 09:42:40,772 | INFO | eval progress: 64/64 batches
+2026-04-25 09:43:01,886 | INFO | eval progress: 64/64 batches
+2026-04-25 09:43:03,027 | INFO | {"epoch": 5, "learning_rate": 0.00017891405093963938, "epoch_seconds": 1297.5285785198212, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.16668329526077616, "train_soft_dice": 0.9450871709414891, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8640466700512328, "shadow_real_val_f1": 0.8640466700512328, "shadow_real_val_iou": 0.7714637385609471, "shadow_real_val_precision": 0.8404838913513615, "shadow_real_val_recall": 0.9180052245002146, "shadow_real_val_prob_f1": 0.861866695913783, "shadow_real_val_probabilistic_f1": 0.861866695913783, "shadow_real_val_prob_iou": 0.7684399565738698, "shadow_real_val_probabilistic_iou": 0.7684399565738698, "shadow_real_val_auc": 0.973514705597162, "shadow_real_val_loss": 0.2156115101533942, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9560756768183671, "val_f1": 0.9560756768183671, "val_iou": 0.9164109605393609, "val_precision": 0.9448405228675087, "val_recall": 0.9682343535784785, "val_prob_f1": 0.9512768053122995, "val_probabilistic_f1": 0.9512768053122995, "val_prob_iou": 0.9075753821755586, "val_probabilistic_iou": 0.9075753821755586, "val_auc": 0.9987458999448817, "val_loss": 0.02572462154785171, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 09:43:03,027 | INFO | Epoch 6/20
+2026-04-25 09:44:08,851 | INFO | train progress epoch=6 batch=100/1925 loss=0.11976 soft_dice=0.95980 lr=1.784e-04
+2026-04-25 09:45:14,028 | INFO | train progress epoch=6 batch=200/1925 loss=0.16660 soft_dice=0.94398 lr=1.778e-04
+2026-04-25 09:46:18,951 | INFO | train progress epoch=6 batch=300/1925 loss=0.12325 soft_dice=0.95905 lr=1.773e-04
+2026-04-25 09:47:23,996 | INFO | train progress epoch=6 batch=400/1925 loss=0.18255 soft_dice=0.93739 lr=1.768e-04
+2026-04-25 09:48:29,118 | INFO | train progress epoch=6 batch=500/1925 loss=0.14375 soft_dice=0.95796 lr=1.762e-04
+2026-04-25 09:49:34,173 | INFO | train progress epoch=6 batch=600/1925 loss=0.17210 soft_dice=0.94438 lr=1.757e-04
+2026-04-25 09:50:39,034 | INFO | train progress epoch=6 batch=700/1925 loss=0.13294 soft_dice=0.95552 lr=1.751e-04
+2026-04-25 09:51:44,124 | INFO | train progress epoch=6 batch=800/1925 loss=0.15593 soft_dice=0.94939 lr=1.745e-04
+2026-04-25 09:52:49,137 | INFO | train progress epoch=6 batch=900/1925 loss=0.14287 soft_dice=0.95232 lr=1.739e-04
+2026-04-25 09:53:54,132 | INFO | train progress epoch=6 batch=1000/1925 loss=0.15191 soft_dice=0.94435 lr=1.734e-04
+2026-04-25 09:54:59,141 | INFO | train progress epoch=6 batch=1100/1925 loss=0.15828 soft_dice=0.94488 lr=1.728e-04
+2026-04-25 09:56:04,120 | INFO | train progress epoch=6 batch=1200/1925 loss=0.17328 soft_dice=0.94772 lr=1.722e-04
+2026-04-25 09:57:09,199 | INFO | train progress epoch=6 batch=1300/1925 loss=0.15169 soft_dice=0.94934 lr=1.716e-04
+2026-04-25 09:58:14,538 | INFO | train progress epoch=6 batch=1400/1925 loss=0.14147 soft_dice=0.95623 lr=1.710e-04
+2026-04-25 09:59:19,738 | INFO | train progress epoch=6 batch=1500/1925 loss=0.14308 soft_dice=0.95333 lr=1.704e-04
+2026-04-25 10:00:24,927 | INFO | train progress epoch=6 batch=1600/1925 loss=0.17612 soft_dice=0.94178 lr=1.698e-04
+2026-04-25 10:01:30,083 | INFO | train progress epoch=6 batch=1700/1925 loss=0.12706 soft_dice=0.95673 lr=1.692e-04
+2026-04-25 10:02:35,292 | INFO | train progress epoch=6 batch=1800/1925 loss=0.15254 soft_dice=0.94762 lr=1.685e-04
+2026-04-25 10:03:40,287 | INFO | train progress epoch=6 batch=1900/1925 loss=0.20196 soft_dice=0.92959 lr=1.679e-04
+2026-04-25 10:03:56,403 | INFO | train progress epoch=6 batch=1925/1925 loss=0.13370 soft_dice=0.95887 lr=1.677e-04
+2026-04-25 10:04:18,082 | INFO | eval progress: 64/64 batches
+2026-04-25 10:04:39,593 | INFO | eval progress: 64/64 batches
+2026-04-25 10:04:40,736 | INFO | {"epoch": 6, "learning_rate": 0.00016772815716257412, "epoch_seconds": 1297.6905875205994, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.15843463401128718, "train_soft_dice": 0.947814727046273, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8578996500420003, "shadow_real_val_f1": 0.8578996500420003, "shadow_real_val_iou": 0.7635862099015163, "shadow_real_val_precision": 0.8390431292718633, "shadow_real_val_recall": 0.9091920074072748, "shadow_real_val_prob_f1": 0.8559187282129078, "shadow_real_val_probabilistic_f1": 0.8559187282129078, "shadow_real_val_prob_iou": 0.7610076070626406, "shadow_real_val_probabilistic_iou": 0.7610076070626406, "shadow_real_val_auc": 0.9688072804353214, "shadow_real_val_loss": 0.2500987821840681, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9614425545754861, "val_f1": 0.9614425545754861, "val_iou": 0.9262378474871361, "val_precision": 0.9504368557459766, "val_recall": 0.9732565357054588, "val_prob_f1": 0.9569587152739559, "val_probabilistic_f1": 0.9569587152739559, "val_prob_iou": 0.9179072010743485, "val_probabilistic_iou": 0.9179072010743485, "val_auc": 0.9990054730750686, "val_loss": 0.0220157690346241, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 10:04:40,736 | INFO | Epoch 7/20
+2026-04-25 10:05:46,222 | INFO | train progress epoch=7 batch=100/1925 loss=0.14677 soft_dice=0.95559 lr=1.671e-04
+2026-04-25 10:06:51,280 | INFO | train progress epoch=7 batch=200/1925 loss=0.12168 soft_dice=0.96067 lr=1.665e-04
+2026-04-25 10:07:56,331 | INFO | train progress epoch=7 batch=300/1925 loss=0.17581 soft_dice=0.94515 lr=1.658e-04
+2026-04-25 10:09:01,424 | INFO | train progress epoch=7 batch=400/1925 loss=0.12368 soft_dice=0.95751 lr=1.652e-04
+2026-04-25 10:10:06,385 | INFO | train progress epoch=7 batch=500/1925 loss=0.17264 soft_dice=0.95039 lr=1.645e-04
+2026-04-25 10:11:11,493 | INFO | train progress epoch=7 batch=600/1925 loss=0.23319 soft_dice=0.91818 lr=1.639e-04
+2026-04-25 10:12:16,457 | INFO | train progress epoch=7 batch=700/1925 loss=0.16804 soft_dice=0.93585 lr=1.632e-04
+2026-04-25 10:13:21,529 | INFO | train progress epoch=7 batch=800/1925 loss=0.17826 soft_dice=0.93747 lr=1.625e-04
+2026-04-25 10:14:26,678 | INFO | train progress epoch=7 batch=900/1925 loss=0.18441 soft_dice=0.94015 lr=1.619e-04
+2026-04-25 10:15:31,906 | INFO | train progress epoch=7 batch=1000/1925 loss=0.15526 soft_dice=0.94929 lr=1.612e-04
+2026-04-25 10:16:36,685 | INFO | train progress epoch=7 batch=1100/1925 loss=0.13990 soft_dice=0.95539 lr=1.605e-04
+2026-04-25 10:17:41,676 | INFO | train progress epoch=7 batch=1200/1925 loss=0.13549 soft_dice=0.95674 lr=1.598e-04
+2026-04-25 10:18:46,760 | INFO | train progress epoch=7 batch=1300/1925 loss=0.14533 soft_dice=0.94797 lr=1.591e-04
+2026-04-25 10:19:51,722 | INFO | train progress epoch=7 batch=1400/1925 loss=0.15503 soft_dice=0.94802 lr=1.584e-04
+2026-04-25 10:20:56,737 | INFO | train progress epoch=7 batch=1500/1925 loss=0.17352 soft_dice=0.94698 lr=1.577e-04
+2026-04-25 10:22:01,757 | INFO | train progress epoch=7 batch=1600/1925 loss=0.22720 soft_dice=0.93120 lr=1.570e-04
+2026-04-25 10:23:06,789 | INFO | train progress epoch=7 batch=1700/1925 loss=0.10824 soft_dice=0.96266 lr=1.563e-04
+2026-04-25 10:24:11,931 | INFO | train progress epoch=7 batch=1800/1925 loss=0.17508 soft_dice=0.94043 lr=1.556e-04
+2026-04-25 10:25:17,231 | INFO | train progress epoch=7 batch=1900/1925 loss=0.14256 soft_dice=0.95396 lr=1.549e-04
+2026-04-25 10:25:33,357 | INFO | train progress epoch=7 batch=1925/1925 loss=0.13717 soft_dice=0.95597 lr=1.547e-04
+2026-04-25 10:25:54,880 | INFO | eval progress: 64/64 batches
+2026-04-25 10:26:15,842 | INFO | eval progress: 64/64 batches
+2026-04-25 10:26:17,085 | INFO | {"epoch": 7, "learning_rate": 0.00015469481581224272, "epoch_seconds": 1296.3240594863892, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.15330312687855263, "train_soft_dice": 0.9495700343553122, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8521172330870801, "shadow_real_val_f1": 0.8521172330870801, "shadow_real_val_iou": 0.7559741012592305, "shadow_real_val_precision": 0.837170514570396, "shadow_real_val_recall": 0.9011792834595501, "shadow_real_val_prob_f1": 0.8502527834123833, "shadow_real_val_probabilistic_f1": 0.8502527834123833, "shadow_real_val_prob_iou": 0.7536373944147302, "shadow_real_val_probabilistic_iou": 0.7536373944147302, "shadow_real_val_auc": 0.9652773136960922, "shadow_real_val_loss": 0.2763280558283441, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9642735153839239, "val_f1": 0.9642735153839239, "val_iou": 0.9314566706072029, "val_precision": 0.9543292759722007, "val_recall": 0.974908351103967, "val_prob_f1": 0.9599554869371449, "val_probabilistic_f1": 0.9599554869371449, "val_prob_iou": 0.9233988952695107, "val_probabilistic_iou": 0.9233988952695107, "val_auc": 0.9990801199967396, "val_loss": 0.020183857952360995, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 10:26:17,085 | INFO | Epoch 8/20
+2026-04-25 10:27:22,741 | INFO | train progress epoch=8 batch=100/1925 loss=0.15965 soft_dice=0.94489 lr=1.540e-04
+2026-04-25 10:28:27,685 | INFO | train progress epoch=8 batch=200/1925 loss=0.15082 soft_dice=0.95284 lr=1.533e-04
+2026-04-25 10:29:33,015 | INFO | train progress epoch=8 batch=300/1925 loss=0.15434 soft_dice=0.95145 lr=1.525e-04
+2026-04-25 10:30:37,958 | INFO | train progress epoch=8 batch=400/1925 loss=0.11858 soft_dice=0.95923 lr=1.518e-04
+2026-04-25 10:31:42,977 | INFO | train progress epoch=8 batch=500/1925 loss=0.13479 soft_dice=0.95635 lr=1.511e-04
+2026-04-25 10:32:47,842 | INFO | train progress epoch=8 batch=600/1925 loss=0.19870 soft_dice=0.92532 lr=1.503e-04
+2026-04-25 10:33:52,925 | INFO | train progress epoch=8 batch=700/1925 loss=0.15003 soft_dice=0.94657 lr=1.496e-04
+2026-04-25 10:34:57,921 | INFO | train progress epoch=8 batch=800/1925 loss=0.17477 soft_dice=0.94221 lr=1.488e-04
+2026-04-25 10:36:03,064 | INFO | train progress epoch=8 batch=900/1925 loss=0.12644 soft_dice=0.96061 lr=1.481e-04
+2026-04-25 10:37:08,081 | INFO | train progress epoch=8 batch=1000/1925 loss=0.16935 soft_dice=0.94781 lr=1.473e-04
+2026-04-25 10:38:13,087 | INFO | train progress epoch=8 batch=1100/1925 loss=0.16486 soft_dice=0.94421 lr=1.466e-04
+2026-04-25 10:39:18,135 | INFO | train progress epoch=8 batch=1200/1925 loss=0.12141 soft_dice=0.96039 lr=1.458e-04
+2026-04-25 10:40:23,266 | INFO | train progress epoch=8 batch=1300/1925 loss=0.12130 soft_dice=0.95838 lr=1.450e-04
+2026-04-25 10:41:28,281 | INFO | train progress epoch=8 batch=1400/1925 loss=0.14067 soft_dice=0.95522 lr=1.443e-04
+2026-04-25 10:42:33,526 | INFO | train progress epoch=8 batch=1500/1925 loss=0.16527 soft_dice=0.94343 lr=1.435e-04
+2026-04-25 10:43:38,666 | INFO | train progress epoch=8 batch=1600/1925 loss=0.17386 soft_dice=0.94361 lr=1.427e-04
+2026-04-25 10:44:43,826 | INFO | train progress epoch=8 batch=1700/1925 loss=0.17221 soft_dice=0.94753 lr=1.420e-04
+2026-04-25 10:45:48,828 | INFO | train progress epoch=8 batch=1800/1925 loss=0.13336 soft_dice=0.95578 lr=1.412e-04
+2026-04-25 10:46:54,051 | INFO | train progress epoch=8 batch=1900/1925 loss=0.14843 soft_dice=0.95353 lr=1.404e-04
+2026-04-25 10:47:10,193 | INFO | train progress epoch=8 batch=1925/1925 loss=0.13880 soft_dice=0.95851 lr=1.402e-04
+2026-04-25 10:47:31,777 | INFO | eval progress: 64/64 batches
+2026-04-25 10:47:53,099 | INFO | eval progress: 64/64 batches
+2026-04-25 10:47:54,225 | INFO | {"epoch": 8, "learning_rate": 0.00014016954246529696, "epoch_seconds": 1297.120224237442, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.1483332439599099, "train_soft_dice": 0.9511287259436273, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8488979409136532, "shadow_real_val_f1": 0.8488979409136532, "shadow_real_val_iou": 0.751819854890356, "shadow_real_val_precision": 0.8359466146917384, "shadow_real_val_recall": 0.8966470614464643, "shadow_real_val_prob_f1": 0.8471377576965138, "shadow_real_val_probabilistic_f1": 0.8471377576965138, "shadow_real_val_prob_iou": 0.7497161296453199, "shadow_real_val_probabilistic_iou": 0.7497161296453199, "shadow_real_val_auc": 0.9630065145687782, "shadow_real_val_loss": 0.2924222238943912, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9658452215486224, "val_f1": 0.9658452215486224, "val_iou": 0.934368764293602, "val_precision": 0.9568357150714499, "val_recall": 0.9754670372793743, "val_prob_f1": 0.9617310907102129, "val_probabilistic_f1": 0.9617310907102129, "val_prob_iou": 0.9266747870226599, "val_probabilistic_iou": 0.9266747870226599, "val_auc": 0.999078932125333, "val_loss": 0.019356931225047447, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 10:47:54,225 | INFO | Epoch 9/20
+2026-04-25 10:48:59,515 | INFO | train progress epoch=9 batch=100/1925 loss=0.13820 soft_dice=0.95246 lr=1.394e-04
+2026-04-25 10:50:04,638 | INFO | train progress epoch=9 batch=200/1925 loss=0.17854 soft_dice=0.95138 lr=1.386e-04
+2026-04-25 10:51:09,714 | INFO | train progress epoch=9 batch=300/1925 loss=0.10580 soft_dice=0.96603 lr=1.378e-04
+2026-04-25 10:52:14,884 | INFO | train progress epoch=9 batch=400/1925 loss=0.14162 soft_dice=0.95184 lr=1.370e-04
+2026-04-25 10:53:20,094 | INFO | train progress epoch=9 batch=500/1925 loss=0.15704 soft_dice=0.94078 lr=1.362e-04
+2026-04-25 10:54:25,112 | INFO | train progress epoch=9 batch=600/1925 loss=0.17050 soft_dice=0.94640 lr=1.354e-04
+2026-04-25 10:55:30,180 | INFO | train progress epoch=9 batch=700/1925 loss=0.11561 soft_dice=0.96486 lr=1.346e-04
+2026-04-25 10:56:35,302 | INFO | train progress epoch=9 batch=800/1925 loss=0.14407 soft_dice=0.95452 lr=1.338e-04
+2026-04-25 10:57:40,286 | INFO | train progress epoch=9 batch=900/1925 loss=0.13757 soft_dice=0.95222 lr=1.330e-04
+2026-04-25 10:58:45,318 | INFO | train progress epoch=9 batch=1000/1925 loss=0.15197 soft_dice=0.94083 lr=1.322e-04
+2026-04-25 10:59:50,381 | INFO | train progress epoch=9 batch=1100/1925 loss=0.13639 soft_dice=0.94808 lr=1.314e-04
+2026-04-25 11:00:55,440 | INFO | train progress epoch=9 batch=1200/1925 loss=0.12064 soft_dice=0.96020 lr=1.305e-04
+2026-04-25 11:02:00,454 | INFO | train progress epoch=9 batch=1300/1925 loss=0.14277 soft_dice=0.95649 lr=1.297e-04
+2026-04-25 11:03:05,552 | INFO | train progress epoch=9 batch=1400/1925 loss=0.12781 soft_dice=0.95498 lr=1.289e-04
+2026-04-25 11:04:10,737 | INFO | train progress epoch=9 batch=1500/1925 loss=0.14832 soft_dice=0.94796 lr=1.281e-04
+2026-04-25 11:05:15,680 | INFO | train progress epoch=9 batch=1600/1925 loss=0.13381 soft_dice=0.95487 lr=1.273e-04
+2026-04-25 11:06:20,667 | INFO | train progress epoch=9 batch=1700/1925 loss=0.14146 soft_dice=0.95306 lr=1.264e-04
+2026-04-25 11:07:25,691 | INFO | train progress epoch=9 batch=1800/1925 loss=0.13265 soft_dice=0.95358 lr=1.256e-04
+2026-04-25 11:08:30,871 | INFO | train progress epoch=9 batch=1900/1925 loss=0.10833 soft_dice=0.96211 lr=1.248e-04
+2026-04-25 11:08:47,045 | INFO | train progress epoch=9 batch=1925/1925 loss=0.26223 soft_dice=0.93363 lr=1.245e-04
+2026-04-25 11:09:08,653 | INFO | eval progress: 64/64 batches
+2026-04-25 11:09:30,283 | INFO | eval progress: 64/64 batches
+2026-04-25 11:09:31,420 | INFO | {"epoch": 9, "learning_rate": 0.00012454854871407994, "epoch_seconds": 1297.1727137565613, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.14415256697636147, "train_soft_dice": 0.9524681864156351, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8481390219136082, "shadow_real_val_f1": 0.8481390219136082, "shadow_real_val_iou": 0.750805661262741, "shadow_real_val_precision": 0.8364587503455045, "shadow_real_val_recall": 0.8941507636327508, "shadow_real_val_prob_f1": 0.8462515834870918, "shadow_real_val_probabilistic_f1": 0.8462515834870918, "shadow_real_val_prob_iou": 0.7484965199396445, "shadow_real_val_probabilistic_iou": 0.7484965199396445, "shadow_real_val_auc": 0.9616445181731781, "shadow_real_val_loss": 0.30102539696963504, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9669262595777908, "val_f1": 0.9669262595777908, "val_iou": 0.9363743823457407, "val_precision": 0.9587379708885593, "val_recall": 0.9756615334167187, "val_prob_f1": 0.9629642352120406, "val_probabilistic_f1": 0.9629642352120406, "val_prob_iou": 0.9289486190124172, "val_probabilistic_iou": 0.9289486190124172, "val_auc": 0.9990911126917992, "val_loss": 0.018784071347909048, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 11:09:31,420 | INFO | Epoch 10/20
+2026-04-25 11:10:36,969 | INFO | train progress epoch=10 batch=100/1925 loss=0.15626 soft_dice=0.95500 lr=1.237e-04
+2026-04-25 11:11:42,065 | INFO | train progress epoch=10 batch=200/1925 loss=0.14976 soft_dice=0.95500 lr=1.229e-04
+2026-04-25 11:12:47,160 | INFO | train progress epoch=10 batch=300/1925 loss=0.10166 soft_dice=0.96724 lr=1.220e-04
+2026-04-25 11:13:52,229 | INFO | train progress epoch=10 batch=400/1925 loss=0.11867 soft_dice=0.96230 lr=1.212e-04
+2026-04-25 11:14:57,330 | INFO | train progress epoch=10 batch=500/1925 loss=0.11416 soft_dice=0.95910 lr=1.204e-04
+2026-04-25 11:16:02,506 | INFO | train progress epoch=10 batch=600/1925 loss=0.10347 soft_dice=0.96480 lr=1.195e-04
+2026-04-25 11:17:07,590 | INFO | train progress epoch=10 batch=700/1925 loss=0.14567 soft_dice=0.94747 lr=1.187e-04
+2026-04-25 11:18:12,633 | INFO | train progress epoch=10 batch=800/1925 loss=0.13085 soft_dice=0.95466 lr=1.178e-04
+2026-04-25 11:19:17,792 | INFO | train progress epoch=10 batch=900/1925 loss=0.15162 soft_dice=0.95132 lr=1.170e-04
+2026-04-25 11:20:23,029 | INFO | train progress epoch=10 batch=1000/1925 loss=0.12875 soft_dice=0.95938 lr=1.162e-04
+2026-04-25 11:21:28,208 | INFO | train progress epoch=10 batch=1100/1925 loss=0.13277 soft_dice=0.96026 lr=1.153e-04
+2026-04-25 11:22:33,260 | INFO | train progress epoch=10 batch=1200/1925 loss=0.12018 soft_dice=0.96098 lr=1.145e-04
+2026-04-25 11:23:38,555 | INFO | train progress epoch=10 batch=1300/1925 loss=0.11187 soft_dice=0.96160 lr=1.136e-04
+2026-04-25 11:24:43,767 | INFO | train progress epoch=10 batch=1400/1925 loss=0.12756 soft_dice=0.95704 lr=1.128e-04
+2026-04-25 11:25:48,881 | INFO | train progress epoch=10 batch=1500/1925 loss=0.14642 soft_dice=0.94779 lr=1.119e-04
+2026-04-25 11:26:53,948 | INFO | train progress epoch=10 batch=1600/1925 loss=0.12550 soft_dice=0.96196 lr=1.111e-04
+2026-04-25 11:27:58,957 | INFO | train progress epoch=10 batch=1700/1925 loss=0.12727 soft_dice=0.95714 lr=1.102e-04
+2026-04-25 11:29:04,076 | INFO | train progress epoch=10 batch=1800/1925 loss=0.15462 soft_dice=0.94831 lr=1.094e-04
+2026-04-25 11:30:09,215 | INFO | train progress epoch=10 batch=1900/1925 loss=0.09954 soft_dice=0.96439 lr=1.085e-04
+2026-04-25 11:30:25,368 | INFO | train progress epoch=10 batch=1925/1925 loss=0.11718 soft_dice=0.96216 lr=1.083e-04
+2026-04-25 11:30:47,224 | INFO | eval progress: 64/64 batches
+2026-04-25 11:31:08,245 | INFO | eval progress: 64/64 batches
+2026-04-25 11:31:09,434 | INFO | {"epoch": 10, "learning_rate": 0.00010825793454723325, "epoch_seconds": 1297.993889093399, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.14037295606616257, "train_soft_dice": 0.953756704237554, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8460198307520256, "shadow_real_val_f1": 0.8460198307520256, "shadow_real_val_iou": 0.7479402116468855, "shadow_real_val_precision": 0.836857998114754, "shadow_real_val_recall": 0.889690083910641, "shadow_real_val_prob_f1": 0.8440520301343954, "shadow_real_val_probabilistic_f1": 0.8440520301343954, "shadow_real_val_prob_iou": 0.7455262696718621, "shadow_real_val_probabilistic_iou": 0.7455262696718621, "shadow_real_val_auc": 0.9596246221607379, "shadow_real_val_loss": 0.3143420254345983, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9677045714493633, "val_f1": 0.9677045714493633, "val_iou": 0.9378215344962767, "val_precision": 0.960568674346327, "val_recall": 0.9753359995604395, "val_prob_f1": 0.9638320822945439, "val_probabilistic_f1": 0.9638320822945439, "val_prob_iou": 0.9305551389827518, "val_probabilistic_iou": 0.9305551389827518, "val_auc": 0.9990720010305918, "val_loss": 0.018470607552444562, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 11:31:09,434 | INFO | Epoch 11/20
+2026-04-25 11:32:15,093 | INFO | train progress epoch=11 batch=100/1925 loss=0.11499 soft_dice=0.96141 lr=1.074e-04
+2026-04-25 11:33:20,121 | INFO | train progress epoch=11 batch=200/1925 loss=0.11110 soft_dice=0.96242 lr=1.065e-04
+2026-04-25 11:34:25,219 | INFO | train progress epoch=11 batch=300/1925 loss=0.11888 soft_dice=0.96074 lr=1.057e-04
+2026-04-25 11:35:30,432 | INFO | train progress epoch=11 batch=400/1925 loss=0.12007 soft_dice=0.96001 lr=1.048e-04
+2026-04-25 11:36:35,397 | INFO | train progress epoch=11 batch=500/1925 loss=0.15395 soft_dice=0.95202 lr=1.040e-04
+2026-04-25 11:37:40,527 | INFO | train progress epoch=11 batch=600/1925 loss=0.13697 soft_dice=0.95525 lr=1.031e-04
+2026-04-25 11:38:45,526 | INFO | train progress epoch=11 batch=700/1925 loss=0.13203 soft_dice=0.95373 lr=1.023e-04
+2026-04-25 11:39:50,598 | INFO | train progress epoch=11 batch=800/1925 loss=0.11680 soft_dice=0.96582 lr=1.014e-04
+2026-04-25 11:40:55,886 | INFO | train progress epoch=11 batch=900/1925 loss=0.12043 soft_dice=0.96003 lr=1.005e-04
+2026-04-25 11:42:01,003 | INFO | train progress epoch=11 batch=1000/1925 loss=0.11996 soft_dice=0.96409 lr=9.969e-05
+2026-04-25 11:43:06,265 | INFO | train progress epoch=11 batch=1100/1925 loss=0.10036 soft_dice=0.96700 lr=9.883e-05
+2026-04-25 11:44:11,333 | INFO | train progress epoch=11 batch=1200/1925 loss=0.13509 soft_dice=0.95465 lr=9.798e-05
+2026-04-25 11:45:16,472 | INFO | train progress epoch=11 batch=1300/1925 loss=0.11821 soft_dice=0.95885 lr=9.712e-05
+2026-04-25 11:46:21,781 | INFO | train progress epoch=11 batch=1400/1925 loss=0.10500 soft_dice=0.96521 lr=9.626e-05
+2026-04-25 11:47:26,970 | INFO | train progress epoch=11 batch=1500/1925 loss=0.11502 soft_dice=0.96569 lr=9.540e-05
+2026-04-25 11:48:31,949 | INFO | train progress epoch=11 batch=1600/1925 loss=0.10767 soft_dice=0.96203 lr=9.455e-05
+2026-04-25 11:49:37,045 | INFO | train progress epoch=11 batch=1700/1925 loss=0.17427 soft_dice=0.94473 lr=9.369e-05
+2026-04-25 11:50:42,218 | INFO | train progress epoch=11 batch=1800/1925 loss=0.15615 soft_dice=0.94873 lr=9.284e-05
+2026-04-25 11:51:47,449 | INFO | train progress epoch=11 batch=1900/1925 loss=0.16306 soft_dice=0.94763 lr=9.198e-05
+2026-04-25 11:52:03,593 | INFO | train progress epoch=11 batch=1925/1925 loss=0.13568 soft_dice=0.95481 lr=9.174e-05
+2026-04-25 11:52:25,119 | INFO | eval progress: 64/64 batches
+2026-04-25 11:52:46,160 | INFO | eval progress: 64/64 batches
+2026-04-25 11:52:47,497 | INFO | {"epoch": 11, "learning_rate": 9.174206545276677e-05, "epoch_seconds": 1298.0448002815247, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.13697780753884997, "train_soft_dice": 0.9549009278842381, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8485768607396216, "shadow_real_val_f1": 0.8485768607396216, "shadow_real_val_iou": 0.7512123887725465, "shadow_real_val_precision": 0.8379822654501194, "shadow_real_val_recall": 0.8924738465868685, "shadow_real_val_prob_f1": 0.8466677805229632, "shadow_real_val_probabilistic_f1": 0.8466677805229632, "shadow_real_val_prob_iou": 0.7488480927953021, "shadow_real_val_probabilistic_iou": 0.7488480927953021, "shadow_real_val_auc": 0.960007042659232, "shadow_real_val_loss": 0.3125955844298005, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9683684995630414, "val_f1": 0.9683684995630414, "val_iou": 0.9390555560039517, "val_precision": 0.9618325151239457, "val_recall": 0.9753644509523222, "val_prob_f1": 0.9645502116470296, "val_probabilistic_f1": 0.9645502116470296, "val_prob_iou": 0.9318843931546028, "val_probabilistic_iou": 0.9318843931546028, "val_auc": 0.9990723795764964, "val_loss": 0.01816899266850669, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 11:52:47,497 | INFO | Epoch 12/20
+2026-04-25 11:53:53,229 | INFO | train progress epoch=12 batch=100/1925 loss=0.09829 soft_dice=0.96638 lr=9.089e-05
+2026-04-25 11:54:58,307 | INFO | train progress epoch=12 batch=200/1925 loss=0.10175 soft_dice=0.96558 lr=9.003e-05
+2026-04-25 11:56:03,559 | INFO | train progress epoch=12 batch=300/1925 loss=0.15786 soft_dice=0.95322 lr=8.918e-05
+2026-04-25 11:57:08,947 | INFO | train progress epoch=12 batch=400/1925 loss=0.11792 soft_dice=0.96150 lr=8.833e-05
+2026-04-25 11:58:14,153 | INFO | train progress epoch=12 batch=500/1925 loss=0.12589 soft_dice=0.95582 lr=8.748e-05
+2026-04-25 11:59:19,412 | INFO | train progress epoch=12 batch=600/1925 loss=0.10952 soft_dice=0.96263 lr=8.663e-05
+2026-04-25 12:00:24,473 | INFO | train progress epoch=12 batch=700/1925 loss=0.13051 soft_dice=0.94989 lr=8.578e-05
+2026-04-25 12:01:29,586 | INFO | train progress epoch=12 batch=800/1925 loss=0.17323 soft_dice=0.93849 lr=8.493e-05
+2026-04-25 12:02:34,821 | INFO | train progress epoch=12 batch=900/1925 loss=0.12382 soft_dice=0.95718 lr=8.408e-05
+2026-04-25 12:03:39,840 | INFO | train progress epoch=12 batch=1000/1925 loss=0.12938 soft_dice=0.95812 lr=8.324e-05
+2026-04-25 12:04:44,999 | INFO | train progress epoch=12 batch=1100/1925 loss=0.10923 soft_dice=0.96387 lr=8.239e-05
+2026-04-25 12:05:50,095 | INFO | train progress epoch=12 batch=1200/1925 loss=0.14536 soft_dice=0.95302 lr=8.155e-05
+2026-04-25 12:06:55,261 | INFO | train progress epoch=12 batch=1300/1925 loss=0.14066 soft_dice=0.95721 lr=8.071e-05
+2026-04-25 12:08:00,326 | INFO | train progress epoch=12 batch=1400/1925 loss=0.14422 soft_dice=0.95235 lr=7.986e-05
+2026-04-25 12:09:05,459 | INFO | train progress epoch=12 batch=1500/1925 loss=0.11886 soft_dice=0.96330 lr=7.903e-05
+2026-04-25 12:10:10,752 | INFO | train progress epoch=12 batch=1600/1925 loss=0.16115 soft_dice=0.95702 lr=7.819e-05
+2026-04-25 12:11:15,820 | INFO | train progress epoch=12 batch=1700/1925 loss=0.12013 soft_dice=0.95721 lr=7.735e-05
+2026-04-25 12:12:21,150 | INFO | train progress epoch=12 batch=1800/1925 loss=0.14112 soft_dice=0.95597 lr=7.652e-05
+2026-04-25 12:13:26,271 | INFO | train progress epoch=12 batch=1900/1925 loss=0.09671 soft_dice=0.96440 lr=7.568e-05
+2026-04-25 12:13:42,473 | INFO | train progress epoch=12 batch=1925/1925 loss=0.09927 soft_dice=0.96584 lr=7.545e-05
+2026-04-25 12:14:03,882 | INFO | eval progress: 64/64 batches
+2026-04-25 12:14:25,348 | INFO | eval progress: 64/64 batches
+2026-04-25 12:14:26,506 | INFO | {"epoch": 12, "learning_rate": 7.54514512859201e-05, "epoch_seconds": 1298.960265159607, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.13402494249792843, "train_soft_dice": 0.9558294997277198, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8479768478492575, "shadow_real_val_f1": 0.8479768478492575, "shadow_real_val_iou": 0.7507555213157684, "shadow_real_val_precision": 0.8391265200122295, "shadow_real_val_recall": 0.8904762497710317, "shadow_real_val_prob_f1": 0.8459968792411608, "shadow_real_val_probabilistic_f1": 0.8459968792411608, "shadow_real_val_prob_iou": 0.7483090536827004, "shadow_real_val_probabilistic_iou": 0.7483090536827004, "shadow_real_val_auc": 0.9590948606469731, "shadow_real_val_loss": 0.317687573377043, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9689144447736076, "val_f1": 0.9689144447736076, "val_iou": 0.9400582079264386, "val_precision": 0.9627964134739354, "val_recall": 0.9754621162051267, "val_prob_f1": 0.9651811376632327, "val_probabilistic_f1": 0.9651811376632327, "val_prob_iou": 0.9330406681079204, "val_probabilistic_iou": 0.9330406681079204, "val_auc": 0.9990752689041802, "val_loss": 0.017907491463120095, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 12:14:26,506 | INFO | Epoch 13/20
+2026-04-25 12:15:32,235 | INFO | train progress epoch=13 batch=100/1925 loss=0.12209 soft_dice=0.95860 lr=7.462e-05
+2026-04-25 12:16:37,392 | INFO | train progress epoch=13 batch=200/1925 loss=0.11847 soft_dice=0.96204 lr=7.379e-05
+2026-04-25 12:17:42,523 | INFO | train progress epoch=13 batch=300/1925 loss=0.13369 soft_dice=0.95651 lr=7.297e-05
+2026-04-25 12:18:47,726 | INFO | train progress epoch=13 batch=400/1925 loss=0.11955 soft_dice=0.96091 lr=7.214e-05
+2026-04-25 12:19:52,684 | INFO | train progress epoch=13 batch=500/1925 loss=0.12246 soft_dice=0.96115 lr=7.132e-05
+2026-04-25 12:20:57,611 | INFO | train progress epoch=13 batch=600/1925 loss=0.13767 soft_dice=0.95629 lr=7.050e-05
+2026-04-25 12:22:02,592 | INFO | train progress epoch=13 batch=700/1925 loss=0.19192 soft_dice=0.93183 lr=6.968e-05
+2026-04-25 12:23:07,783 | INFO | train progress epoch=13 batch=800/1925 loss=0.13902 soft_dice=0.95896 lr=6.886e-05
+2026-04-25 12:24:12,816 | INFO | train progress epoch=13 batch=900/1925 loss=0.15072 soft_dice=0.94253 lr=6.805e-05
+2026-04-25 12:25:17,957 | INFO | train progress epoch=13 batch=1000/1925 loss=0.11688 soft_dice=0.95948 lr=6.724e-05
+2026-04-25 12:26:22,840 | INFO | train progress epoch=13 batch=1100/1925 loss=0.11592 soft_dice=0.96308 lr=6.643e-05
+2026-04-25 12:27:27,907 | INFO | train progress epoch=13 batch=1200/1925 loss=0.12374 soft_dice=0.95723 lr=6.562e-05
+2026-04-25 12:28:32,851 | INFO | train progress epoch=13 batch=1300/1925 loss=0.10226 soft_dice=0.96686 lr=6.482e-05
+2026-04-25 12:29:37,902 | INFO | train progress epoch=13 batch=1400/1925 loss=0.12917 soft_dice=0.95729 lr=6.402e-05
+2026-04-25 12:30:43,187 | INFO | train progress epoch=13 batch=1500/1925 loss=0.13932 soft_dice=0.94772 lr=6.322e-05
+2026-04-25 12:31:48,356 | INFO | train progress epoch=13 batch=1600/1925 loss=0.11787 soft_dice=0.95777 lr=6.242e-05
+2026-04-25 12:32:53,479 | INFO | train progress epoch=13 batch=1700/1925 loss=0.12343 soft_dice=0.95789 lr=6.163e-05
+2026-04-25 12:33:58,444 | INFO | train progress epoch=13 batch=1800/1925 loss=0.13165 soft_dice=0.95325 lr=6.084e-05
+2026-04-25 12:35:03,604 | INFO | train progress epoch=13 batch=1900/1925 loss=0.12918 soft_dice=0.95203 lr=6.005e-05
+2026-04-25 12:35:19,736 | INFO | train progress epoch=13 batch=1925/1925 loss=0.14071 soft_dice=0.95363 lr=5.983e-05
+2026-04-25 12:35:41,253 | INFO | eval progress: 64/64 batches
+2026-04-25 12:36:02,254 | INFO | eval progress: 64/64 batches
+2026-04-25 12:36:03,504 | INFO | {"epoch": 13, "learning_rate": 5.983045753470308e-05, "epoch_seconds": 1296.9686410427094, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.1317558794787952, "train_soft_dice": 0.9565331113183653, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8458299492058072, "shadow_real_val_f1": 0.8458299492058072, "shadow_real_val_iou": 0.7479343393334308, "shadow_real_val_precision": 0.8400090776443327, "shadow_real_val_recall": 0.8859394282299646, "shadow_real_val_prob_f1": 0.8436892136579299, "shadow_real_val_probabilistic_f1": 0.8436892136579299, "shadow_real_val_prob_iou": 0.7452823581136243, "shadow_real_val_probabilistic_iou": 0.7452823581136243, "shadow_real_val_auc": 0.9576088200396431, "shadow_real_val_loss": 0.32642470113933086, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9694027588595884, "val_f1": 0.9694027588595884, "val_iou": 0.9409598605744597, "val_precision": 0.9636526979431543, "val_recall": 0.9755538459034706, "val_prob_f1": 0.965721032348998, "val_probabilistic_f1": 0.965721032348998, "val_prob_iou": 0.9340365147729421, "val_probabilistic_iou": 0.9340365147729421, "val_auc": 0.9990736914457214, "val_loss": 0.017683713493170217, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 12:36:03,504 | INFO | Epoch 14/20
+2026-04-25 12:37:09,019 | INFO | train progress epoch=14 batch=100/1925 loss=0.11002 soft_dice=0.96130 lr=5.905e-05
+2026-04-25 12:38:14,112 | INFO | train progress epoch=14 batch=200/1925 loss=0.12669 soft_dice=0.95717 lr=5.827e-05
+2026-04-25 12:39:19,498 | INFO | train progress epoch=14 batch=300/1925 loss=0.14942 soft_dice=0.94707 lr=5.749e-05
+2026-04-25 12:40:24,523 | INFO | train progress epoch=14 batch=400/1925 loss=0.11654 soft_dice=0.96473 lr=5.671e-05
+2026-04-25 12:41:29,673 | INFO | train progress epoch=14 batch=500/1925 loss=0.12334 soft_dice=0.95961 lr=5.594e-05
+2026-04-25 12:42:34,905 | INFO | train progress epoch=14 batch=600/1925 loss=0.17492 soft_dice=0.94563 lr=5.517e-05
+2026-04-25 12:43:40,037 | INFO | train progress epoch=14 batch=700/1925 loss=0.11212 soft_dice=0.95646 lr=5.441e-05
+2026-04-25 12:44:45,168 | INFO | train progress epoch=14 batch=800/1925 loss=0.11062 soft_dice=0.96089 lr=5.365e-05
+2026-04-25 12:45:50,331 | INFO | train progress epoch=14 batch=900/1925 loss=0.12443 soft_dice=0.96119 lr=5.289e-05
+2026-04-25 12:46:55,524 | INFO | train progress epoch=14 batch=1000/1925 loss=0.13144 soft_dice=0.95434 lr=5.213e-05
+2026-04-25 12:48:00,686 | INFO | train progress epoch=14 batch=1100/1925 loss=0.16082 soft_dice=0.94677 lr=5.138e-05
+2026-04-25 12:49:05,520 | INFO | train progress epoch=14 batch=1200/1925 loss=0.10299 soft_dice=0.96276 lr=5.064e-05
+2026-04-25 12:50:10,533 | INFO | train progress epoch=14 batch=1300/1925 loss=0.12995 soft_dice=0.95620 lr=4.989e-05
+2026-04-25 12:51:15,797 | INFO | train progress epoch=14 batch=1400/1925 loss=0.12371 soft_dice=0.95790 lr=4.915e-05
+2026-04-25 12:52:21,100 | INFO | train progress epoch=14 batch=1500/1925 loss=0.11450 soft_dice=0.96080 lr=4.841e-05
+2026-04-25 12:53:26,101 | INFO | train progress epoch=14 batch=1600/1925 loss=0.14386 soft_dice=0.95360 lr=4.768e-05
+2026-04-25 12:54:31,227 | INFO | train progress epoch=14 batch=1700/1925 loss=0.10690 soft_dice=0.96575 lr=4.695e-05
+2026-04-25 12:55:36,237 | INFO | train progress epoch=14 batch=1800/1925 loss=0.17447 soft_dice=0.94431 lr=4.623e-05
+2026-04-25 12:56:41,431 | INFO | train progress epoch=14 batch=1900/1925 loss=0.11994 soft_dice=0.96114 lr=4.551e-05
+2026-04-25 12:56:57,603 | INFO | train progress epoch=14 batch=1925/1925 loss=0.11981 soft_dice=0.95860 lr=4.531e-05
+2026-04-25 12:57:19,134 | INFO | eval progress: 64/64 batches
+2026-04-25 12:57:40,102 | INFO | eval progress: 64/64 batches
+2026-04-25 12:57:41,396 | INFO | {"epoch": 14, "learning_rate": 4.530518418775733e-05, "epoch_seconds": 1297.8748495578766, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.12915655793307665, "train_soft_dice": 0.9574431299544, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8464969669173819, "shadow_real_val_f1": 0.8464969669173819, "shadow_real_val_iou": 0.748510242143072, "shadow_real_val_precision": 0.8407220333620429, "shadow_real_val_recall": 0.8859724213745952, "shadow_real_val_prob_f1": 0.844335324027645, "shadow_real_val_probabilistic_f1": 0.844335324027645, "shadow_real_val_prob_iou": 0.7458309774438241, "shadow_real_val_probabilistic_iou": 0.7458309774438241, "shadow_real_val_auc": 0.957309206185948, "shadow_real_val_loss": 0.32816082146018744, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9698406434092722, "val_f1": 0.9698406434092722, "val_iou": 0.9417730141766227, "val_precision": 0.9643170012990538, "val_recall": 0.9757498710773016, "val_prob_f1": 0.9661834054488739, "val_probabilistic_f1": 0.9661834054488739, "val_prob_iou": 0.9348901276258584, "val_probabilistic_iou": 0.9348901276258584, "val_auc": 0.9990889873084798, "val_loss": 0.017476206383435056, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 12:57:41,396 | INFO | Epoch 15/20
+2026-04-25 12:58:46,910 | INFO | train progress epoch=15 batch=100/1925 loss=0.10529 soft_dice=0.96637 lr=4.459e-05
+2026-04-25 12:59:51,855 | INFO | train progress epoch=15 batch=200/1925 loss=0.11781 soft_dice=0.96144 lr=4.388e-05
+2026-04-25 13:00:57,033 | INFO | train progress epoch=15 batch=300/1925 loss=0.11465 soft_dice=0.95981 lr=4.317e-05
+2026-04-25 13:02:01,970 | INFO | train progress epoch=15 batch=400/1925 loss=0.11453 soft_dice=0.96135 lr=4.247e-05
+2026-04-25 13:03:07,062 | INFO | train progress epoch=15 batch=500/1925 loss=0.18251 soft_dice=0.93877 lr=4.177e-05
+2026-04-25 13:04:12,107 | INFO | train progress epoch=15 batch=600/1925 loss=0.12004 soft_dice=0.96206 lr=4.107e-05
+2026-04-25 13:05:17,164 | INFO | train progress epoch=15 batch=700/1925 loss=0.10429 soft_dice=0.96505 lr=4.038e-05
+2026-04-25 13:06:22,225 | INFO | train progress epoch=15 batch=800/1925 loss=0.13968 soft_dice=0.95481 lr=3.969e-05
+2026-04-25 13:07:27,232 | INFO | train progress epoch=15 batch=900/1925 loss=0.14150 soft_dice=0.95355 lr=3.901e-05
+2026-04-25 13:08:32,522 | INFO | train progress epoch=15 batch=1000/1925 loss=0.11716 soft_dice=0.96287 lr=3.834e-05
+2026-04-25 13:09:37,587 | INFO | train progress epoch=15 batch=1100/1925 loss=0.17629 soft_dice=0.93684 lr=3.766e-05
+2026-04-25 13:10:42,680 | INFO | train progress epoch=15 batch=1200/1925 loss=0.11635 soft_dice=0.96263 lr=3.699e-05
+2026-04-25 13:11:47,620 | INFO | train progress epoch=15 batch=1300/1925 loss=0.11719 soft_dice=0.96245 lr=3.633e-05
+2026-04-25 13:12:52,886 | INFO | train progress epoch=15 batch=1400/1925 loss=0.14457 soft_dice=0.95713 lr=3.567e-05
+2026-04-25 13:13:58,165 | INFO | train progress epoch=15 batch=1500/1925 loss=0.12773 soft_dice=0.96449 lr=3.502e-05
+2026-04-25 13:15:03,445 | INFO | train progress epoch=15 batch=1600/1925 loss=0.13533 soft_dice=0.95356 lr=3.437e-05
+2026-04-25 13:16:08,599 | INFO | train progress epoch=15 batch=1700/1925 loss=0.10619 soft_dice=0.96396 lr=3.372e-05
+2026-04-25 13:17:13,754 | INFO | train progress epoch=15 batch=1800/1925 loss=0.12090 soft_dice=0.96219 lr=3.308e-05
+2026-04-25 13:18:19,101 | INFO | train progress epoch=15 batch=1900/1925 loss=0.14454 soft_dice=0.95375 lr=3.245e-05
+2026-04-25 13:18:35,243 | INFO | train progress epoch=15 batch=1925/1925 loss=0.12190 soft_dice=0.96119 lr=3.227e-05
+2026-04-25 13:18:56,628 | INFO | eval progress: 64/64 batches
+2026-04-25 13:19:17,819 | INFO | eval progress: 64/64 batches
+2026-04-25 13:19:19,039 | INFO | {"epoch": 15, "learning_rate": 3.227184283742591e-05, "epoch_seconds": 1297.6168179512024, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.12704085393385453, "train_soft_dice": 0.9582472764981258, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8458232855441847, "shadow_real_val_f1": 0.8458232855441847, "shadow_real_val_iou": 0.7476745124510997, "shadow_real_val_precision": 0.8409320035947172, "shadow_real_val_recall": 0.884695706562115, "shadow_real_val_prob_f1": 0.8435643752767003, "shadow_real_val_probabilistic_f1": 0.8435643752767003, "shadow_real_val_prob_iou": 0.7449093218037083, "shadow_real_val_probabilistic_iou": 0.7449093218037083, "shadow_real_val_auc": 0.9568721530357556, "shadow_real_val_loss": 0.32975354709196836, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9701559706646288, "val_f1": 0.9701559706646288, "val_iou": 0.9423569547785684, "val_precision": 0.9647791977489715, "val_recall": 0.9759075079336379, "val_prob_f1": 0.9665904635093594, "val_probabilistic_f1": 0.9665904635093594, "val_prob_iou": 0.9356414948853762, "val_probabilistic_iou": 0.9356414948853762, "val_auc": 0.999090362989772, "val_loss": 0.017325851425994188, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 13:19:19,039 | INFO | Epoch 16/20
+2026-04-25 13:20:24,890 | INFO | train progress epoch=16 batch=100/1925 loss=0.13502 soft_dice=0.95491 lr=3.164e-05
+2026-04-25 13:21:29,749 | INFO | train progress epoch=16 batch=200/1925 loss=0.11953 soft_dice=0.95891 lr=3.102e-05
+2026-04-25 13:22:34,833 | INFO | train progress epoch=16 batch=300/1925 loss=0.30729 soft_dice=0.94441 lr=3.040e-05
+2026-04-25 13:23:39,973 | INFO | train progress epoch=16 batch=400/1925 loss=0.12882 soft_dice=0.95805 lr=2.979e-05
+2026-04-25 13:24:45,170 | INFO | train progress epoch=16 batch=500/1925 loss=0.11051 soft_dice=0.96465 lr=2.918e-05
+2026-04-25 13:25:50,238 | INFO | train progress epoch=16 batch=600/1925 loss=0.12925 soft_dice=0.95867 lr=2.858e-05
+2026-04-25 13:26:55,291 | INFO | train progress epoch=16 batch=700/1925 loss=0.16098 soft_dice=0.94034 lr=2.798e-05
+2026-04-25 13:28:00,348 | INFO | train progress epoch=16 batch=800/1925 loss=0.10480 soft_dice=0.96671 lr=2.739e-05
+2026-04-25 13:29:05,443 | INFO | train progress epoch=16 batch=900/1925 loss=0.11361 soft_dice=0.96010 lr=2.680e-05
+2026-04-25 13:30:10,314 | INFO | train progress epoch=16 batch=1000/1925 loss=0.15289 soft_dice=0.94157 lr=2.622e-05
+2026-04-25 13:31:15,417 | INFO | train progress epoch=16 batch=1100/1925 loss=0.13356 soft_dice=0.95386 lr=2.564e-05
+2026-04-25 13:32:20,498 | INFO | train progress epoch=16 batch=1200/1925 loss=0.10851 soft_dice=0.96355 lr=2.507e-05
+2026-04-25 13:33:25,587 | INFO | train progress epoch=16 batch=1300/1925 loss=0.10559 soft_dice=0.96620 lr=2.451e-05
+2026-04-25 13:34:30,698 | INFO | train progress epoch=16 batch=1400/1925 loss=0.14730 soft_dice=0.95068 lr=2.395e-05
+2026-04-25 13:35:35,691 | INFO | train progress epoch=16 batch=1500/1925 loss=0.11280 soft_dice=0.96582 lr=2.339e-05
+2026-04-25 13:36:40,707 | INFO | train progress epoch=16 batch=1600/1925 loss=0.10211 soft_dice=0.96707 lr=2.284e-05
+2026-04-25 13:37:45,658 | INFO | train progress epoch=16 batch=1700/1925 loss=0.12651 soft_dice=0.95892 lr=2.230e-05
+2026-04-25 13:38:50,767 | INFO | train progress epoch=16 batch=1800/1925 loss=0.15160 soft_dice=0.95013 lr=2.176e-05
+2026-04-25 13:39:55,808 | INFO | train progress epoch=16 batch=1900/1925 loss=0.11915 soft_dice=0.96036 lr=2.123e-05
+2026-04-25 13:40:11,917 | INFO | train progress epoch=16 batch=1925/1925 loss=0.11546 soft_dice=0.95970 lr=2.109e-05
+2026-04-25 13:40:33,388 | INFO | eval progress: 64/64 batches
+2026-04-25 13:40:54,606 | INFO | eval progress: 64/64 batches
+2026-04-25 13:40:55,764 | INFO | {"epoch": 16, "learning_rate": 2.1085949060360654e-05, "epoch_seconds": 1296.7083158493042, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.12535738817670128, "train_soft_dice": 0.9587585317314445, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8452446597071386, "shadow_real_val_f1": 0.8452446597071386, "shadow_real_val_iou": 0.7472729323913412, "shadow_real_val_precision": 0.8418334672081447, "shadow_real_val_recall": 0.8832395229950195, "shadow_real_val_prob_f1": 0.8429426001288027, "shadow_real_val_probabilistic_f1": 0.8429426001288027, "shadow_real_val_prob_iou": 0.7444660639690869, "shadow_real_val_probabilistic_iou": 0.7444660639690869, "shadow_real_val_auc": 0.9562892145261406, "shadow_real_val_loss": 0.3337888327660039, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9704820491040146, "val_f1": 0.9704820491040146, "val_iou": 0.9429583943693569, "val_precision": 0.9654312240264575, "val_recall": 0.9758913520988242, "val_prob_f1": 0.9669479233331256, "val_probabilistic_f1": 0.9669479233331256, "val_prob_iou": 0.9362982678490009, "val_probabilistic_iou": 0.9362982678490009, "val_auc": 0.9990855386612731, "val_loss": 0.017196209708345123, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 13:40:55,764 | INFO | Epoch 17/20
+2026-04-25 13:42:01,481 | INFO | train progress epoch=17 batch=100/1925 loss=0.11919 soft_dice=0.96221 lr=2.056e-05
+2026-04-25 13:43:06,723 | INFO | train progress epoch=17 batch=200/1925 loss=0.17918 soft_dice=0.94430 lr=2.004e-05
+2026-04-25 13:44:11,752 | INFO | train progress epoch=17 batch=300/1925 loss=0.09162 soft_dice=0.96719 lr=1.953e-05
+2026-04-25 13:45:16,638 | INFO | train progress epoch=17 batch=400/1925 loss=0.12466 soft_dice=0.95997 lr=1.903e-05
+2026-04-25 13:46:21,790 | INFO | train progress epoch=17 batch=500/1925 loss=0.15770 soft_dice=0.94660 lr=1.853e-05
+2026-04-25 13:47:26,748 | INFO | train progress epoch=17 batch=600/1925 loss=0.09473 soft_dice=0.96682 lr=1.803e-05
+2026-04-25 13:48:31,974 | INFO | train progress epoch=17 batch=700/1925 loss=0.09516 soft_dice=0.96808 lr=1.754e-05
+2026-04-25 13:49:37,018 | INFO | train progress epoch=17 batch=800/1925 loss=0.11259 soft_dice=0.96363 lr=1.706e-05
+2026-04-25 13:50:42,061 | INFO | train progress epoch=17 batch=900/1925 loss=0.14994 soft_dice=0.95151 lr=1.658e-05
+2026-04-25 13:51:47,110 | INFO | train progress epoch=17 batch=1000/1925 loss=0.15523 soft_dice=0.95011 lr=1.611e-05
+2026-04-25 13:52:52,235 | INFO | train progress epoch=17 batch=1100/1925 loss=0.12233 soft_dice=0.95958 lr=1.565e-05
+2026-04-25 13:53:57,289 | INFO | train progress epoch=17 batch=1200/1925 loss=0.10113 soft_dice=0.96607 lr=1.519e-05
+2026-04-25 13:55:02,131 | INFO | train progress epoch=17 batch=1300/1925 loss=0.12119 soft_dice=0.95899 lr=1.474e-05
+2026-04-25 13:56:07,209 | INFO | train progress epoch=17 batch=1400/1925 loss=0.10125 soft_dice=0.96625 lr=1.430e-05
+2026-04-25 13:57:12,162 | INFO | train progress epoch=17 batch=1500/1925 loss=0.12990 soft_dice=0.95849 lr=1.386e-05
+2026-04-25 13:58:17,329 | INFO | train progress epoch=17 batch=1600/1925 loss=0.10893 soft_dice=0.96490 lr=1.343e-05
+2026-04-25 13:59:22,386 | INFO | train progress epoch=17 batch=1700/1925 loss=0.14360 soft_dice=0.95571 lr=1.300e-05
+2026-04-25 14:00:27,387 | INFO | train progress epoch=17 batch=1800/1925 loss=0.10844 soft_dice=0.96221 lr=1.258e-05
+2026-04-25 14:01:32,471 | INFO | train progress epoch=17 batch=1900/1925 loss=0.09842 soft_dice=0.96917 lr=1.217e-05
+2026-04-25 14:01:48,644 | INFO | train progress epoch=17 batch=1925/1925 loss=0.13737 soft_dice=0.95426 lr=1.205e-05
+2026-04-25 14:02:10,338 | INFO | eval progress: 64/64 batches
+2026-04-25 14:02:31,452 | INFO | eval progress: 64/64 batches
+2026-04-25 14:02:32,774 | INFO | {"epoch": 17, "learning_rate": 1.2052624879351104e-05, "epoch_seconds": 1296.9918217658997, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.12420639111237093, "train_soft_dice": 0.9591207531520298, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8408889643369137, "shadow_real_val_f1": 0.8408889643369137, "shadow_real_val_iou": 0.7421244545003651, "shadow_real_val_precision": 0.841646359704816, "shadow_real_val_recall": 0.8769211236574561, "shadow_real_val_prob_f1": 0.8384993066003155, "shadow_real_val_probabilistic_f1": 0.8384993066003155, "shadow_real_val_prob_iou": 0.739270120744185, "shadow_real_val_probabilistic_iou": 0.739270120744185, "shadow_real_val_auc": 0.9537131754806617, "shadow_real_val_loss": 0.3497651090146974, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9706959484526738, "val_f1": 0.9706959484526738, "val_iou": 0.9433603135145567, "val_precision": 0.9658007377440051, "val_recall": 0.9759395273517546, "val_prob_f1": 0.9672054051534454, "val_probabilistic_f1": 0.9672054051534454, "val_prob_iou": 0.9367763611402202, "val_probabilistic_iou": 0.9367763611402202, "val_auc": 0.9990865505194498, "val_loss": 0.017101470089983195, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 14:02:32,775 | INFO | Epoch 18/20
+2026-04-25 14:03:38,382 | INFO | train progress epoch=18 batch=100/1925 loss=0.11688 soft_dice=0.95881 lr=1.165e-05
+2026-04-25 14:04:43,762 | INFO | train progress epoch=18 batch=200/1925 loss=0.09927 soft_dice=0.96582 lr=1.125e-05
+2026-04-25 14:05:48,805 | INFO | train progress epoch=18 batch=300/1925 loss=0.12481 soft_dice=0.95905 lr=1.086e-05
+2026-04-25 14:06:54,144 | INFO | train progress epoch=18 batch=400/1925 loss=0.10671 soft_dice=0.96542 lr=1.047e-05
+2026-04-25 14:07:59,172 | INFO | train progress epoch=18 batch=500/1925 loss=0.12716 soft_dice=0.95874 lr=1.009e-05
+2026-04-25 14:09:04,342 | INFO | train progress epoch=18 batch=600/1925 loss=0.10864 soft_dice=0.96603 lr=9.721e-06
+2026-04-25 14:10:09,573 | INFO | train progress epoch=18 batch=700/1925 loss=0.10195 soft_dice=0.96423 lr=9.356e-06
+2026-04-25 14:11:14,459 | INFO | train progress epoch=18 batch=800/1925 loss=0.14304 soft_dice=0.94994 lr=8.997e-06
+2026-04-25 14:12:19,513 | INFO | train progress epoch=18 batch=900/1925 loss=0.13536 soft_dice=0.95568 lr=8.645e-06
+2026-04-25 14:13:24,654 | INFO | train progress epoch=18 batch=1000/1925 loss=0.13724 soft_dice=0.95969 lr=8.299e-06
+2026-04-25 14:14:29,726 | INFO | train progress epoch=18 batch=1100/1925 loss=0.12634 soft_dice=0.95874 lr=7.960e-06
+2026-04-25 14:15:34,929 | INFO | train progress epoch=18 batch=1200/1925 loss=0.13845 soft_dice=0.94857 lr=7.628e-06
+2026-04-25 14:16:39,935 | INFO | train progress epoch=18 batch=1300/1925 loss=0.12977 soft_dice=0.95839 lr=7.303e-06
+2026-04-25 14:17:44,967 | INFO | train progress epoch=18 batch=1400/1925 loss=0.13437 soft_dice=0.95784 lr=6.985e-06
+2026-04-25 14:18:50,148 | INFO | train progress epoch=18 batch=1500/1925 loss=0.16513 soft_dice=0.94594 lr=6.674e-06
+2026-04-25 14:19:55,341 | INFO | train progress epoch=18 batch=1600/1925 loss=0.13979 soft_dice=0.95699 lr=6.369e-06
+2026-04-25 14:21:00,488 | INFO | train progress epoch=18 batch=1700/1925 loss=0.12344 soft_dice=0.96100 lr=6.071e-06
+2026-04-25 14:22:05,550 | INFO | train progress epoch=18 batch=1800/1925 loss=0.09758 soft_dice=0.96491 lr=5.780e-06
+2026-04-25 14:23:10,665 | INFO | train progress epoch=18 batch=1900/1925 loss=0.20212 soft_dice=0.92657 lr=5.497e-06
+2026-04-25 14:23:26,816 | INFO | train progress epoch=18 batch=1925/1925 loss=0.16291 soft_dice=0.94288 lr=5.418e-06
+2026-04-25 14:23:48,478 | INFO | eval progress: 64/64 batches
+2026-04-25 14:24:09,782 | INFO | eval progress: 64/64 batches
+2026-04-25 14:24:10,975 | INFO | {"epoch": 18, "learning_rate": 5.418275829936537e-06, "epoch_seconds": 1298.174996137619, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.12287195651562183, "train_soft_dice": 0.9595979612214225, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8399948677625276, "shadow_real_val_f1": 0.8399948677625276, "shadow_real_val_iou": 0.7409811590573434, "shadow_real_val_precision": 0.8414265311843689, "shadow_real_val_recall": 0.875680980167827, "shadow_real_val_prob_f1": 0.8376682114229261, "shadow_real_val_probabilistic_f1": 0.8376682114229261, "shadow_real_val_prob_iou": 0.7382080587799509, "shadow_real_val_probabilistic_iou": 0.7382080587799509, "shadow_real_val_auc": 0.9531838001324386, "shadow_real_val_loss": 0.35229540592990816, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9708707170808013, "val_f1": 0.9708707170808013, "val_iou": 0.9436840621235387, "val_precision": 0.9660651915915426, "val_recall": 0.9760168473151889, "val_prob_f1": 0.9674143067859924, "val_probabilistic_f1": 0.9674143067859924, "val_prob_iou": 0.9371610039135803, "val_probabilistic_iou": 0.9371610039135803, "val_auc": 0.9990918739031844, "val_loss": 0.017013620759826154, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 14:24:10,975 | INFO | Epoch 19/20
+2026-04-25 14:25:16,858 | INFO | train progress epoch=19 batch=100/1925 loss=0.09986 soft_dice=0.96600 lr=5.143e-06
+2026-04-25 14:26:21,965 | INFO | train progress epoch=19 batch=200/1925 loss=0.09560 soft_dice=0.96692 lr=4.875e-06
+2026-04-25 14:27:27,040 | INFO | train progress epoch=19 batch=300/1925 loss=0.13914 soft_dice=0.95867 lr=4.614e-06
+2026-04-25 14:28:32,244 | INFO | train progress epoch=19 batch=400/1925 loss=0.14097 soft_dice=0.95163 lr=4.360e-06
+2026-04-25 14:29:37,167 | INFO | train progress epoch=19 batch=500/1925 loss=0.17618 soft_dice=0.94723 lr=4.113e-06
+2026-04-25 14:30:42,145 | INFO | train progress epoch=19 batch=600/1925 loss=0.12342 soft_dice=0.95650 lr=3.873e-06
+2026-04-25 14:31:47,441 | INFO | train progress epoch=19 batch=700/1925 loss=0.11633 soft_dice=0.96476 lr=3.641e-06
+2026-04-25 14:32:52,636 | INFO | train progress epoch=19 batch=800/1925 loss=0.11785 soft_dice=0.96068 lr=3.415e-06
+2026-04-25 14:33:57,529 | INFO | train progress epoch=19 batch=900/1925 loss=0.17281 soft_dice=0.94452 lr=3.196e-06
+2026-04-25 14:35:02,611 | INFO | train progress epoch=19 batch=1000/1925 loss=0.12862 soft_dice=0.95711 lr=2.985e-06
+2026-04-25 14:36:07,854 | INFO | train progress epoch=19 batch=1100/1925 loss=0.11203 soft_dice=0.96013 lr=2.780e-06
+2026-04-25 14:37:13,037 | INFO | train progress epoch=19 batch=1200/1925 loss=0.11288 soft_dice=0.96401 lr=2.583e-06
+2026-04-25 14:38:18,234 | INFO | train progress epoch=19 batch=1300/1925 loss=0.15470 soft_dice=0.95132 lr=2.393e-06
+2026-04-25 14:39:23,378 | INFO | train progress epoch=19 batch=1400/1925 loss=0.16435 soft_dice=0.94399 lr=2.210e-06
+2026-04-25 14:40:28,504 | INFO | train progress epoch=19 batch=1500/1925 loss=0.14081 soft_dice=0.95234 lr=2.034e-06
+2026-04-25 14:41:33,600 | INFO | train progress epoch=19 batch=1600/1925 loss=0.10890 soft_dice=0.96673 lr=1.866e-06
+2026-04-25 14:42:38,647 | INFO | train progress epoch=19 batch=1700/1925 loss=0.10180 soft_dice=0.96436 lr=1.705e-06
+2026-04-25 14:43:43,798 | INFO | train progress epoch=19 batch=1800/1925 loss=0.12743 soft_dice=0.96275 lr=1.550e-06
+2026-04-25 14:44:48,950 | INFO | train progress epoch=19 batch=1900/1925 loss=0.10945 soft_dice=0.95701 lr=1.404e-06
+2026-04-25 14:45:04,992 | INFO | train progress epoch=19 batch=1925/1925 loss=0.12819 soft_dice=0.95562 lr=1.364e-06
+2026-04-25 14:45:26,385 | INFO | eval progress: 64/64 batches
+2026-04-25 14:45:47,439 | INFO | eval progress: 64/64 batches
+2026-04-25 14:45:48,578 | INFO | {"epoch": 19, "learning_rate": 1.3638696597277679e-06, "epoch_seconds": 1297.5812406539917, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.12163321999373373, "train_soft_dice": 0.959984580882184, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8396743344941897, "shadow_real_val_f1": 0.8396743344941897, "shadow_real_val_iou": 0.7406372336611791, "shadow_real_val_precision": 0.841672796189144, "shadow_real_val_recall": 0.8750029072964578, "shadow_real_val_prob_f1": 0.8373322071745534, "shadow_real_val_probabilistic_f1": 0.8373322071745534, "shadow_real_val_prob_iou": 0.7378653771841245, "shadow_real_val_probabilistic_iou": 0.7378653771841245, "shadow_real_val_auc": 0.9529152806119727, "shadow_real_val_loss": 0.3529581318143755, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9709763402615903, "val_f1": 0.9709763402615903, "val_iou": 0.9438784021893204, "val_precision": 0.9661582148767621, "val_recall": 0.9761309895080756, "val_prob_f1": 0.967564980232536, "val_probabilistic_f1": 0.967564980232536, "val_prob_iou": 0.9374392726150504, "val_probabilistic_iou": 0.9374392726150504, "val_auc": 0.9990955230625063, "val_loss": 0.016964216993073933, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 14:45:48,578 | INFO | Epoch 20/20
+2026-04-25 14:46:54,223 | INFO | train progress epoch=20 batch=100/1925 loss=0.10694 soft_dice=0.96412 lr=1.226e-06
+2026-04-25 14:47:59,346 | INFO | train progress epoch=20 batch=200/1925 loss=0.15444 soft_dice=0.94848 lr=1.096e-06
+2026-04-25 14:49:04,647 | INFO | train progress epoch=20 batch=300/1925 loss=0.14918 soft_dice=0.94968 lr=9.731e-07
+2026-04-25 14:50:09,710 | INFO | train progress epoch=20 batch=400/1925 loss=0.08810 soft_dice=0.97027 lr=8.574e-07
+2026-04-25 14:51:14,829 | INFO | train progress epoch=20 batch=500/1925 loss=0.11700 soft_dice=0.96206 lr=7.490e-07
+2026-04-25 14:52:19,962 | INFO | train progress epoch=20 batch=600/1925 loss=0.08943 soft_dice=0.96789 lr=6.479e-07
+2026-04-25 14:53:25,132 | INFO | train progress epoch=20 batch=700/1925 loss=0.11185 soft_dice=0.96375 lr=5.540e-07
+2026-04-25 14:54:30,144 | INFO | train progress epoch=20 batch=800/1925 loss=0.13738 soft_dice=0.95768 lr=4.675e-07
+2026-04-25 14:55:35,274 | INFO | train progress epoch=20 batch=900/1925 loss=0.10276 soft_dice=0.96211 lr=3.884e-07
+2026-04-25 14:56:40,374 | INFO | train progress epoch=20 batch=1000/1925 loss=0.12886 soft_dice=0.96042 lr=3.165e-07
+2026-04-25 14:57:45,239 | INFO | train progress epoch=20 batch=1100/1925 loss=0.11176 soft_dice=0.96434 lr=2.520e-07
+2026-04-25 14:58:50,310 | INFO | train progress epoch=20 batch=1200/1925 loss=0.12167 soft_dice=0.95815 lr=1.948e-07
+2026-04-25 14:59:55,450 | INFO | train progress epoch=20 batch=1300/1925 loss=0.13377 soft_dice=0.96060 lr=1.450e-07
+2026-04-25 15:01:00,481 | INFO | train progress epoch=20 batch=1400/1925 loss=0.13320 soft_dice=0.95351 lr=1.025e-07
+2026-04-25 15:02:05,682 | INFO | train progress epoch=20 batch=1500/1925 loss=0.12094 soft_dice=0.96120 lr=6.736e-08
+2026-04-25 15:03:10,934 | INFO | train progress epoch=20 batch=1600/1925 loss=0.11423 soft_dice=0.96580 lr=3.956e-08
+2026-04-25 15:04:15,951 | INFO | train progress epoch=20 batch=1700/1925 loss=0.13018 soft_dice=0.95785 lr=1.912e-08
+2026-04-25 15:05:21,072 | INFO | train progress epoch=20 batch=1800/1925 loss=0.14646 soft_dice=0.95443 lr=6.025e-09
+2026-04-25 15:06:26,198 | INFO | train progress epoch=20 batch=1900/1925 loss=0.10523 soft_dice=0.96693 lr=2.883e-10
+2026-04-25 15:06:42,394 | INFO | train progress epoch=20 batch=1925/1925 loss=0.12496 soft_dice=0.95839 lr=2.000e-10
+2026-04-25 15:07:03,893 | INFO | eval progress: 64/64 batches
+2026-04-25 15:07:25,215 | INFO | eval progress: 64/64 batches
+2026-04-25 15:07:26,310 | INFO | {"epoch": 20, "learning_rate": 2e-10, "epoch_seconds": 1297.7166306972504, "best_threshold": 0.30000001192092896, "best_score": 0.8666120637135983, "improved": false, "train_count": 1925, "train_binary_f1": null, "train_f1": null, "train_iou": null, "train_precision": null, "train_recall": null, "train_prob_f1": null, "train_probabilistic_f1": null, "train_prob_iou": null, "train_probabilistic_iou": null, "train_auc": null, "train_loss": 0.12188667951853244, "train_soft_dice": 0.9599170266498219, "train_optimizer_steps": 482, "shadow_real_val_count": 256, "shadow_real_val_binary_f1": 0.8391772549718313, "shadow_real_val_f1": 0.8391772549718313, "shadow_real_val_iou": 0.7400699708174856, "shadow_real_val_precision": 0.8416901050766052, "shadow_real_val_recall": 0.874247892985649, "shadow_real_val_prob_f1": 0.8368621100157052, "shadow_real_val_probabilistic_f1": 0.8368621100157052, "shadow_real_val_prob_iou": 0.7373468634119962, "shadow_real_val_probabilistic_iou": 0.7373468634119962, "shadow_real_val_auc": 0.9526327642049943, "shadow_real_val_loss": 0.35520084819290787, "shadow_real_val_soft_dice": null, "shadow_real_val_selected_threshold": 0.30000001192092896, "val_count": 256, "val_binary_f1": 0.9710292140809308, "val_f1": 0.9710292140809308, "val_iou": 0.9439783416402515, "val_precision": 0.9662342312610972, "val_recall": 0.9761596302799047, "val_prob_f1": 0.9676530868779966, "val_probabilistic_f1": 0.9676530868779966, "val_prob_iou": 0.9376040600649778, "val_probabilistic_iou": 0.9376040600649778, "val_auc": 0.9990924742405828, "val_loss": 0.01695050699345302, "val_soft_dice": null, "val_selected_threshold": 0.30000001192092896, "cuda_allocated_gb": 0.9401473999023438, "cuda_reserved_gb": 30.171875, "cuda_max_allocated_gb": 27.385433197021484}
+2026-04-25 15:07:26,965 | INFO | Loaded best eval checkpoint | missing=0 unexpected=0
+2026-04-25 15:07:27,019 | INFO | Loaded best ema checkpoint | missing=0 unexpected=0
+2026-04-25 15:07:47,313 | INFO | eval progress: 64/64 batches
+2026-04-25 15:08:08,485 | INFO | eval progress: 64/64 batches
+2026-04-25 15:08:08,828 | INFO | Finished. Summary: /home/workspace/ssbc2026_track1_clip_sam2/runs/sclera_clip_hq_sam2_phase1_fast/summary.json
